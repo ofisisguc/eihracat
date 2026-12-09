@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>E-İhracat Destekleri Atölyesi</title>
-<meta name="claude:search" content="Ticaret Bakanlığı e-ihracat desteklerini ekip içinde öğrenmek için Türkçe bir atölye ve vaka sınavı. Statüye göre açık destekler, statü × destek tablosu, kayan kartlarla 7 adımlık süreç, destek hesaplayıcısı ve 16 Kasım 2026 değişiklikleri var; her durak bir soruyla biter. Sınav kısmında kolaydan zora dersler, yanlışların aralıklı tekrar edildiği hata defteri, haftalık ekip ligi ve ekibin en çok yanlış yaptığı soruları gösteren panel bulunur. Yeşil tonlu, öğrenme yolu ve rozetli bir eğitim uygulaması.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><script>try{var t=localStorage.getItem("eihr-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* Tek sayfa: atölye (#at) + vaka sınavı (#qz, adres #sinav). Haftalık yenileme yalnızca sınavdaki Q dizisini, wk satırını ve KEY'i değiştirir. */
@@ -82,67 +81,24 @@
 #at .hc.lg .ey2{color:#bfe8d2}
 #at .hc.lg .lgx{display:block;font:700 22px "Space Grotesk",sans-serif;margin:2px 0 6px}
 #at .hc.lg span{font-size:14px;opacity:.88}
-
-/* Ekip içi öğrenme sürümü (8 Aralık 2026): durak soruları, statü × destek tablosu, hata defteri, ekip paneli */
-@media(max-width:640px){#at .seg{flex-wrap:wrap}#at .seg button{flex:1 1 40%}}
-#at .okm{display:inline-block;background:var(--mist);color:var(--gd);border-radius:6px;padding:0 6px;font:600 12px Inter,sans-serif;margin-left:4px;white-space:nowrap;vertical-align:1px}
-#at .dq{margin-top:22px;border:2px dashed var(--g);border-radius:16px;padding:16px 18px;background:var(--card);max-width:720px}
-#at .dq .dqh{display:flex;justify-content:space-between;gap:10px;align-items:center;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gd)}
-#at .dq h3{font:600 17px/1.4 Inter,sans-serif;margin:8px 0 6px}
-#at .dq .o{display:block;width:100%;text-align:left;min-height:46px;margin:8px 0;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 15px/1.4 Inter,sans-serif;cursor:pointer}
-#at .dq .o:hover:not([disabled]){border-color:var(--g)}
-#at .dq .o[disabled]{cursor:default}
-#at .dq .o.ok{border-color:var(--g);background:var(--mist)}
-#at .dq .o.bad{border-color:var(--red);background:light-dark(#fdeeec,#2a1412)}
-#at .dq .fb{margin:8px 0 0;font-size:14.5px}
-#at .dq .fb b{color:var(--gd)}
-#at .dq .fb.no b{color:var(--red)}
-#at .dq .nx{margin-top:10px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--off);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
-#at .dq.done{border-style:solid;background:var(--mist)}
-#at #sv .dq{margin-top:26px}
-#at .mx{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;margin-top:18px}
-#at .mx table{border-collapse:collapse;width:100%;min-width:780px;font-size:14px}
-#at .mx th,#at .mx td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-#at .mx thead th{background:var(--off);font-weight:700;white-space:nowrap}
-#at .mx tbody th{position:sticky;left:0;z-index:1;background:var(--card);font-weight:600;min-width:170px}
-#at .mx tbody th small{display:block;font-weight:500;color:var(--mut);font-size:12px}
-#at .mx td b{display:block;color:var(--gd);font-weight:700;white-space:nowrap}
-#at .mx td span{display:block;color:var(--mut);font-size:12.5px;white-space:nowrap}
-#at .mx td.x{color:var(--mut)}
-#at .mx tr.tot th,#at .mx tr.tot td{background:var(--mist);font-weight:700}
-#at .mx tr.dead th,#at .mx tr.dead td{color:var(--mut)}
-#at .hc.nbk{display:block;text-decoration:none;color:var(--ink);border-color:#ffc83d;background:light-dark(#fffbea,#2a2408)}
-#at .hc.nbk b{display:block;font:700 20px "Space Grotesk",sans-serif;margin:2px 0 4px}
-#at .hc.nbk span{font-size:14px;color:var(--mut)}
-#qz .reg.s{background:#2f5bd3;color:#fff}
-#qz .lvl.s,#qz .lvl.d,#qz .lvl.r{background:light-dark(#e6edff,#14213f);color:light-dark(#2f5bd3,#8fb0ff)}
-#qz .nbh{background:#2f5bd3;color:#fff;border-radius:20px;padding:20px;margin-bottom:14px}
-#qz .nbh small{font:700 12px var(--fb);letter-spacing:.05em;opacity:.85}
-#qz .nbh h2{font-size:26px;margin-top:4px}
-#qz .nbh p{margin:6px 0 0;font-size:14.5px;opacity:.92}
-#qz .nbh .go{margin-top:14px;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:14px;border:0;border-bottom:4px solid #c9d3ee;background:#fff;color:#1f3f9a;font:700 16px var(--fb);cursor:pointer}
-#qz .nbl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#qz .nbl li{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
-#qz .nbl li b{display:block;font-weight:600;line-height:1.35}
-#qz .nbl li span{display:block;font-size:13.5px;color:var(--mut);margin-top:4px}
-#qz .nbl li em{font-style:normal;color:var(--gd);font-weight:600}
-#qz .tp{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px}
-#qz .tpl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-#qz .tpl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center}
-#qz .tpl .pc{font:700 18px var(--fd);color:var(--red);text-align:right;font-variant-numeric:tabular-nums}
-#qz .tpl .tx b{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
-#qz .tpl .tx span{display:block;font-size:12.5px;color:var(--mut)}
-#qz .tpl .tx i{display:block;height:6px;border-radius:3px;background:var(--lock);margin-top:6px;overflow:hidden}
-#qz .tpl .tx i u{display:block;height:100%;background:var(--red)}
-#qz .tpn{font-size:12.5px;color:var(--mut);margin:10px 2px 0}
-</style></head><body>
+</style><style id="mobil-duzeltme">
+/* Mobil ekran kayması düzeltmesi (9 Aralık 2026): sayfa yana kaymasın, çift dokunuşta yakınlaşmasın, adres çubuğu açılıp kapanınca zıplamasın. */
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+body{overflow-wrap:break-word}
+img,video,canvas,iframe,table{max-width:100%}
+.ccs{grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr))!important}
+.track{overscroll-behavior:contain!important}
+.slide{overscroll-behavior-y:contain}
+body.lock{overscroll-behavior:none}
+.app{min-height:100dvh!important}
+</style>
+</head><body>
 <div id="at">
 
 <header class="top"><div class="in">
 <a class="brand" href="#">E-İhracat Atölyesi</a>
 <nav class="menu" aria-label="Bölümler">
 <a href="#destekler">Destekler</a>
-<a href="#tablo">Tablo</a>
 <a href="#surec">Süreç</a>
 <a href="#hesapla">Hesapla</a>
 <a href="#sayilar">10 sayı</a>
@@ -159,22 +115,20 @@
 <p class="ey" id="goe">E-ihracat destekleri, sade anlatım</p>
 <h1 id="got">Hangi destekler sana açık?</h1>
 <p class="gd" id="god">Statünü seç, sana açık destekleri gör. Yolun ilk durağı burası.</p>
-<div class="gpb" role="progressbar" aria-label="Öğrenme yolu ilerlemesi" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="gpb"><i id="gpi"></i></div>
-<div class="gact"><a class="gbtn" id="gob" href="#destekler">Başla</a><span class="gcount" id="goc2">0 / 6 durak</span></div>
+<div class="gpb" role="progressbar" aria-label="Öğrenme yolu ilerlemesi" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="gpb"><i id="gpi"></i></div>
+<div class="gact"><a class="gbtn" id="gob" href="#destekler">Başla</a><span class="gcount" id="goc2">0 / 5 durak</span></div>
 </div>
 <h2 class="pth">Öğrenme yolu</h2>
 <ol class="path" id="path">
-<li data-u="destekler"><a href="#destekler"><span class="nd">1</span><span class="tx"><b>Hangi destekler var?</b><span>8 destek kalemi, statüne göre</span></span><span class="st"></span></a></li>
-<li data-u="tablo"><a href="#tablo"><span class="nd">2</span><span class="tx"><b>Büyük resim tablosu</b><span>5 statü × 8 destek kalemi, oranlar ve limitler</span></span><span class="st"></span></a></li>
+<li data-u="destekler"><a href="#destekler"><span class="nd">1</span><span class="tx"><b>Hangi destekler var?</b><span>10 destek kalemi, statüne göre</span></span><span class="st"></span></a></li>
 <li data-u="surec"><a href="#surec"><span class="nd">2</span><span class="tx"><b>Süreç: 7 adım</b><span>Kayıttan yıllık beyana, kayan kartlarla</span></span><span class="st"></span></a></li>
 <li data-u="hesapla"><a href="#hesapla"><span class="nd">3</span><span class="tx"><b>Ne kadarı geri döner?</b><span>Kendi rakamınla hesapla</span></span><span class="st"></span></a></li>
 <li data-u="sayilar"><a href="#sayilar"><span class="nd">4</span><span class="tx"><b>Akılda kalan 10 sayı</b><span>Bakmadan söyleyebiliyor musun?</span></span><span class="st"></span></a></li>
 <li data-u="degisti"><a href="#degisti"><span class="nd">5</span><span class="tx"><b>16 Kasım değişiklikleri</b><span>7 kural, eskisi ve yenisi yan yana</span></span><span class="st"></span></a></li>
-<li class="qz"><a data-quiz href="#sinav"><span class="nd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="tx"><b>Vaka sınavı</b><span>Vaka soruları + süreç bölgesi, XP kazan, ekip liginde yüksel</span></span><span class="st">Sınava git →</span></a></li>
+<li class="qz"><a data-quiz href="#sinav"><span class="nd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="tx"><b>Haftanın sınavı</b><span>45 yeni soru, XP kazan, ligde yüksel</span></span><span class="st">Sınava git →</span></a></li>
 </ol>
 </div>
 <aside class="hr">
-<a class="hc nbk" id="nbk" href="#tekrar" hidden><p class="ey2">Hata defteri</p><b id="nbkt">Tekrar bekleyen soru yok</b><span id="nbks">Yanlış yaptığın sorular burada toplanır ve aralıklı olarak tekrar gelir.</span></a>
 <section class="hc">
 <p class="ey2">16 Kasım 2026'da değişti</p>
 <h2>En önemli 3 değişiklik</h2>
@@ -183,7 +137,7 @@
 <p>Şart yarıya indi.</p></div>
 <div class="vz"><b>Yıllık beyanın son günü</b>
 <div class="mo" aria-label="Son gün nisandan şubata alındı"><span>Oca</span><span class="on">Şub</span><span>Mar</span><span class="off">Nis</span><span>May</span><span>Haz</span></div>
-<p>Nisan başı yerine şubatın son iş günü. <span class="okm">Md. 39/1</span></p></div>
+<p>Nisan başı yerine şubatın son iş günü. <span class="chg u">doğrulanmadı</span></p></div>
 <div class="vz rg"><svg viewBox="0 0 36 36" role="img" aria-label="Yüzde 50 tavan"><circle cx="18" cy="18" r="15" class="r0"/><circle cx="18" cy="18" r="15" class="r1"/></svg>
 <p><b>2027'den</b> yıllık toplam destek, e-ihracatının <b>%50'sini</b> geçemez.</p></div>
 <a class="hl2" href="#degisti">7 değişikliğin hepsi →</a>
@@ -199,7 +153,7 @@
 <a class="hc lg" data-quiz href="#sinav">
 <p class="ey2">Haftalık lig</p>
 <b class="lgx" id="lgx">Bu hafta sıralamaya gir</b>
-<span>Lig her pazartesi sıfırlanır. Sıralama ve ekibin zayıf noktaları sınav sayfasında →</span>
+<span>Lig her pazartesi sıfırlanır. Sıralamayı sınav sayfasında gör →</span>
 </a>
 </aside>
 </div></section>
@@ -211,7 +165,7 @@
 <h3>Mağaza desteğinin ihracat şartı</h3><div class="ba"><div class="old"><small>Eskiden</small><s>1 milyon $</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>500 bin $</b></div></div>
 <p class="mn">Yarım milyon yeter: şart yarıya indi.</p></li><li class="cc down"><div class="ch"><span class="md">Md. 39</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Sıkılaştı</span></div>
 <h3>Yıllık beyanın son günü</h3><div class="ba"><div class="old"><small>Eskiden</small><s>Nisan'ın ilk iş günü</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>Şubat'ın son iş günü</b></div></div>
-<p class="mn">Beyan artık bahara kalmıyor: şubat biterken ver. Verilmezse destek başvuruları askıya alınır.</p></li><li class="cc up"><div class="ch"><span class="md">Md. 13·14·15·17·18·19</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Kolaylaştı</span></div>
+<p class="mn">Beyan artık bahara kalmıyor: şubat biterken ver. <span class="chg u">doğrulanmadı</span></p></li><li class="cc up"><div class="ch"><span class="md">Md. 13·14·15·17·18·19</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Kolaylaştı</span></div>
 <h3>Destek süresi</h3><div class="ba"><div class="old"><small>Eskiden</small><s>3 yıl</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>3 yıl + 1 ek yıl</b></div></div>
 <p class="mn">Ödeme almadığın yıl sayılmaz, bir defa sona eklenir.</p></li><li class="cc up"><div class="ch"><span class="md">Md. 28/5</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Kolaylaştı</span></div>
 <h3>Ödemesiz ön onay</h3><div class="ba"><div class="old"><small>Eskiden</small><s>İptal yolu yoktu</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>İptal et, yeniden al</b></div></div>
@@ -219,10 +173,9 @@
 <h3>Marka kimin adına</h3><div class="ba"><div class="old"><small>Eskiden</small><s>Sadece firmanın</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>Organik bağlı şirketin de</b></div></div>
 <p class="mn">Kardeş şirketin markası da olur. Madrid'de tek ülke başvurusu yeter.</p></li><li class="cc up"><div class="ch"><span class="md">Md. 37/7</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Kolaylaştı</span></div>
 <h3>Kartla ödeme</h3><div class="ba"><div class="old"><small>Eskiden</small><s>Sadece şirket kartı</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>Ortak ve yetkili kartı da</b></div></div>
-<p class="mn">Şirket ortaklarının ve ticaret sicilinde harcama yetkisi verilen kişilerin kartı da geçer.</p></li><li class="cc down"><div class="ch"><span class="md">Md. 20/A</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Sıkılaştı</span></div>
+<p class="mn">Ortağın kartı da geçer. <span class="chg u">doğrulanmadı</span></p></li><li class="cc down"><div class="ch"><span class="md">Md. 20/A</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Sıkılaştı</span></div>
 <h3>Yıllık toplam destek</h3><div class="ba"><div class="old"><small>Eskiden</small><s>Böyle bir sınır yoktu</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>En çok %50</b></div></div>
 <p class="mn">1 Ocak 2027'den itibaren: destek, e-ihracatının yarısını aşamaz.</p></li></ul>
-<div class="dq" data-k="degisti" style="margin:0 0 20px"></div>
 </details></div>
 
 <section class="band" id="destekler"><div class="wrap">
@@ -233,18 +186,9 @@
 <div class="map" id="map"></div>
 <div class="legend" id="legend"></div>
 <div class="detail" id="detail" aria-live="polite"></div>
-<div class="dq" data-k="destekler"></div>
 </div></section>
 
-<section class="band alt" id="tablo"><div class="wrap">
-<h2>Büyük resim: 5 statü × 8 destek kalemi</h2>
-<p class="lead">Ezberin iskeleti bu tablo. Hücrede oran ve 2026 yıllık limit var; boş hücre o statünün o destekten yararlanamadığını gösterir. Tablo yana kayar.</p>
-<div class="mx" id="mx" role="region" aria-label="Statü ve destek tablosu" tabindex="0"></div>
-<p class="legend">Oranlar: temel oran %50; <b>+20</b> işaretli desteklerde hedef ülkede %70. Limitler 2026 için ve her yıl (TÜFE+Yİ-ÜFE)/2 oranında güncellenir.</p>
-<div class="dq" data-k="tablo"></div>
-</div></section>
-
-<section class="band" id="hesapla"><div class="wrap">
+<section class="band alt" id="hesapla"><div class="wrap">
 <h2>Bir harcamanın ne kadarı geri döner?</h2>
 <p class="lead">Kendi rakamını gir, sonucu anında gör.</p>
 <div class="calc">
@@ -254,27 +198,23 @@
 <label for="ca">Harcama (TL, KDV hariç)</label><input id="ca" type="number" inputmode="decimal" min="0" value="1000000">
 <div id="salesBox"><label for="cv" id="cvl">Satış (TL)</label><input id="cv" type="number" inputmode="decimal" min="0" value="4000000"></div>
 <label class="chk" id="hbox"><input type="checkbox" id="ch" checked> Hedef ülkede (+20 puan)</label>
-<label for="ce">Yıllık e-ihracat değerin (TL, isteğe bağlı)</label><input id="ce" type="number" inputmode="decimal" min="0" placeholder="2027 ve sonrası için %50 sınırı">
-<p class="legend" style="margin-top:6px">Md. 20/A: 1 Ocak 2027'den itibaren yapılan faaliyetlerde yıllık toplam destek, e-ihracat değerinin yarısını geçemez. Doldurursan hesapta uygulanır.</p>
 </div>
 <div class="out" aria-live="polite">
 <div>Alacağın destek</div><div class="big" id="res">—</div>
 <div id="bars"></div><ul class="why" id="why"></ul>
 </div>
 </div>
-<div class="dq" data-k="hesapla"></div>
 </div></section>
 
-<section class="band alt" id="sayilar"><div class="wrap">
+<section class="band" id="sayilar"><div class="wrap">
 <h2>Akılda kalması gereken 10 sayı</h2>
 <p class="lead">Bunları bakmadan söyleyebiliyorsan hazırsın.</p>
 <div class="nums" id="nums"></div>
-<div class="dq" data-k="sayilar"></div>
 </div></section>
 
-<section class="band end"><div class="wrap">
+<section class="band alt end"><div class="wrap">
 <h2>Kendini dene</h2>
-<p class="lead" style="margin-left:auto;margin-right:auto">Vaka soruları ve sabit süreç bölgesi, kolaydan zora. Yanlış yaptıkların hata defterine düşer ve aralıklı olarak tekrar gelir.</p>
+<p class="lead" style="margin-left:auto;margin-right:auto">Her pazartesi yenilenen 45 vaka sorusu, kolaydan zora.</p>
 <div class="cta"><a class="main" data-quiz href="#sinav">Pata Küte Öğren →</a></div>
 </div></section>
 
@@ -286,7 +226,6 @@
 
 <footer class="band"><div class="wrap">
 <p class="note">Kaynak: Ticaret Bakanlığı E-İhracat Desteklerine İlişkin Genelge (16.11.2026; önceki sürüm 13.04.2026), 5986 sayılı Karar ve E-İhracat Destekleri Rehberi (Mayıs 2026). 2026 TL üst limitleri rehberden alındı; limitler her yıl (TÜFE+Yİ-ÜFE)/2 oranında güncellenir. Komisyon limitinin 12 milyon TL'ye çıktığına dair haber resmî kaynakta doğrulanamadı; sayfadaki komisyon limitleri rehberdeki 2026 rakamlarıdır. Başvurudan önce rakamları Bakanlık sayfasından doğrula. Hesaplayıcı eğitim amaçlıdır.</p>
-<p class="note" style="margin-top:10px"><b>Son kontrol: 8 Aralık 2026.</b> 16 Kasım 2026 değişikliklerinin hepsi (Md. 5/7, 13–19, 20/A, 28/5, 37/7, 39/1) genelgenin 16.11.2026 metniyle karşılaştırıldı. Süreç bölgesindeki sorular da aynı metinden doğrulandı: Md. 12, 13/8, 27/5, 28/3, 36, 37/3, 38, 39.</p>
 </div></footer>
 
 <div id="sv" role="dialog" aria-modal="true" aria-label="Süreç: 7 adım">
@@ -295,24 +234,6 @@
 <div class="svf"><button type="button" id="svp">← Geri</button><div class="dots" id="dots"></div><button type="button" class="nx" id="svn">İleri →</button></div>
 </div>
 
-<script>
-/* Hata defteri (aralıklı tekrar). Atölye, durak soruları ve sınav ortak kullanır. Veri bu cihazda "eihr-nb" anahtarında.
-   Yanlış cevap: soru deftere girer, ertesi gün tekrar gelir. Zamanı gelmiş tekrarda doğru: 3 gün, sonra 7 gün sonra; üçüncü doğruda "öğrenildi" sayılıp defterden çıkar.
-   Zamanı gelmeden yapılan (erken) tekrar sırayı ilerletmez; yanlış cevap sırayı başa alır. Soru, metninden üretilen anahtarla tutulur; haftalık soru yenilemesinden etkilenmez. */
-window.EIHR=(()=>{
- const K="eihr-nb",DAY=864e5,GAP=[1,3,7];
- const key=t=>{let h=5381;for(const c of String(t))h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)};
- let B={};try{B=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
- const save=()=>{try{localStorage.setItem(K,JSON.stringify(B))}catch(e){}document.dispatchEvent(new CustomEvent("nb:change"))};
- const day0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
- function miss(q){const k=key(q[1]),o=B[k];B[k]={q:[q[0],q[1],q[2],q[3],q[4]],box:0,due:day0()+GAP[0]*DAY,w:(o?o.w:0)+1,at:Date.now()};save()}
- function hit(q){const k=key(q[1]),o=B[k];if(!o)return null;if(o.due>Date.now())return"early";const box=o.box+1;if(box>=GAP.length){delete B[k];save();return"learned"}B[k]={...o,box,due:day0()+GAP[box]*DAY};save();return"up"}
- const all=()=>Object.entries(B).map(([k,v])=>({k,...v})).sort((a,b)=>a.due-b.due||b.w-a.w);
- const due=()=>all().filter(x=>x.due<=Date.now());
- const when=t=>{const n=Math.round((t-day0())/DAY);return n<=0?"bugün":n===1?"yarın":n+" gün sonra"};
- return{key,miss,hit,all,due,when};
-})();
-</script>
 <script>
 {
 const I={
@@ -389,46 +310,31 @@ function detail(id){
  document.querySelectorAll("#map .tile").forEach(t=>t.setAttribute("aria-pressed",t.dataset.id===id))
 }
 $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;chips();$("chips").querySelector("[aria-selected=true]").scrollIntoView({block:"nearest",inline:"nearest"});map();$("cs").value=cur;fillD();calc()};
-$("map").onclick=e=>{const t=e.target.closest(".tile");if(t){detail(t.dataset.id);$("detail").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}};
-
-// Statü × destek tablosu
-function matrix(){
- const sh=v=>v>=1e6?(v/1e6).toLocaleString("tr-TR",{maximumFractionDigits:1})+" mn TL":tl(v);
- let h=`<table><thead><tr><th scope="col">Destek</th>${S.map(s=>`<th scope="col">${s.n}</th>`).join("")}</tr></thead><tbody>`;
- D.forEach(d=>{
-  h+=`<tr class="${d.dead?"dead":""}"><th scope="row">${d.n}<small>Madde ${d.m}${d.bonus?" · +20 puan":""}</small></th>`;
-  if(d.dead){h+=`<td class="x" colspan="${S.length}">Kaldırıldı. Yurt dışı kira artık 5973 sayılı Karar kapsamında.</td></tr>`;return}
-  h+=S.map(s=>{if(!d.who.includes(s.k))return `<td class="x"><span aria-hidden="true">—</span><span class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">yararlanamaz</span></td>`;const l=d.lim&&d.lim[s.k];return `<td><b>%${d.r}${d.bonus?" / %70":""}</b><span>${l?sh(l):"genel tavan içinde"}</span></td>`}).join("")+"</tr>"});
- h+=`<tr class="tot"><th scope="row">Yıllık toplam tavan</th>${S.map(s=>`<td>${sh(GEN[s.k])}</td>`).join("")}</tr></tbody></table>`;
- $("mx").innerHTML=h;
-}
+$("map").onclick=e=>{const t=e.target.closest(".tile");if(t)detail(t.dataset.id)};
 
 // Hesaplayıcı
-$("cs").innerHTML=S.map(s=>`<option value="${s.k}">${s.n}</option>`).join("");
+$("cs").innerHTML=S.filter(s=>s.k!=="b2b").map(s=>`<option value="${s.k}">${s.n}</option>`).join("");
 function fillD(){const s=$("cs").value;$("cd").innerHTML=D.filter(d=>d.who.includes(s)).map(d=>`<option value="${d.id}">${d.n}</option>`).join("")}
 function calc(){
- const s=$("cs").value,d=D.find(x=>x.id===$("cd").value);
- if(!s||!d){$("res").textContent="—";$("bars").innerHTML="";$("why").innerHTML="<li>Önce statü ve destek kalemi seç.</li>";return}
+ const s=$("cs").value,d=D.find(x=>x.id===$("cd").value);if(!d)return;
  const a=Math.max(0,+$("ca").value||0),v=Math.max(0,+$("cv").value||0);
  $("salesBox").style.display=d.sales?"block":"none";
  $("cvl").textContent=d.sales==="srmo"?"Reklamdan dönen satış (TL)":"O ülkedeki e-ticaret satışı (TL)";
  $("hbox").style.display=d.bonus?"flex":"none";
  const why=[];let base=a;
- if(d.sales){const pc=d.sales==="srmo"?20:10,cap=v*pc/100;if(a>cap){base=cap;why.push(`Harcama, satışın %${pc}'${pc===20?"si":"u"} olan ${tl(cap)} ile sınırlandı.`)}}
+ if(d.sales){const cap=v*(d.sales==="srmo"?.2:.1);if(a>cap){base=cap;why.push(`Harcama satışın %${d.sales==="srmo"?20:10}'u olan ${tl(cap)} ile sınırlandı.`)}}
  const rate=d.r+(d.bonus&&$("ch").checked?20:0);
  let sup=base*rate/100;why.push(`Desteğe esas tutar × %${rate} = ${tl(sup)}`);
  const lim=(d.lim&&d.lim[s])||GEN[s];let fin=Math.min(sup,lim,GEN[s]);
  if(sup>lim)why.push(`Yıllık kalem limiti ${tl(lim)} uygulandı.`);
- const e=Math.max(0,+$("ce").value||0);
- if(e>0){const c50=e/2;if(fin>c50){fin=c50;why.push(`Md. 20/A: e-ihracat değerinin yarısı olan ${tl(c50)} ile sınırlandı (başka kalemden destek almadığın varsayıldı).`)}else why.push(`Md. 20/A sınırı (${tl(c50)}) aşılmadı. Diğer kalemlerden aldığın destekler de bu sınıra sayılır.`)}
- else why.push("1 Ocak 2027'den itibaren yıllık toplam destek, e-ihracat değerinin %50'sini geçemez (Md. 20/A). E-ihracat değerini girersen hesaba katılır.");
  why.push("Ön onay, banka ödemesi ve 6 ay kuralına uyulduğu varsayıldı.");
+ why.push("1 Ocak 2027'den itibaren: yıllık toplam destek, firmanın e-ihracat değerinin %50'sini geçemez (Md. 20/A, 16 Kas 2026).");
  $("res").textContent=tl(fin);
  const mx=Math.max(a,1),row=(t,x,c)=>`<div class="bar ${c||""}"><div class="l"><span>${t}</span><span>${tl(x)}</span></div><div class="t"><i style="width:${Math.min(100,x/mx*100)}%"></i></div></div>`;
  $("bars").innerHTML=row("Harcaman",a)+row("Desteğe esas",base,base<a?"cut":"")+row("Geri dönen",fin);
  $("why").innerHTML=why.map(w=>`<li>${w}</li>`).join("")
 }
-$("cs").onchange=()=>{fillD();calc()};["cd","ca","cv","ch","ce"].forEach(i=>$(i).addEventListener("input",calc));
+$("cs").onchange=()=>{fillD();calc()};["cd","ca","cv","ch"].forEach(i=>$(i).addEventListener("input",calc));
 
 // 10 sayı
 const N=[["%50","Temel destek oranı"],["+20 puan","Hedef ülkede tanıtım, reklam ve fulfillment bonusu"],["%20","Pazaryeri reklamı / reklamdan dönen satış tavanı"],["%10","Fulfillment / ülkedeki satış tavanı"],["3 yıl","Pazaryeri veya ülke başına destek süresi"],["6 ay","Ödeme belgesinden sonra başvuru süresi"],["7 gün","Revize için faaliyetten önceki süre"],["500 bin $","Şirketin mağaza desteği için ihracat şartı<span class=\"was\">16 Kas 2026'da değişti. Eskiden 1 milyon $.</span>"],["1.000 SKU","Entegrasyon desteği için alt sınır"],["10 yıl","Belge saklama süresi"]];
@@ -439,12 +345,12 @@ const ST=[
 ["Kayıt ol","Başlangıç","İhracatçı birliğine üye ol, Destek Yönetim Sistemi'ne (DYS) kayıt ol, MERSİS ve NACE bilgilerini güncelle. Aynı anda tek statü taşıyabilirsin."],
 ["Statü başvurusu","Bir kez","Şirket → incelemeci kuruluş (üyesi olduğun ihracatçı birliği). Perakende site, pazaryeri, B2B, konsorsiyum ve işbirliği kuruluşu → TİM bünyesindeki E-İhracat Sekretaryası; kararı Genel Müdürlük verir. Statülerin tanımı ve şartları ana sayfadaki Destekler bölümünde."],
 ["Ön onay al","Harcamadan önce","Faaliyet için incelemeci kuruluştan ön onay al. Destek süresi ön onayı izleyen ayın 1'inde başlar. Öncesindeki harcama yanar.<span class=\"chg\">16 Kas 2026</span><span class=\"was\">Yeni: hiç ödeme alınmamış ön onay iptal edilip yeniden alınabilir; 3 yıllık süre yeni onayı izleyen ayın 1'inde yeniden başlar.</span>","En sık hata: ön onaydan önce harcama yapmak."],
-["Harcamayı doğru yap","Banka üzerinden","Ödeme banka ya da kredi kartıyla. <span class=\"chg\">16 Kas 2026 · Md. 37/7</span><span class=\"was\">Şimdi şirket ortaklarının ve ticaret sicilinde harcama yetkisi verilen kişilerin kartı da kabul. Eskiden yalnızca yararlanıcının kartı.</span> Elden ödeme, ciro edilmiş çek, ilişkili kişi faturası, rayiç üstü bedel kabul edilmez. Değişiklik varsa faaliyetten en az 7 gün önce revize et."],
+["Harcamayı doğru yap","Banka üzerinden","Ödeme banka ya da kredi kartıyla. <span class=\"chg u\">16 Kas 2026 · doğrulanmadı</span><span class=\"was\">Şimdi ortakların ve ticaret sicilinde harcama yetkisi olanların kartı da kabul. Eskiden yalnızca şirket kartı.</span> Elden ödeme, ciro edilmiş çek, ilişkili kişi faturası, rayiç üstü bedel kabul edilmez. Değişiklik varsa faaliyetten en az 7 gün önce revize et."],
 ["Ödeme başvurusu","6 ay","Ödeme belgesi tarihinden itibaren en geç 6 ay içinde incelemeci kuruluşa başvur. Eksik belge için 3 ay, gerekirse bir kez 3 ay daha.","En sık ikinci hata: 6 aylık süreyi kaçırmak."],
 ["Paranı al","Mahsup","Döviz harcamalar ödeme tarihindeki TCMB döviz alış kuruyla TL'ye çevrilir. Vadesi geçmiş vergi ve SGK borcun varsa önce mahsup edilir."],
-["Yıllık beyan ve arşiv","Her şubat","E-İhracat Değerlendirme Beyanı bir sonraki yılın şubat ayının son iş gününe kadar verilir, verilmezse destek başvuruları askıya alınır.<span class=\"chg\">16 Kas 2026 · Md. 39/1</span><span class=\"was\">Eskiden nisan ayının ilk iş günüydü. 2026 faaliyetleri için son gün şubat 2027'nin son iş günü.</span> Belgeleri 10 yıl sakla. Ortaklık değişikliğini 1 ay içinde bildir."]];
+["Yıllık beyan ve arşiv","Her şubat","E-İhracat Değerlendirme Beyanı bir sonraki yılın şubat ayının son iş gününe kadar verilir, verilmezse destekler askıya alınır.<span class=\"chg u\">16 Kas 2026 · doğrulanmadı</span><span class=\"was\">Eskiden nisan ayının ilk iş günüydü. 2026 faaliyetleri için son gün şubat 2027'nin son iş günü.</span> Belgeleri 10 yıl sakla. Ortaklık değişikliğini 1 ay içinde bildir."]];
 const tr=$("track"),sv=$("sv");let si=0;
-tr.innerHTML=ST.map((s,i)=>`<section class="slide" aria-label="Adım ${i+1} / ${ST.length}"><div class="card"><div class="no">${i+1}</div><span class="when">${s[1]}</span><h2>${s[0]}</h2><p>${s[2]}</p>${s[3]?`<div class="warn">${s[3]}</div>`:""}${i===ST.length-1?`<div class="dq" data-k="surec"></div><div class="fin"><a data-quiz href="#sinav">Hepsi bu. Şimdi Pata Küte Öğren →</a></div>`:""}</div></section>`).join("");
+tr.innerHTML=ST.map((s,i)=>`<section class="slide" aria-label="Adım ${i+1} / ${ST.length}"><div class="card"><div class="no">${i+1}</div><span class="when">${s[1]}</span><h2>${s[0]}</h2><p>${s[2]}</p>${s[3]?`<div class="warn">${s[3]}</div>`:""}${i===ST.length-1?`<div class="fin"><a data-quiz href="#sinav">Hepsi bu. Şimdi Pata Küte Öğren →</a></div>`:""}</div></section>`).join("");
 $("dots").innerHTML=ST.map((_,i)=>`<button type="button" aria-label="Adım ${i+1}"></button>`).join("");
 function mark(){
  $("svc").textContent=`${si+1} / ${ST.length}`;
@@ -468,7 +374,7 @@ document.addEventListener("keydown",e=>{if(!sv.classList.contains("on"))return;
  if(e.key==="ArrowRight"){e.preventDefault();go(si+1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(si-1)}else if(e.key==="Escape")$("svx").click()});
 addEventListener("resize",()=>{if(sv.classList.contains("on"))tr.scrollLeft=si*tr.clientWidth});
 
-chips();map();matrix();fillD();calc();route();
+chips();map();fillD();calc();route();
 }
 </script>
 </div>
@@ -486,25 +392,20 @@ chips();map();matrix();fillD();calc();route();
 
 <!-- LİDERLİK TABLOSU: soru verisinden bağımsız, haftalık yenilemede bu bölümü ve aşağıdaki "Liderlik tablosu" script'ini koru -->
 <section id="lb" hidden>
-<div class="lg"><small id="lbwk"></small><h2>Haftalık lig</h2><p>Puan = bu hafta topladığın XP. Lig her pazartesi sıfırlanır.</p></div>
+<div class="lg"><small id="lbwk"></small><h2>Haftalık lig</h2><p>Puan = bu hafta topladığın XP. Pazartesi 08:47'de sorular yenilenir, lig sıfırlanır.</p></div>
 <div class="lbx">
 <ol class="lbl" id="lbl"></ol>
 <p class="lbmsg" id="lbst" aria-live="polite">Sıralama yükleniyor…</p>
 <div class="lbname"><label for="lbn">Tablodaki adın</label><input id="lbn" maxlength="24" autocomplete="nickname" placeholder="Örn. Ayşe K."></div>
 </div>
-<p class="sec">EKİBİN ZAYIF NOKTALARI · BU HAFTA</p>
-<div class="tp"><ol class="tpl" id="tpl"></ol><p class="lbmsg" id="tpst" aria-live="polite">Ekip verisi yükleniyor…</p>
-<p class="tpn">Ekipte en çok yanlış yapılan sorular. Haftalık 15 dakikalık ekip konuşmasının gündemi olarak kullan. Panel için her kişinin bu haftaki ilk cevap sayıları (doğru/yanlış) ortak tabloya yazılır; panel yalnızca toplamı gösterir, ama sayfaya erişimi olanlar bu sayıları teknik olarak kişi bazında görebilir.</p></div>
 <p class="sec">ROZETLERİN</p>
 <div class="bdg" id="bdg"></div>
 </section>
-<section id="nb" hidden></section>
-<p class="note" id="foot">Sorular Ticaret Bakanlığı E-İhracat Desteklerine İlişkin Genelge (16.11.2026; önceki sürüm 13.04.2026) ve 5986 sayılı Karar esas alınarak atölye sayfasındaki bilgilerle hazırlandı. Süreç bölgesindeki sorular haftalık yenilemeden etkilenmez; 8 Aralık 2026'da genelge metniyle doğrulandı. 16 Kasım 2026 değişikliği iki soruyu etkiledi (mağaza desteğinin ihracat eşiği ve yıllık beyan süresi); açıklamalarında eski ve yeni kural yazıyor. TL limitleri 2026 içindir ve her yıl (TÜFE+Yİ-ÜFE)/2 oranında güncellenir. Hesap sorularındaki döviz kuru gibi değerler örnektir. Eğitim amaçlıdır; başvurudan önce güncel rakamları Bakanlık sayfasından doğrula.</p>
+<p class="note" id="foot">Sorular Ticaret Bakanlığı E-İhracat Desteklerine İlişkin Genelge (16.11.2026; önceki sürüm 13.04.2026) ve 5986 sayılı Karar esas alınarak atölye sayfasındaki bilgilerle hazırlandı. 16 Kasım 2026 değişikliği iki soruyu etkiledi (mağaza desteğinin ihracat eşiği ve yıllık beyan süresi); açıklamalarında eski ve yeni kural yazıyor. TL limitleri 2026 içindir ve her yıl (TÜFE+Yİ-ÜFE)/2 oranında güncellenir. Hesap sorularındaki döviz kuru gibi değerler örnektir. Eğitim amaçlıdır; başvurudan önce güncel rakamları Bakanlık sayfasından doğrula.</p>
 </main>
 <nav class="nav" id="nav" aria-label="Sınav menüsü"><div class="in">
 <button type="button" data-v="yol" aria-current="page"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Yol</button>
-<button type="button" data-v="tekrar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>Tekrar</button>
-<button type="button" data-v="lig"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Lig ve ekip</button>
+<button type="button" data-v="lig"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Lig ve rozetler</button>
 <button type="button" class="thm"></button>
 <a class="back" href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg>Atölye</a>
 </div></nav>
@@ -512,7 +413,7 @@ chips();map();matrix();fillD();calc();route();
 
 <script>
 {
-const LV={k:"Kolay",o:"Orta",z:"Zor",s:"Süreç"};
+const LV={k:"Kolay",o:"Orta",z:"Zor"};
 // [seviye, soru, seçenekler, doğru index, açıklama]
 const Q=[
 // ---------- KOLAY ----------
@@ -564,27 +465,6 @@ const Q=[
 ["z","Firma pazaryeri tanıtım desteğinin 3 yılından birinde hiç ödeme almadı ve ek yılı kullandı. Bir yıl daha ödeme almazsa ikinci kez ek yıl alabilir mi?",["Evet, her seferinde","Hayır, ek yıl bir defaya mahsus","Evet, Genel Müdürlük onayıyla"],1,"16 Kasım 2026 değişikliği: ödeme alınmayan yıl süre sonuna yalnızca bir defaya mahsus eklenir."],
 ["z","Ön onayı 10 Haziran'da alınan faaliyet için 20 Haziran'da yapılan ödeme ve 3 Temmuz'da yapılan ödemenin belge tarihleri. Hangisi için ödeme başvurusu yapılabilir, son gün ne?",["İkisi de; son gün 20 Aralık","Sadece 3 Temmuz'daki; son gün 3 Ocak","Sadece 20 Haziran'daki; son gün 20 Aralık"],1,"Destek süresi 1 Temmuz'da başlar; 20 Haziran ödemesi kapsam dışı. 3 Temmuz ödemesi için 6 ay: 3 Ocak."]
 ];
-// ---------- SABİT BÖLGE: süreç, süreler ve pazara giriş raporu ----------
-// Haftalık yenileme bu diziyi DEĞİŞTİRMEZ; Q'nun sonuna eklenir. 8 Aralık 2026'da genelgenin 16.11.2026 metniyle doğrulandı.
-const CORE=[
-["s","Bir faaliyet için ön onay 10 Mart'ta alındı. Destek süresi ve yıllık limit süresi ne zaman başlar?",["10 Mart'ta","1 Nisan'da","İlk ödemenin yapıldığı gün"],1,"Md. 13/8: süre, ön onay tarihini takip eden ayın ilk günü başlar. Bu tarihten önceki harcamalar desteklenmez."],
-["s","Ödeme başvurusu, ödeme belgesi tarihinden itibaren en geç ne zaman yapılmalı?",["3 ay içinde","6 ay içinde","12 ay içinde"],1,"Ödeme başvuruları ödeme belgesi tarihinden itibaren en geç 6 ay içinde incelemeci kuruluşa yapılır (ör. Md. 12/5, Md. 13). En sık yapılan ikinci hata bu süreyi kaçırmak."],
-["s","İncelemeci kuruluş eksik belge bildirdi. Eksikleri tamamlama süresi ne kadar?",["15 gün","Bildirimden itibaren 3 ay","6 ay, uzatılamaz"],1,"Md. 27/5: bildirimden itibaren en geç 3 ay. İlk bildirimde olmayan yeni bir eksik çıkarsa bir defaya mahsus 3 aya kadar ek süre verilebilir. Tamamlanmazsa başvuru, belgesi tam olan kalemlerle sonuçlandırılır."],
-["s","Ön onaylı faaliyette değişiklik oldu. Revize başvurusu en geç ne zaman yapılmalı?",["Faaliyetten sonraki 7 gün içinde","Faaliyet başlamadan en az 7 gün önce","Ödeme başvurusuyla birlikte"],1,"Md. 28/3: revize, faaliyetin başlamasından en az 7 gün önce yapılır. Süresinde yapılmayan revize değerlendirmeye alınmaz."],
-["s","Hiç destek ödemesi alınmamış bir ön onay için 16 Kasım 2026'dan beri ne mümkün?",["Hiçbir değişiklik yapılamaz","Talep üzerine iptal edilip yeniden ön onay başvurusu yapılabilir","Süresi bir yıl uzatılabilir"],1,"Md. 28/5 (Ek: 16/11/2026): ödeme yapılmamışsa ön onay, yararlanıcının talebiyle incelemeci kuruluşça iptal edilebilir; ardından yeniden ön onay başvurusu yapılabilir."],
-["s","Aşağıdaki ödemelerden hangisi desteğe konu edilmez?",["Banka havalesiyle yapılan ödeme","Banka hesabına elden yatırılan ödeme","Şirket kartıyla yapılan taksitli ödeme"],1,"Md. 37/3: banka hesabına elden yapılan ödemeler ile müşteri çeki veya cirolu çekle yapılan ödemeler desteklenmez."],
-["s","16 Kasım 2026'dan beri kartla ödemede kimin kartı kabul edilir?",["Yalnızca şirketin kendi kartı","Şirketin kartı ile ortakların ve ticaret sicilinde harcama yetkisi verilen kişilerin kartları","Çalışanların kişisel kartları dahil herkesinki"],1,"Md. 37/7 (Ek: 16/11/2026): şirket ortakları ve ticaret sicilinde harcama yetkisi verilen kişilerin kartlarıyla yapılan ödemeler de kabul edilir."],
-["s","Kartla taksitli ödemede ödeme tarihi olarak hangi tarih esas alınır?",["Son taksitin tarihi","Ekstre veya hesap bildirim cetvelindeki işlem tarihi","Faturanın tarihi"],1,"Md. 37/6: kredi kartı veya hesap kartıyla peşin ya da taksitli ödemede ödeme tarihi, ekstredeki işlem tarihidir."],
-["s","Dolarla yapılan bir harcama TL'ye hangi kurla çevrilir?",["Fatura tarihindeki efektif satış kuru","Ödeme belgesi tarihindeki TCMB döviz alış kuru","Başvuru tarihindeki TCMB döviz satış kuru"],1,"Md. 38: ödeme belgesi tarihindeki TCMB gösterge niteliğindeki döviz alış kuru esas alınır."],
-["s","Firmanın vadesi geçmiş SGK borcu var. Destek ödemesinde ne olur?",["Destek tamamen iptal edilir","Borç destek tutarından mahsup edilir, kalan firmaya ödenir","Borç ödenene kadar başvuru kabul edilmez"],1,"Md. 36/3: vadesi geçmiş vergi ve SGK borcu destekten mahsup edilir; bakiye kalırsa firmaya ödenir."],
-["s","2026 faaliyetleri için E-İhracat Değerlendirme Beyanı'nın son günü ne?",["31 Aralık 2026","Şubat 2027'nin son iş günü","Nisan 2027'nin ilk iş günü"],1,"Md. 39/1 (Değişik: 16/11/2026): beyan bir sonraki yılın şubat ayının son iş gününe kadar verilir. Eskiden nisanın ilk iş günüydü."],
-["s","Yıllık beyan süresinde verilmezse ne olur?",["Alınan destekler geri istenir","Destek başvuruları beyan verilene kadar askıya alınır","Gelecek yıl destek oranı düşer"],1,"Md. 39/3: beyanı süresinde vermeyenlerin destek başvuruları, beyan verilene kadar askıya alınır."],
-["s","Pazara giriş raporu desteğinden hangi statüler yararlanır?",["Yalnızca şirketler","Konsorsiyum, perakende site ve pazaryeri","Bütün statüler"],1,"Md. 12/1: E-İhracat Konsorsiyumları, perakende e-ticaret siteleri ve pazaryerleri yararlanır. Şirket ve B2B platformu yararlanamaz."],
-["s","Pazara giriş raporu desteğinde en fazla kaç rapor ve üyelik desteklenir?",["5 rapor ve 5 üyelik","20 rapor ve 20 üyelik","Adet sınırı yok, yalnızca TL limiti var"],1,"Md. 12/7: en fazla 20 rapor ve 20 üyelik (yıllık üyelik ücreti) için destek alınır."],
-["s","Firmaya özel hazırlatılan pazar raporunun verileri en fazla ne kadar eski olabilir?",["6 ay","Başvuru tarihi itibarıyla en fazla 2 takvim yılı öncesi","5 yıl"],1,"Md. 12/3: firmaya özel raporların veri içeriği, başvuru tarihi itibarıyla en fazla 2 takvim yılı öncesine ait olabilir (veri tabanı üyelikleri hariç)."],
-["s","Destek belgelerinin asılları en az kaç yıl saklanmalı?",["3 yıl","5 yıl","10 yıl"],2,"Belgelerin asılları, gerektiğinde denetlenmek üzere en az 10 yıl saklanır."]
-];
-Q.push(...CORE);
 Q.forEach((q,i)=>q.id=i);
 const $=id=>document.getElementById(id);
 const KEY="eihr-quiz-w3";
@@ -600,8 +480,7 @@ medal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 
 // ders = aynı seviyeden 3 soru (kalan 1 soru önceki derse eklenir)
 const LESS=[];
-const ORD=["k","s","o","z"],RT={k:"Temel sayılar ve oranlar",s:"Süreç, süreler ve rapor (sabit)",o:"Kurallar ve istisnalar",z:"Hesaplama ve vakalar"};
-ORD.forEach(l=>{const qs=Q.filter(q=>q[0]===l);const n=[];for(let i=0;i<qs.length;i+=3)n.push(qs.slice(i,i+3));if(n.length>1&&n[n.length-1].length===1)n[n.length-2].push(n.pop()[0]);n.forEach((qs,i)=>LESS.push({id:l+i,l,qs,no:i+1,of:n.length}))});
+["k","o","z"].forEach(l=>{const qs=Q.filter(q=>q[0]===l);const n=[];for(let i=0;i<qs.length;i+=3)n.push(qs.slice(i,i+3));if(n.length>1&&n[n.length-1].length===1)n[n.length-2].push(n.pop()[0]);n.forEach((qs,i)=>LESS.push({id:l+i,l,qs,no:i+1,of:n.length}))});
 
 let S={best:{},done:{},perfect:0};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.best)S=Object.assign(S,s)}catch(e){}
@@ -620,7 +499,6 @@ function shout(){document.dispatchEvent(new CustomEvent("quiz:xp",{detail:{xp:XP
 const BADGES=[
 ["ilk","İlk ders",()=>LESS.some(x=>S.done[x.id])],
 ["k","Kolay bölge",()=>regDone("k")],
-["s","Süreç bölgesi",()=>regDone("s")],
 ["o","Orta bölge",()=>regDone("o")],
 ["z","Hesap ustası (Zor)",()=>regDone("z")],
 ["hat","Hatasız ders",()=>S.perfect>0],
@@ -631,17 +509,17 @@ let view="yol",L=null;
 function bar(){
  const b=$("bar");
  if(view==="ders"&&L){
-  b.innerHTML=`<button class="x" type="button" id="quit" aria-label="${L.review?"Tekrardan çık":"Dersten çık"}">×</button><div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="${L.qs.length}" aria-valuenow="${L.pos}"><i style="width:${L.pos/L.qs.length*100}%"></i></div><span class="st" style="color:var(--mut)">${L.pos}/${L.qs.length}</span>`;
-  $("quit").onclick=()=>{const r=L.review;L=null;$("view").style.paddingBottom="";go(r?"tekrar":"yol")};return}
+  b.innerHTML=`<button class="x" type="button" id="quit" aria-label="Dersten çık">×</button><div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="${L.qs.length}" aria-valuenow="${L.pos}"><i style="width:${L.pos/L.qs.length*100}%"></i></div><span class="st hp" aria-label="${L.hp} can">${ICO.heart}${L.hp}</span>`;
+  $("quit").onclick=()=>{L=null;go("yol")};return}
  const s=streakNow();
  b.innerHTML=`<span class="st fire" title="Gün serisi">${ICO.fire}${s} gün</span><span class="st xp" title="Bu haftaki XP">${ICO.bolt}${fmt(XP())} XP</span><span style="margin-left:auto;font:600 14px var(--fb);color:var(--mut)">${RIGHT()}/${Q.length} soru</span>`;
 }
 function go(v){
- view=v;$("hero").hidden=v!=="yol";$("lb").hidden=v!=="lig";$("nb").hidden=v!=="tekrar";$("view").hidden=v==="lig"||v==="tekrar";
+ view=v;$("hero").hidden=v!=="yol";$("lb").hidden=v!=="lig";$("view").hidden=v==="lig";
  $("nav").hidden=v==="ders";$("foot").hidden=v==="ders";
  document.querySelectorAll("#nav button").forEach(x=>{if(x.dataset.v===v)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
  bar();
- if(v==="yol")path();else if(v==="lig")badges();else if(v==="tekrar")nbView();
+ if(v==="yol")path();else if(v==="lig")badges();
  scrollTo(0,0);
 }
 $("nav").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)go(b.dataset.v)};
@@ -653,11 +531,11 @@ function path(){
  $("herogo").textContent=c?(XP()?"Devam et →":"Başla →"):"Ligi gör →";
  $("herogo").onclick=()=>c?start(c.id):go("lig");
  let h="",k=0;
- ORD.forEach((l,ri)=>{
+ ["k","o","z"].forEach((l,ri)=>{
   const ls=LESS.filter(x=>x.l===l);if(!ls.length)return;
   const open=ls.some(x=>LESS.indexOf(x)<=ci),dn=ls.filter(x=>S.done[x.id]).length;
   const nq=Q.filter(q=>q[0]===l).length;
-  h+=`<div class="reg ${open?l:"lk"}"><div><small>BÖLGE ${ri+1} · ${LV[l].toUpperCase()} · ${nq} SORU</small><b>${RT[l]}</b></div><span class="pc">${dn}/${ls.length} ders</span></div><div class="path">`;
+  h+=`<div class="reg ${open?l:"lk"}"><div><small>BÖLGE ${ri+1} · ${LV[l].toUpperCase()} · ${nq} SORU</small><b>${["Temel sayılar ve oranlar","Kurallar ve istisnalar","Hesaplama ve vakalar"][ri]}</b></div><span class="pc">${dn}/${ls.length} ders</span></div><div class="path">`;
   ls.forEach(x=>{const i=LESS.indexOf(x),st=S.done[x.id]?"dn":i===ci?"cur":"lk";
    h+=`<button type="button" class="node ${st}" data-id="${x.id}" style="left:${OFF[k++%OFF.length]}px" aria-label="${LV[l]} ders ${x.no}${st==="dn"?", tamamlandı, tekrar çöz":st==="cur"?", sıradaki ders, başla":", kilitli"}" ${st==="lk"?"aria-disabled=\"true\"":""}>${st==="dn"?ICO.check:st==="cur"?`<span class="tip">${XP()||ci?"Devam":"Başla"}</span>${ICO.star}`:ICO.lock}</button>`});
   const got=regDone(l);
@@ -668,66 +546,42 @@ function path(){
 $("view").addEventListener("click",e=>{const n=e.target.closest(".node");if(n&&!n.classList.contains("lk"))start(n.dataset.id)});
 
 function start(id){
- const x=LESS.find(y=>y.id===id);L={x,qs:x.qs,pos:0,combo:0,gain:0,ok:0,miss:0,nb:0};go("ders");ask();
-}
-// Hata defteri tekrarı: zamanı gelenler; yoksa en yakın tarihliler (erken tekrar sırayı ilerletmez). En fazla 10 soru.
-function startReview(){
- const d=EIHR.due(),it=(d.length?d:EIHR.all()).slice(0,10);if(!it.length){go("tekrar");return}
- L={x:{id:"rev",no:1,of:1},qs:it.map(x=>x.q),pos:0,review:true,early:!d.length,combo:0,gain:0,ok:0,miss:0,learned:0};go("ders");ask();
-}
-function nbView(){
- const all=EIHR.all(),due=EIHR.due();
- $("nb").innerHTML=`<div class="nbh"><small>HATA DEFTERİ</small><h2>${due.length?due.length+" soru tekrar bekliyor":all.length?"Bugün tekrar yok":"Defterin boş"}</h2><p>${all.length?`Defterde ${all.length} soru var. Yanlış yaptığın soru ertesi gün, doğru bildikçe 3 ve 7 gün sonra tekrar gelir; zamanında üçüncü kez doğru bilince defterden çıkar.`:"Derslerde ve atölyedeki durak sorularında yanlış yaptığın sorular buraya düşer ve aralıklı olarak tekrar gelir."}</p>${all.length?`<button class="go" type="button" id="nbgo">${due.length?"Tekrara başla →":"Erken tekrar et →"}</button>`:""}</div>`
- +(all.length?`<p class="sec">DEFTERDEKİ SORULAR</p><ul class="nbl">${all.slice(0,40).map(x=>`<li><b>${x.q[1]}</b><span>${x.w} kez yanlış · tekrar ${EIHR.when(x.due)}</span><details><summary style="cursor:pointer;font-size:13.5px;margin-top:6px;color:var(--gd);font-weight:600">Cevabı göster</summary><span>Doğru cevap: <em>${x.q[2][x.q[3]]}</em>. ${x.q[4]}</span></details></li>`).join("")}</ul>`:"");
- const g=$("nbgo");if(g)g.onclick=startReview;
+ const x=LESS.find(y=>y.id===id);L={x,qs:x.qs,pos:0,hp:3,combo:0,gain:0,ok:0,miss:0};go("ders");ask();
 }
 function ask(){
  const q=L.qs[L.pos],ord=[...q[2].keys()];for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
- $("view").innerHTML=`<span class="lvl ${L.review?"r":q[0]}">${L.review?`TEKRAR${L.early?" (ERKEN)":""}`:`${LV[q[0]].toUpperCase()} · DERS ${L.x.no}/${L.x.of}`} · SORU ${L.pos+1}/${L.qs.length}</span><h2 class="qh">${q[1]}</h2>${ord.map((o,i)=>`<button class="opt" type="button" data-o="${o}"><b>${"ABCD"[i]}</b><span>${q[2][o]}</span></button>`).join("")}<div id="sh"></div>`;
+ $("view").innerHTML=`<span class="lvl ${q[0]}">${LV[q[0]].toUpperCase()} · DERS ${L.x.no}/${L.x.of} · SORU ${L.pos+1}/${L.qs.length}</span><h2 class="qh">${q[1]}</h2>${ord.map((o,i)=>`<button class="opt" type="button" data-o="${o}"><b>${"ABCD"[i]}</b><span>${q[2][o]}</span></button>`).join("")}<div id="sh"></div>`;
  bar();
 }
 $("view").addEventListener("click",e=>{
  const b=e.target.closest(".opt");if(!b||view!=="ders"||b.disabled)return;
  const q=L.qs[L.pos],ok=+b.dataset.o===q[3];
  document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.o===q[3])x.classList.add("ok");else if(x===b)x.classList.add("bad")});
- let pill="",tag="Hata defterine eklendi";
- if(L.review){
-  if(ok){L.ok++;const r=EIHR.hit(q);if(r==="learned")L.learned++;pill=r==="learned"?"Öğrenildi · defterden çıktı":r==="early"?"Erken tekrar · sıra ilerlemedi":"Sıradaki tekrar daha ileride"}
-  else{L.miss++;EIHR.miss(q);tag="Yarın yeniden sorulacak"}
- }else{
-  document.dispatchEvent(new CustomEvent("quiz:answer",{detail:{k:EIHR.key(q[1]),ok}}));
-  if(ok){L.combo++;L.ok++;const g=L.combo>=3?15:10;L.gain+=g;S.best[q.id]=Math.max(S.best[q.id]||0,g);pill=`+${g} XP${L.combo>=3?` · ${L.combo}'lü seri ×1,5`:""}`;EIHR.hit(q)}
-  else{L.combo=0;L.miss++;L.nb++;EIHR.miss(q);if(!(q.id in S.best))S.best[q.id]=0}
-  save();
- }
- L.pos++;bar();
- const last=L.pos>=L.qs.length;
- $("sh").innerHTML=`<div class="sheet ${ok?"":"no"}" role="status"><div class="in"><div class="hd"><b>${ok?["Doğru!","Harika!","Aynen öyle!"][L.ok%3]:"Olmadı."}</b>${ok?`<span class="pill">${pill}</span>`:`<span class="st" style="font:700 13px var(--fb);color:var(--red)">${tag}</span>`}</div><p>${q[4]}</p><button class="cta" type="button" id="nx">${last?(L.review?"Tekrarı bitir":"Dersi bitir"):"Devam"}</button></div></div>`;
+ let pill="";
+ if(ok){L.combo++;L.ok++;const g=L.combo>=3?15:10;L.gain+=g;S.best[q.id]=Math.max(S.best[q.id]||0,g);pill=`+${g} XP${L.combo>=3?` · ${L.combo}'lü seri ×1,5`:""}`}
+ else{L.combo=0;L.miss++;L.hp--;if(!(q.id in S.best))S.best[q.id]=0}
+ save();L.pos++;bar();
+ const last=L.pos>=L.qs.length||L.hp<=0;
+ $("sh").innerHTML=`<div class="sheet ${ok?"":"no"}" role="status"><div class="in"><div class="hd"><b>${ok?["Doğru!","Harika!","Aynen öyle!"][L.ok%3]:"Olmadı."}</b>${ok?`<span class="pill">${pill}</span>`:`<span class="st hp" style="display:flex;gap:4px;align-items:center;font-weight:700;color:var(--red)">${ICO.heart}${L.hp} can kaldı</span>`}</div><p>${q[4]}</p><button class="cta" type="button" id="nx">${last?(L.hp<=0?"Sonuca bak":"Dersi bitir"):"Devam"}</button></div></div>`;
  $("nx").onclick=()=>last?finish():ask();$("nx").focus({preventScroll:true});
  $("view").style.paddingBottom=$("sh").firstChild.offsetHeight+"px";
 });
 function finish(){
  $("view").style.paddingBottom="";
- const on=(id,f)=>{const el=$(id);if(el)el.onclick=f};
- if(L.review){
-  const left=EIHR.due().length,tot=EIHR.all().length;
-  $("view").innerHTML=`<div class="done"><span class="lvl r">TEKRAR BİTTİ</span><div class="big">${L.ok}/${L.qs.length}</div><p style="margin:0;color:var(--mut);max-width:36ch">${L.learned?L.learned+" soru öğrenildi ve defterden çıktı. ":""}Defterde ${tot} soru var${left?", "+left+" tanesinin tekrar zamanı geldi":""}.</p>${left?`<button class="cta" type="button" id="rev">Kalanları tekrar et</button>`:""}<button class="cta ghost" type="button" id="nbb">Deftere dön</button></div>`;
-  L=null;bar();on("rev",startReview);on("nbb",()=>go("tekrar"));return}
- const x=L.x,wasNew=!S.done[x.id];
- S.done[x.id]=true;if(!L.miss)S.perfect++;bumpStreak();
- save();shout();document.dispatchEvent(new CustomEvent("quiz:lesson"));
+ const fail=L.hp<=0,x=L.x,wasNew=!S.done[x.id];
+ if(!fail){S.done[x.id]=true;if(!L.miss)S.perfect++;bumpStreak()}
+ save();shout();
  const nx=LESS[curIdx()];
- $("view").innerHTML=`<div class="done"><span class="lvl k">${L.miss?"DERS TAMAM":"HATASIZ DERS"}</span><div class="big">+${L.gain} XP</div><p style="margin:0;color:var(--mut);max-width:36ch">${wasNew?"Yolda bir adım ilerledin.":"Tekrar çözdün, en iyi XP'n saklandı."} Toplam ${fmt(XP())} XP.${L.nb?` Yanlış yaptığın ${L.nb} soru hata defterine eklendi; yarın tekrar gelecek.`:""}</p><div class="stats"><div><b>${L.ok}/${L.qs.length}</b><span>doğru</span></div><div><b>${L.nb}</b><span>deftere eklendi</span></div><div><b>${streakNow()}</b><span>gün seri</span></div></div>${nx?`<button class="cta" type="button" id="nxt">Sıradaki ders →</button>`:`<button class="cta" type="button" id="lig">Bütün dersler bitti · Lige bak</button>`}<button class="cta ghost" type="button" id="home">Yola dön</button></div>`;
+ $("view").innerHTML=fail?`<div class="done"><span class="lvl z">CANLARIN BİTTİ</span><h2>Bu ders bir dahaki sefere</h2><p style="margin:0;color:var(--mut);max-width:34ch">Doğru cevapların XP'si kaydedildi. Dersi baştan çözüp geçebilirsin.</p><div class="stats"><div><b>+${L.gain}</b><span>XP</span></div><div><b>${L.ok}/${L.qs.length}</b><span>doğru</span></div><div><b>${streakNow()}</b><span>gün seri</span></div></div><button class="cta" type="button" id="again">Tekrar dene</button><button class="cta ghost" type="button" id="home">Yola dön</button></div>`
+ :`<div class="done"><span class="lvl k">${L.miss?"DERS TAMAM":"HATASIZ DERS"}</span><div class="big">+${L.gain} XP</div><p style="margin:0;color:var(--mut)">${wasNew?"Yolda bir adım ilerledin.":"Tekrar çözdün, en iyi XP'n saklandı."} Toplam ${fmt(XP())} XP.</p><div class="stats"><div><b>${L.ok}/${L.qs.length}</b><span>doğru</span></div><div><b>${L.hp}</b><span>can kaldı</span></div><div><b>${streakNow()}</b><span>gün seri</span></div></div>${nx?`<button class="cta" type="button" id="nxt">Sıradaki ders →</button>`:`<button class="cta" type="button" id="lig">Bütün dersler bitti · Lige bak</button>`}<button class="cta ghost" type="button" id="home">Yola dön</button></div>`;
  bar();
- on("home",()=>{L=null;go("yol")});on("nxt",()=>start(nx.id));on("lig",()=>{L=null;go("lig")});
+ const on=(id,f)=>{const el=$(id);if(el)el.onclick=f};
+ on("again",()=>start(x.id));on("home",()=>{L=null;go("yol")});on("nxt",()=>start(nx.id));on("lig",()=>{L=null;go("lig")});
 }
 function badges(){
  $("bdg").innerHTML=BADGES.map(b=>{const on=b[2]();return `<div class="${on?"on":""}" aria-label="${b[1]}${on?", kazanıldı":", henüz yok"}">${ICO.medal}${b[1]}</div>`}).join("");
 }
-EIHR.bank=Q;
-document.addEventListener("nb:change",()=>{if(view==="tekrar")nbView()});
-addEventListener("hashchange",()=>{if(location.hash==="#tekrar"&&view!=="ders")go("tekrar");else if(location.hash==="#sinav"&&view==="tekrar")go("yol")});
-go(location.hash==="#tekrar"?"tekrar":"yol");shout();
+go("yol");shout();
 }
 </script>
 <script>
@@ -737,35 +591,6 @@ const $=id=>document.getElementById(id);
 function isoWeek(d){d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return d.getUTCFullYear()+"-W"+String(Math.ceil(((d-y)/864e5+1)/7)).padStart(2,"0")}
 const WK=isoWeek(new Date());
 $("lbwk").textContent=WK.replace(/^(\d+)-W(\d+)$/,"$1 · $2. HAFTA");
-// Ortak sayfanın adresi (bu dosya Claude dışında açılınca lig ve ekip paneli için buraya yönlendirilir)
-const SHARED="https://claude.ai/artifact/DoR9DRa43rBkRCYjEZh63K";
-// Haftalık puan: sınav ilerlemesi haftalar boyunca saklanabildiği için lige yalnızca bu hafta kazanılan XP yazılır.
-const BK="eihr-xp-base";
-function weekXP(x){let b=null;try{b=JSON.parse(localStorage.getItem(BK)||"null")}catch(e){}
- if(!b)b={week:WK,base:0};else if(b.week!==WK)b={week:WK,base:x};else if(b.base>x)b={week:WK,base:0};
- try{localStorage.setItem(BK,JSON.stringify(b))}catch(e){}return Math.max(0,x-b.base)}
-// Ekibin zayıf noktaları: her kişinin bu haftaki İLK cevapları "misses/<kişi>" belgesinde {week, r:{soruAnahtarı:[1, yanlışsa 1]}}.
-const TK="eihr-team-"+WK;let T={};try{T=JSON.parse(localStorage.getItem(TK)||"{}")||{}}catch(e){}
-let tdocs=[],tbusy=Promise.resolve();
-document.addEventListener("quiz:answer",e=>{const k=e.detail.k;if(k in T)return;T[k]=e.detail.ok?0:1;try{localStorage.setItem(TK,JSON.stringify(T))}catch(_){}});
-function pushTeam(){
- if(!db||!uid||!Object.keys(T).length)return;
- tbusy=tbusy.then(async()=>{
-  const ref=db.doc("misses/"+uid),cur=await ref.get(),o=cur.exists&&cur.data().week===WK?cur.data().r||{}:{};
-  const r={};Object.keys(T).forEach(k=>r[k]=[1,T[k]]);Object.assign(r,o);
-  if(Object.keys(r).length===Object.keys(o).length&&cur.exists&&cur.data().week===WK)return;
-  await ref.set({week:WK,r,at:Date.now()});
- }).catch(()=>{$("tpst").textContent="Ekip verin kaydedilemedi. Tabloya yazmak için sayfada katkı izni gerekiyor.";$("tpst").hidden=false});
-}
-document.addEventListener("quiz:lesson",pushTeam);
-function drawTeam(){
- const txt={};(window.EIHR&&EIHR.bank||[]).forEach(q=>txt[EIHR.key(q[1])]=q[1]);
- const ag={};tdocs.forEach(d=>Object.entries(d.r||{}).forEach(([k,v])=>{if(!txt[k])return;const a=ag[k]||(ag[k]={n:0,w:0});a.n+=1;a.w+=+v[1]||0}));
- const top=Object.entries(ag).filter(([,a])=>a.w>0).sort((x,y)=>(y[1].w/y[1].n-x[1].w/x[1].n)||(y[1].w-x[1].w)).slice(0,5);
- $("tpl").innerHTML=top.map(([k,a])=>{const p=Math.round(a.w/a.n*100);return `<li><span class="pc">%${p}</span><span class="tx"><b>${esc(txt[k])}</b><span>${a.n} kişiden ${a.w} kişi ilk denemede yanlış yaptı</span><i><u style="width:${p}%"></u></i></span></li>`}).join("");
- const ppl=tdocs.length;$("tpst").hidden=false;
- $("tpst").textContent=!ppl?"Bu hafta ekipten henüz kimse ders bitirmedi.":top.length?`Bu hafta ${ppl} kişinin cevaplarından.`:`Bu hafta ${ppl} kişi ders çözdü; ilk denemede yanlış yapılan soru yok.`;
-}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 let db=null,user=null,uid=null,rows=[],pending=null,mine=null;
 const NK="eihr-quiz-name";let myName="";try{myName=localStorage.getItem(NK)||""}catch(e){}
@@ -799,7 +624,7 @@ async function submit(d){
     if(!myName)$("lbn").classList.add("need");
   }catch(e){status("Skorun kaydedilemedi. Tabloya yazmak için sayfada katkı izni gerekiyor.")}
 }
-document.addEventListener("quiz:xp",e=>{const d={...e.detail,xp:weekXP(e.detail.xp)};mine=d;submit(d)});
+document.addEventListener("quiz:xp",e=>{mine=e.detail;submit(e.detail)});
 async function rename(){
   const v=clean($("lbn").value);if(v===myName)return;myName=v;$("lbn").classList.toggle("need",!v);
   try{localStorage.setItem(NK,v)}catch(e){}
@@ -809,11 +634,10 @@ async function rename(){
 $("lbn").addEventListener("change",rename);$("lbn").addEventListener("keydown",e=>{if(e.key==="Enter")$("lbn").blur()});
 (async()=>{
   const c=window.claude;
-  const link=`<a href="${SHARED}" target="_blank" rel="noopener" style="color:var(--gd);font-weight:700">Ortak sayfaya git →</a>`;
-  if(!c||!c.use){$("lbst").innerHTML='Ortak sıralama Claude\'da yayınlanan ekip sayfasında tutuluyor. '+link+' XP, seri, rozetler ve hata defterin bu cihazda saklanır.';$("tpst").innerHTML="Ekip paneli de ortak sayfada çalışır. "+link;document.querySelector("#qz .lbname").style.display="none";return}
+  if(!c||!c.use){$("lbst").innerHTML='Ortak sıralama Claude\'daki çevrimiçi sınavda tutuluyor. <a href="https://claude.ai/artifact/PLeW9zhPVngKCjt3cfPsWs" target="_blank" rel="noopener" style="color:var(--gd);font-weight:700">Sıralamaya git →</a> XP, seri ve rozetlerin bu cihazda saklanır.';document.querySelector("#qz .lbname").style.display="none";return}
   const timer=setTimeout(()=>status("Sıralama şu an yüklenemedi. Sayfayı daha sonra yeniden aç."),10000);
   [db,user]=await Promise.all([c.use("db"),c.use("user")]);
-  if(!db){clearTimeout(timer);status("Sıralamayı görmek için Claude hesabınla giriş yapman gerekiyor.");$("tpst").textContent="Ekip panelini görmek için Claude hesabınla giriş yapman gerekiyor.";return}
+  if(!db){clearTimeout(timer);status("Sıralamayı görmek için Claude hesabınla giriş yapman gerekiyor.");return}
   try{uid=user?await user.id():null}catch(e){}
   if(!myName&&user&&uid){try{const p=await user.profiles([uid]);const n=clean(p&&p[uid]&&p[uid].name);if(n){myName=n;$("lbn").value=n}}catch(e){}}
   db.collection("scores").where("week","==",WK).onSnapshot(snap=>{
@@ -821,10 +645,7 @@ $("lbn").addEventListener("change",rename);$("lbn").addEventListener("keydown",e
     rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(pts(b)-pts(a))||(a.at-b.at));
     draw();
   },()=>{clearTimeout(timer);status("Sıralama şu an yüklenemedi.")});
-  const tt=setTimeout(()=>{$("tpst").textContent="Ekip verisi şu an yüklenemedi."},10000);
-  db.collection("misses").where("week","==",WK).onSnapshot(snap=>{clearTimeout(tt);tdocs=snap.docs.map(d=>d.data());drawTeam()},()=>{clearTimeout(tt);$("tpst").textContent="Ekip verisi şu an yüklenemedi."});
   const p=pending||mine;pending=null;if(p)submit(p);
-  pushTeam();
 })();
 }
 </script>
@@ -832,7 +653,7 @@ $("lbn").addEventListener("change",rename);$("lbn").addEventListener("keydown",e
 <script>
 /* Sayfa geçişi: #sinav = vaka sınavı, diğer her şey = atölye */
 {const at=document.getElementById("at"),qz=document.getElementById("qz");
-function page(){const q=location.hash==="#sinav"||location.hash==="#tekrar";at.hidden=q;qz.hidden=!q;document.title=q?"E-İhracat Vaka Sınavı":"E-İhracat Destekleri Atölyesi";if(q)scrollTo(0,0)}
+function page(){const q=location.hash==="#sinav";at.hidden=q;qz.hidden=!q;document.title=q?"E-İhracat Vaka Sınavı":"E-İhracat Destekleri Atölyesi";if(q)scrollTo(0,0)}
 addEventListener("hashchange",page);page();}
 </script><script>
 /* Açık/koyu mod: seçim cihazda "eihr-theme" anahtarında saklanır */
@@ -846,12 +667,11 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paint);pain
 // Ana sayfa: öğrenme yolu (A tasarımı, 8 Aralık 2026). İlerleme localStorage "eihr-at-done".
 {
 const U=[
-["destekler","Hangi destekler sana açık?","Statü seç, açık destekleri gör. Bölüm sonundaki durak sorusunu doğru cevaplayınca durak biter.","Başla","#destekler"],
-["tablo","Büyük resim: 5 statü × 8 destek kalemi","Oranları ve limitleri tek tabloda gör, sonra durak sorusunu çöz.","Tabloyu aç","#tablo"],
-["surec","Süreç: kayıttan yıllık beyana","7 adımı kayan kartlarla geç; son kartta durak sorusu var. En sık yapılan iki hata da içinde.","Süreci aç","#surec"],
-["hesapla","Bir harcamanın ne kadarı geri döner?","Kendi rakamını gir, sonucu gör, sonra bir vakayı kendin hesapla.","Hesapla","#hesapla"],
+["destekler","Hangi destekler sana açık?","Statünü seç, sana açık destekleri gör. Yolun ilk durağı burası.","Başla","#destekler"],
+["surec","Süreç: kayıttan yıllık beyana","7 adımı kayan kartlarla geç. En sık yapılan iki hata da içinde.","Süreci aç","#surec"],
+["hesapla","Bir harcamanın ne kadarı geri döner?","Kendi rakamını gir, sonucu anında gör.","Hesapla","#hesapla"],
 ["sayilar","Akılda kalması gereken 10 sayı","Bunları bakmadan söyleyebiliyorsan sınava hazırsın.","Sayılara bak","#sayilar"],
-["degisti","16 Kasım'da ne değişti?","7 kural değişti: 5'i kolaylaştı, 2'si sıkılaştı. Listenin sonunda durak sorusu var.","Değişiklikleri gör","#degisti"]];
+["degisti","16 Kasım'da ne değişti?","7 kural değişti: 5'i kolaylaştı, 2'si sıkılaştı.","Değişiklikleri gör","#degisti"]];
 const K="eihr-at-done";let D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
 const q=s=>document.querySelector(s);
 function paintPath(){
@@ -861,45 +681,18 @@ function paintPath(){
  q("#gpi").style.width=(n/U.length*100)+"%";q("#gpb").setAttribute("aria-valuenow",n);q("#goc2").textContent=n+" / "+U.length+" durak";
  const b=q("#gob");
  if(cur){const i=U.indexOf(cur);q("#goe").textContent=n?"Kaldığın yer · "+(i+1)+". durak":"E-ihracat destekleri, sade anlatım";q("#got").textContent=cur[1];q("#god").textContent=cur[2];b.textContent=n?"Devam et":cur[3];b.setAttribute("href",cur[4]);b.removeAttribute("data-quiz");b.removeAttribute("target");}
- else{q("#goe").textContent="Yolun tamamı bitti";q("#got").textContent="Şimdi haftanın sınavıyla pekiştir";q("#god").textContent="Vaka soruları ve sabit süreç bölgesi, kolaydan zora. Yanlışların hata defterine düşer.";b.textContent="Pata Küte Öğren →";const z=q("#path li.qz a");b.setAttribute("href",z.getAttribute("href"));if(z.target){b.target=z.target;b.rel="noopener"}}
+ else{q("#goe").textContent="Yolun tamamı bitti";q("#got").textContent="Şimdi haftanın sınavıyla pekiştir";q("#god").textContent="45 yeni soru, kolaydan zora. Doğru cevaplar XP kazandırır.";b.textContent="Pata Küte Öğren →";const z=q("#path li.qz a");b.setAttribute("href",z.getAttribute("href"));if(z.target){b.target=z.target;b.rel="noopener"}}
 }
 function done(k){if(D[k])return;D[k]=1;try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}paintPath()}
-// Durak, yalnızca bölümdeki durak sorusu doğru cevaplanınca biter (ekranda durmak ya da tıklamak yetmez).
-// Her durakta iki soru var; yanlışta açıklama görünür, soru hata defterine düşer ve öteki soruyla yeniden denenir.
-const DQ={
-destekler:[["d","Şirket statüsündeki bir firma hangi destekten yararlanamaz?",["Sipariş karşılama","Pazaryeri entegrasyonu","Pazaryeri komisyonu"],1,"Pazaryeri entegrasyonu (Md. 17) yalnızca konsorsiyum, perakende site ve pazaryerine açık."],
- ["d","Hedef ülke bonusu (+20 puan) hangi destekte yok?",["Dijital pazaryeri tanıtım","Sipariş karşılama","Pazaryeri komisyonu"],2,"Bonus yalnızca pazaryeri tanıtımı, e-ihracat tanıtımı ve sipariş karşılamada var. Komisyon desteğinde oran %50."]],
-tablo:[["d","Yıllık toplam destek tavanı en düşük olan statü hangisi?",["Şirket","B2B platformu","Pazaryeri"],1,"B2B platformunun yıllık toplam tavanı yaklaşık 19,7 mn TL. Şirket için yaklaşık 74 mn TL, konsorsiyum, perakende site ve pazaryeri için yaklaşık 222 mn TL."],
- ["d","Şirket statüsünde sipariş karşılama desteğinin 2026 yıllık limiti yaklaşık ne kadar?",["37 mn TL","74 mn TL","123,3 mn TL"],0,"Şirket için sipariş karşılama limiti 36.993.646 TL, yani yaklaşık 37 mn TL. 74 mn TL şirketin yıllık toplam tavanı."]],
-surec:[["d","E-ihracat desteklerinde en sık yapılan hata hangisi?",["Ödeme başvurusunu erken yapmak","Ön onaydan önce harcama yapmak","Kartla ödeme yapmak"],1,"Destek süresi ön onayı izleyen ayın 1'inde başlar; öncesindeki harcama desteklenmez."],
- ["d","Ödeme başvurusu, ödeme belgesi tarihinden itibaren en geç ne kadar sürede yapılır?",["1 ay","6 ay","1 yıl"],1,"6 ay. Bu süreyi kaçırmak en sık yapılan ikinci hata."]],
-hesapla:[["d","Şirket hedef ülkede 100.000 TL pazaryeri reklamı verdi, reklamdan dönen satış 1.000.000 TL. Destek ne kadar?",["50.000 TL","70.000 TL","100.000 TL"],1,"Tavan 1.000.000 × %20 = 200.000 TL; harcama tavanın altında. Hedef ülkede oran %70: 100.000 × %70 = 70.000 TL."],
- ["d","Şirket hedef ülke dışında 300.000 TL pazaryeri reklamı verdi, dönen satış 1.000.000 TL. Destek ne kadar?",["100.000 TL","150.000 TL","140.000 TL"],0,"Tavan 1.000.000 × %20 = 200.000 TL, harcama buna indirilir. Hedef ülke dışında oran %50: 200.000 × %50 = 100.000 TL."]],
-sayilar:[["d","Sipariş karşılama gideri o ülkedeki e-ticaret satışının en fazla yüzde kaçı olabilir?",["%5","%10","%20"],1,"Fulfillment gideri o ülkedeki satışın %10'unu aşamaz. %20 sınırı pazaryeri reklamı için."],
- ["d","Pazaryeri entegrasyonu desteği için en az kaç SKU gerekir?",["100","1.000","10.000"],1,"En az 1.000 SKU."]],
-degisti:[["d","16 Kasım 2026'dan beri şirketin çevrim içi mağaza desteği için önceki yıl ihracatı en az ne kadar olmalı?",["250.000 $","500.000 $","1.000.000 $"],1,"Md. 18 (Değişik: 16/11/2026): şart 1 milyon $'dan 500 bin $'a indi."],
- ["d","Md. 20/A'ya göre 1 Ocak 2027'den itibaren yıllık toplam destek neyi geçemez?",["E-ihracat değerinin yarısını","Önceki yılın desteğini","Şirket sermayesinin %10'unu"],0,"Md. 20/A: yıllık toplam destek, yararlanıcının toplam e-ihracat değerinin yarısını geçemez. 1/1/2027'den itibaren yapılan faaliyetlere uygulanır."]]};
-const dqi={};
-function renderDQ(el,force){
- const k=el.dataset.k,qs=DQ[k];if(!qs)return;
- if(D[k]&&!force){el.classList.add("done");el.innerHTML=`<div class="dqh"><span>Durak sorusu</span><span>✓ Durak tamam</span></div><p class="fb">Bu durağı geçtin. Yanlış yaptığın sorular hata defterinde.</p><button type="button" class="nx">Yine de çöz</button>`;el.querySelector(".nx").onclick=()=>renderDQ(el,true);return}
- const i=dqi[k]||0,qq=qs[i%qs.length],ord=[...qq[2].keys()];for(let j=ord.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[ord[j],ord[r]]=[ord[r],ord[j]]}
- el.classList.remove("done");
- el.innerHTML=`<div class="dqh"><span>Durak sorusu · doğru cevap durağı bitirir</span></div><h3>${qq[1]}</h3>${ord.map(o=>`<button type="button" class="o" data-o="${o}">${qq[2][o]}</button>`).join("")}<div class="fbw" aria-live="polite"></div>`;
- el.onclick=e=>{const b=e.target.closest(".o");if(!b||b.disabled)return;const ok=+b.dataset.o===qq[3];
-  el.querySelectorAll(".o").forEach(x=>{x.disabled=true;if(+x.dataset.o===qq[3])x.classList.add("ok");else if(x===b)x.classList.add("bad")});
-  if(ok)EIHR.hit(qq);else EIHR.miss(qq);
-  el.querySelector(".fbw").innerHTML=`<p class="fb ${ok?"":"no"}"><b>${ok?"Doğru, durak tamam.":"Olmadı."}</b> ${qq[4]}${ok?"":" Bu soru hata defterine eklendi."}</p>${ok?"":`<button type="button" class="nx">Öteki soruyla dene</button>`}`;
-  if(ok){el.classList.add("done");done(k)}else el.querySelector(".nx").onclick=()=>{dqi[k]=i+1;renderDQ(el,force)};
- };
-}
-document.querySelectorAll(".dq[data-k]").forEach(el=>renderDQ(el));
-// Hata defteri kartı (ana sayfa)
-function paintNB(){const el=q("#nbk");if(!el||!window.EIHR)return;const a=EIHR.all(),d=EIHR.due();el.hidden=!a.length;if(!a.length)return;
- q("#nbkt").textContent=d.length?d.length+" soru tekrar bekliyor":"Defterde "+a.length+" soru var";
- q("#nbks").textContent=d.length?"Tekrar zamanı geldi. Aç ve çöz →":"Sıradaki tekrar "+EIHR.when(a[0].due)+". Yanlış yaptığın sorular aralıklı olarak tekrar gelir."}
-document.addEventListener("nb:change",paintNB);paintNB();
+// Bir bölüm 3 sn ekranda kalırsa ya da içinde bir şey seçilirse durak biter.
+const tm={};
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const k=e.target.dataset.k;if(e.isIntersecting){tm[k]=setTimeout(()=>done(k),3000)}else clearTimeout(tm[k])}),{threshold:.35});
+ [["destekler","#destekler"],["hesapla","#hesapla"],["sayilar","#sayilar"]].forEach(([k,s])=>{const el=q(s);if(el){el.dataset.k=k;io.observe(el)}});}
+["#chips","#map"].forEach(s=>{const el=q(s);if(el)el.addEventListener("click",()=>done("destekler"))});
+["#cs","#cd","#ca","#cv"].forEach(s=>{const el=q(s);if(el)el.addEventListener("input",()=>done("hesapla"))});
+const sc=q("#svc");if(sc)new MutationObserver(()=>{if(/^(\d+) \/ \1$/.test(sc.textContent.trim()))done("surec")}).observe(sc,{childList:true,characterData:true,subtree:true});
 const dg=q("#degisti"),dd=dg&&dg.querySelector("details");
+if(dd)dd.addEventListener("toggle",()=>{if(dd.open)done("degisti")});
 document.addEventListener("click",e=>{const a=e.target.closest('a[href="#degisti"]');if(a&&dd){dd.open=true}});
 if(location.hash==="#degisti"&&dd)dd.open=true;
 // Sınavdaki seri ve XP (aynı tarayıcıda sınav açıldıysa görünür).
@@ -907,7 +700,7 @@ try{let xp=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
  const st=JSON.parse(localStorage.getItem("eihr-quiz-streak")||"null"),d=new Date(),f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"),t=f(d);d.setDate(d.getDate()-1);
  const sn=st&&(st.last===t||st.last===f(d))?st.n:0,h=q("#hst");
  if(h&&(xp||sn)){h.innerHTML=(sn?'<span class="f" title="Gün serisi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg>'+sn+' gün</span>':"")+(xp?'<span class="x" title="Sınav XP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'+xp+' XP</span>':"");h.hidden=false}
- if(xp)q("#lgx").textContent="Sınav puanın: "+xp+" XP";
+ if(xp)q("#lgx").textContent="Bu haftaki puanın: "+xp+" XP";
 }catch(e){}
 paintPath();
 }
