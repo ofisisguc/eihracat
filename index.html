@@ -1,302 +1,340 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>E-İhracat Destekleri Atölyesi</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><script>try{var t=localStorage.getItem("eihr-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<style>
-/* Tek sayfa: atölye (#at) + vaka sınavı (#qz, adres #sinav). Haftalık yenileme yalnızca sınavdaki Q dizisini, wk satırını ve KEY'i değiştirir. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mut:light-dark(#5b6370,#9db3a6);--g:#00a862;--gd:light-dark(#007a47,#3fd48e);--mist:light-dark(#eafaf2,#0e2419);--line:light-dark(#dfe7e2,#1d3a2b);--card:light-dark(#fff,#0b1c13);--off:light-dark(#f5f7f6,#0a1810);--red:light-dark(#c0362c,#ff7a6e)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}body.lock{overflow:hidden}#at h1,#at h2,#at h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}#at h1{font-size:clamp(32px,5.4vw,52px)}#at h2{font-size:clamp(24px,3.4vw,32px)}#at h3{font-size:18px}#at a{color:inherit}#at .band{padding:clamp(32px,5vw,64px) max(5vw,16px)}#at .wrap{max-width:1100px;margin:0 auto}#at .lead{color:var(--mut);max-width:60ch;margin:8px 0 22px}#at svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}#at .top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}#at .top .in{box-sizing:content-box;max-width:1100px;margin:0 auto;padding:0 max(5vw,16px);display:flex;align-items:center;gap:8px;min-height:60px;flex-wrap:wrap}#at .brand{font:700 17px "Space Grotesk",sans-serif;text-decoration:none;white-space:nowrap;margin-right:auto;order:1}#at .menu{display:flex;gap:2px;order:2;overflow-x:auto;scrollbar-width:none}#at .menu a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:var(--mut);font:600 15px Inter,sans-serif;white-space:nowrap}#at .menu a:hover{background:var(--off);color:var(--ink)}#at .pk{order:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;background:var(--g);color:#fff;text-decoration:none;font:700 15px Inter,sans-serif;white-space:nowrap}#at .pk:hover{filter:brightness(1.07)}@media(max-width:760px){#at .brand{font-size:16px}#at .menu{order:4;flex-basis:100%;margin:0 -8px 6px}#at .top .in{min-height:56px;padding-top:6px}}#at .hero{background:var(--g);color:#fff}#at .hero p{font-size:18px;max-width:46ch;margin:12px 0 0;opacity:.95}#at .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}#at .cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:28px;text-decoration:none;font:700 17px Inter,sans-serif}#at .cta .main{background:#fff;color:#006b3e;box-shadow:0 4px 14px rgba(0,0,0,.18)}#at .cta .main:hover{transform:translateY(-1px)}#at .cta .sec{border:2px solid rgba(255,255,255,.75);color:#fff}#at .cta .sec:hover{background:rgba(255,255,255,.12)}#at .cta small{display:block;font:500 13px Inter,sans-serif;opacity:.75}@media(max-width:520px){#at .cta a{flex:1 1 100%}}#at .upd{background:light-dark(#fff8d6,#2a2408);border-bottom:1px solid var(--line)}#at .upd details{box-sizing:content-box;max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}#at .upd summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;font-weight:600;list-style:none}#at .upd summary::-webkit-details-marker{display:none}#at .upd summary::after{content:"Gör";margin-left:auto;color:var(--gd);font-weight:700}#at .upd details[open] summary::after{content:"Kapat"}#at .upd ul{margin:0 0 18px;padding-left:20px;max-width:80ch}#at .upd li{margin:8px 0}#at .chg{display:inline-block;background:#ffd84d;color:#0b0b10;border-radius:6px;padding:0 6px;font:600 12px Inter,sans-serif;margin-left:4px;white-space:nowrap;vertical-align:1px}#at .chg.u{background:light-dark(#fde7c2,#4a3410);color:var(--ink)}#at .was{display:block;font-size:13px;color:var(--mut);margin-top:2px}#at .seg{display:flex;background:var(--off);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;overflow-x:auto;scrollbar-width:none}#at .seg button{flex:1 0 auto;border:0;background:transparent;color:var(--mut);border-radius:10px;min-height:46px;padding:0 14px;font:600 15px Inter,sans-serif;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}#at .seg button:hover{color:var(--ink)}#at .seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}#at .seg button[aria-selected=true] svg.ic{color:var(--gd)}#at .spn{padding:18px 2px 4px}#at .spn .kim{font-size:17px;margin:0;max-width:60ch}#at .spn .kim b{color:var(--gd)}#at .sl{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}#at .sl li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.45}#at .sl li::before{content:"✓";color:var(--gd);font-weight:700}#at .sl em{font-style:normal;font-weight:700}#at .more{margin-top:12px}#at .more summary{cursor:pointer;font-weight:600;color:var(--gd);min-height:40px;display:flex;align-items:center}#at .more .body{padding:4px 0 6px;max-width:72ch;font-size:15px}#at .more .body p{margin:10px 0 0}#at .more .body .sl li::before{content:"•";color:var(--mut)}#at .map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}@media(max-width:820px){#at .map{grid-template-columns:repeat(2,minmax(0,1fr))}}#at .tile{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;min-height:104px;display:flex;flex-direction:column;gap:6px;font:inherit;transition:opacity .25s,border-color .2s}#at .tile:hover{border-color:var(--g)}#at .tile b{font:700 16px/1.2 "Space Grotesk",sans-serif}#at .tile .r{margin-top:auto;font-size:14px;color:var(--gd);font-weight:600}#at .tile.no{opacity:.38}#at .tile.no .r,#at .tile.dead .r{color:var(--mut);font-weight:500}#at .tile.dead{border-style:dashed;opacity:.6}#at .tile[aria-pressed=true]{border-color:var(--g);background:var(--mist)}#at .legend{font-size:14px;color:var(--mut);margin-top:12px}#at .detail{background:var(--mist);border-radius:14px;padding:18px 20px;margin-top:12px;display:none}#at .detail.on{display:block}#at .detail .m{font-size:13px;color:var(--mut)}#at .detail ul{margin:10px 0 0;padding-left:20px}#at .detail li{margin:5px 0}#at .kv{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:14px}#at .kv b{font-weight:600}#at .alt{background:var(--off)}#at .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}@media(max-width:760px){#at .calc{grid-template-columns:minmax(0,1fr)}}#at label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}#at select,#at input{width:100%;min-height:46px;font:16px Inter,sans-serif;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}#at .chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600}#at .chk input{width:22px;min-height:22px;height:22px}#at .out{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}#at .big{font:700 clamp(34px,6vw,52px)/1 "Space Grotesk";color:var(--gd);margin:6px 0 14px;white-space:nowrap}#at .bar{margin:10px 0}#at .bar .l{display:flex;justify-content:space-between;gap:8px;font-size:14px}#at .bar .l span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}#at .bar .t{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}#at .bar .t i{display:block;height:100%;background:var(--g);border-radius:6px;transition:width .4s}#at .bar.cut .t i{background:var(--red)}#at .why{font-size:14px;color:var(--mut);margin-top:12px}#at .why li{margin:3px 0}#at .nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}@media(max-width:820px){#at .nums{grid-template-columns:repeat(2,minmax(0,1fr))}}#at .num{background:var(--mist);border-radius:14px;padding:14px}#at .num b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--gd)}#at .num span{font-size:14px}#at .end{text-align:center}#at .end .cta{justify-content:center}#at .end .cta .main{background:var(--g);color:#fff}#at footer{border-top:1px solid var(--line)}#at .note{font-size:13px;color:var(--mut);max-width:80ch;margin:0}#at #sv{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column}#at #sv.on{display:flex}#at .svh{display:flex;align-items:center;gap:12px;padding:0 max(5vw,16px);min-height:60px;border-bottom:1px solid var(--line)}#at .svh a,#at .svh button{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;border:0;background:none;color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}#at .svh .ct{margin-left:auto;color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}#at .track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#at .track::-webkit-scrollbar{display:none}#at .slide{flex:0 0 100%;scroll-snap-align:center;overflow-y:auto;padding:clamp(24px,5vh,56px) max(5vw,16px)}#at .card{max-width:640px;margin:0 auto}#at .card .no{width:56px;height:56px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:700 24px "Space Grotesk"}#at .card .when{display:inline-block;margin-top:18px;background:var(--mist);color:var(--gd);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:700}#at .card h2{font-size:clamp(28px,6vw,40px);margin-top:10px}#at .card p{font-size:17px;line-height:1.6;margin:14px 0 0}#at .card .warn{margin-top:18px;border-left:4px solid var(--red);padding:8px 14px;background:var(--off);border-radius:0 10px 10px 0;font-size:15px}#at .card .fin{margin-top:26px}#at .card .fin a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:26px;background:var(--g);color:#fff;text-decoration:none;font:700 16px Inter,sans-serif}#at .svf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,16px) max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}#at .svf button{min-height:48px;min-width:96px;padding:0 18px;border-radius:24px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}#at .svf button.nx{background:var(--g);border-color:var(--g);color:#fff}#at .svf button:disabled{opacity:.35;cursor:default}#at .dots{display:flex;gap:6px}#at .dots button{min-width:0;width:10px;height:10px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--line)}#at .dots button[aria-current=true]{background:var(--g);width:24px;border-radius:5px}@media(max-width:420px){#at .svf button{min-width:0}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}#at .thm{order:3;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}#at .thm:hover{background:var(--off)}#at .thm svg{width:18px;height:18px}@media(max-width:520px){#at .thm span{display:none}#at .thm{padding:0 11px}}#at .sumd{display:inline-flex;align-items:center;gap:4px;margin-left:6px}#at .sumd i{width:8px;height:8px;border-radius:50%;background:var(--g)}#at .sumd i.down{background:var(--red)}#at .sumd em{font-style:normal;font-weight:500;font-size:13px;color:var(--mut);margin-left:6px}@media(max-width:520px){#at .sumd em{display:none}}#at .ccs{list-style:none;margin:0 0 20px!important;padding:0!important;max-width:none!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}#at .cc{margin:0!important;background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--g);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}#at .cc.down{border-top-color:var(--red)}#at .cc .ch{display:flex;justify-content:space-between;align-items:center;gap:8px}#at .cc .md{font:600 12px Inter,sans-serif;color:var(--mut)}#at .cc .ef{display:inline-flex;align-items:center;gap:3px;font:700 12px Inter,sans-serif;color:var(--gd);background:var(--mist);border-radius:20px;padding:2px 9px 2px 6px;white-space:nowrap}#at .cc.down .ef{color:var(--red);background:light-dark(#fdeeec,#2a1412)}#at .cc .ef svg,#at .cc .ar{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}#at .cc h3{font-size:17px}#at .cc .ba{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1.25fr);align-items:center;gap:6px}#at .cc .ar{width:20px;height:20px;color:var(--mut)}#at .cc small{display:block;font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}#at .cc .old s{color:var(--mut);font-size:14px;text-decoration-thickness:1.5px}#at .cc .new b{font:700 18px/1.2 "Space Grotesk",Inter,sans-serif;color:var(--gd)}#at .cc.down .new b{color:var(--red)}#at .cc .mn{margin:2px 0 0;font-size:14px;border-left:3px solid var(--line);padding-left:10px}#at .docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}#at .docs h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-family:Inter,sans-serif;margin-bottom:8px}#at .docs ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}#at .doc{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;min-height:64px}#at .doc:hover{border-color:var(--g)}#at .doc .ty{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--mist);color:var(--gd);font:700 11px Inter,sans-serif}#at .doc .tx{flex:1}#at .doc b{display:block;font-weight:600;line-height:1.3}#at .doc span.d{display:block;font-size:13px;color:var(--mut);margin-top:2px}#at .doc .go{color:var(--gd);font-weight:700;white-space:nowrap}#at .doc.now{border-color:var(--g)}#at .doc .nw{display:inline-block;margin-left:6px;background:var(--g);color:#fff;border-radius:6px;padding:0 6px;font:700 11px Inter,sans-serif;vertical-align:2px}
-:root #qz{--bg:#fbfcfb;--ink:#0b0b10;--mut:#5b6370;--g:#00a862;--gd:#007a47;--gx:#006b3e;--mist:#eafaf2;--ok:#d7f7e6;--line:#dfe7e2;--card:#fff;--red:#c0362c;--redbg:#fdeeec;--amber:#9a5b00;--amb:#fff1d6;
---gold:#ffd84d;--goldd:#c99a06;--lock:#e4e9e6;--lockd:#cfd6d2;--lbg:#c99a06;--lbs:#8a96a3;--lbb:#b5652b;--lbme:#fff6d6;
---fd:"Space Grotesk",Inter,system-ui,sans-serif;--fb:Inter,system-ui,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #qz{--bg:#07130d;--ink:#e8f3ec;--mut:#9db3a6;--gd:#3fd48e;--gx:#3fd48e;--mist:#0e2419;--ok:#0f3322;--line:#1d3a2b;--card:#0b1c13;--red:#ff7a6e;--redbg:#2a1412;--amber:#f0b040;--amb:#2a2108;--lock:#1a2c22;--lockd:#12211a;--lbme:#2a2510;color-scheme:dark}}:root[data-theme=dark] #qz{--bg:#07130d;--ink:#e8f3ec;--mut:#9db3a6;--gd:#3fd48e;--gx:#3fd48e;--mist:#0e2419;--ok:#0f3322;--line:#1d3a2b;--card:#0b1c13;--red:#ff7a6e;--redbg:#2a1412;--amber:#f0b040;--amb:#2a2108;--lock:#1a2c22;--lockd:#12211a;--lbme:#2a2510;color-scheme:dark}*{box-sizing:border-box;min-width:0}#qz{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}#qz h1,#qz h2,#qz h3{font-family:var(--fd);line-height:1.15;text-wrap:balance;margin:0}#qz button{font:inherit;color:inherit}:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}#qz svg.i{width:20px;height:20px;flex:none}#qz .app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}#qz .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 16px;min-height:56px}#qz .bar .st{display:flex;align-items:center;gap:5px;font:700 15px var(--fb)}#qz .bar .fire{color:#d9480f}#qz .bar .xp{color:var(--gd)}#qz .bar .hp{color:var(--red)}#qz .bar .back{margin-right:auto;font:600 14px var(--fb);color:var(--mut);text-decoration:none;white-space:nowrap}#qz .bar .x{margin-right:4px;border:0;background:none;font-size:26px;line-height:1;color:var(--mut);cursor:pointer;min-width:44px;min-height:44px}#qz .bar .pb{flex:1;height:14px;background:var(--lock);border-radius:7px;overflow:hidden}#qz .bar .pb i{display:block;height:100%;background:var(--g);border-radius:7px;transition:width .35s}#qz main{flex:1;padding:16px 16px 100px}#qz .hero{background:var(--g);color:#fff;border-radius:20px;padding:20px;margin-bottom:22px}#qz .hero .wk{margin:0;font:600 14px var(--fb);opacity:.9}#qz .hero h1{font-size:28px;margin-top:4px}#qz .hero p.s{margin:6px 0 0;opacity:.95;font-size:15px}#qz .hero .go{margin-top:14px;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:14px;border:0;border-bottom:4px solid #d5dbd7;background:#fff;color:#006b3e;font:700 16px var(--fb);cursor:pointer}#qz .reg{border-radius:16px;padding:14px 16px;margin:8px 0 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}#qz .reg small{display:block;font:700 12px var(--fb);letter-spacing:.05em;opacity:.85}#qz .reg b{font:700 18px var(--fd)}#qz .reg.k{background:var(--g);color:#fff}#qz .reg.o{background:#c77700;color:#fff}#qz .reg.z{background:#b8322a;color:#fff}#qz .reg.lk{background:var(--lock);color:var(--mut)}#qz .reg .pc{font:700 14px var(--fb);white-space:nowrap}#qz .path{display:flex;flex-direction:column;align-items:center;gap:16px;padding:4px 0 10px}#qz .node{position:relative;width:72px;height:72px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;font:700 22px var(--fd);color:#fff;transition:transform .15s}#qz .node:active{transform:translateY(3px)}#qz .node.dn{background:var(--g);box-shadow:0 5px 0 var(--gd)}#qz .node.cur{width:84px;height:84px;background:var(--gold);color:#0b0b10;box-shadow:0 6px 0 var(--goldd),0 0 0 8px color-mix(in srgb,var(--gold) 35%,transparent)}#qz .node.lk{background:var(--lock);box-shadow:0 5px 0 var(--lockd);color:var(--mut);cursor:not-allowed}#qz .node .tip{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 12px;font:700 13px var(--fb);white-space:nowrap}#qz .node .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink)}#qz .chest{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 22px;font-size:14px;color:var(--mut)}#qz .chest.got{border-style:solid;border-color:var(--g);background:var(--mist);color:var(--ink)}#qz .chest .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--lock);color:var(--mut);flex:none}#qz .chest.got .ic{background:var(--g);color:#fff}#qz .lvl{display:inline-block;border-radius:8px;padding:3px 10px;font:700 12px var(--fb);letter-spacing:.04em}#qz .lvl.k{background:var(--mist);color:var(--gd)}#qz .lvl.o{background:var(--amb);color:var(--amber)}#qz .lvl.z{background:var(--redbg);color:var(--red)}#qz .qh{font-size:22px;line-height:1.3;margin:12px 0 16px}#qz .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;min-height:54px;margin:10px 0;padding:12px 14px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);font:500 15.5px/1.4 var(--fb);cursor:pointer}#qz .opt b{font:700 14px var(--fd);color:var(--mut);flex:none;width:18px;margin-top:1px}#qz .opt:hover:not([disabled]){border-color:var(--g)}#qz .opt[disabled]{cursor:default}#qz .opt.ok{border-color:var(--g);background:var(--mist)}#qz .opt.bad{border-color:var(--red);background:var(--redbg)}#qz .sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:16px 16px max(18px,env(safe-area-inset-bottom));background:var(--ok);animation:up .25s ease-out}#qz .sheet.no{background:var(--redbg)}#qz .sheet .in{max-width:528px;margin:0 auto;display:flex;flex-direction:column;gap:8px}#qz .sheet .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}#qz .sheet .hd b{font:700 21px var(--fd);color:var(--gx)}#qz .sheet.no .hd b{color:var(--red)}#qz .sheet p{margin:0;font-size:14.5px;line-height:1.45}#qz .pill{background:var(--gold);color:#0b0b10;border-radius:8px;padding:3px 10px;font:700 13px var(--fb);white-space:nowrap}#qz .cta{display:flex;justify-content:center;align-items:center;width:100%;min-height:54px;border-radius:14px;border:0;border-bottom:4px solid var(--gd);background:var(--g);color:#fff;font:700 16px var(--fb);cursor:pointer;text-decoration:none}#qz .sheet.no .cta{background:var(--red);border-bottom-color:#8f2018}#qz .cta.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);border-bottom-width:4px}@keyframes up{from{transform:translateY(100%)}to{transform:none}}#qz .done{text-align:center;padding-top:30px;display:flex;flex-direction:column;align-items:center;gap:14px}#qz .done .big{font:700 56px/1 var(--fd);color:var(--gd)}#qz .done .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin:6px 0}#qz .done .stats div{background:var(--mist);border-radius:14px;padding:12px}#qz .done .stats b{display:block;font:700 22px var(--fd)}#qz .done .stats span{font-size:13px;color:var(--mut)}#qz .done .cta{max-width:360px}#qz .lg{background:#0b3d26;color:#fff;border-radius:20px;padding:20px;margin-bottom:14px}#qz .lg small{font:700 12px var(--fb);letter-spacing:.05em;opacity:.8}#qz .lg h2{font-size:26px;margin-top:4px}#qz .lg p{margin:4px 0 0;font-size:14px;opacity:.85}#qz .lbx{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px}#qz .lbl{list-style:none;margin:0;padding:0;display:grid;gap:2px}#qz .lbl li{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px}#qz .lbl li.me{background:var(--lbme);font-weight:600}#qz .lbl .rk{width:22px;text-align:center;font:700 16px var(--fd);color:var(--mut);font-variant-numeric:tabular-nums}#qz .lbl .r1{color:var(--lbg)}#qz .lbl .r2{color:var(--lbs)}#qz .lbl .r3{color:var(--lbb)}#qz .lbl .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--fd);background:var(--mist);color:var(--gd);flex:none}#qz .lbl li.me .av{background:var(--g);color:#fff}#qz .lbl .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#qz .lbl .sc{font:700 15px var(--fd);font-variant-numeric:tabular-nums;white-space:nowrap}#qz .lbl .cut{display:flex;align-items:center;gap:8px;color:var(--gd);font:700 11px var(--fb);letter-spacing:.06em;padding:2px 10px}#qz .lbl .cut::before,#qz .lbl .cut::after{content:"";flex:1;height:1px;background:var(--g)}#qz .lbl .gap{justify-content:center;color:var(--mut);padding:0}#qz .lbmsg{margin:10px 2px 0;color:var(--mut);font-size:14px}#qz .lbname{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}#qz .lbname label{font-weight:600;font-size:14px}#qz .lbname input{flex:1 1 200px;min-height:46px;font:16px var(--fb);padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}#qz .lbname input.need{border-color:var(--red)}#qz .sec{font:700 13px var(--fb);letter-spacing:.06em;color:var(--mut);margin:24px 2px 10px}#qz .bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#qz .bdg div{border-radius:14px;padding:12px 8px;text-align:center;background:var(--lock);color:var(--mut);font:600 12.5px/1.3 var(--fb)}#qz .bdg div.on{background:var(--mist);color:var(--ink)}#qz .bdg svg{display:block;margin:0 auto 6px;width:30px;height:30px}#qz .bdg div.on svg{color:var(--gd)}#qz .nav{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}#qz .nav .in{max-width:560px;margin:0 auto;display:flex}#qz .nav button,#qz .nav a{flex:1;min-height:60px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 12px var(--fb);color:var(--mut);cursor:pointer;text-decoration:none}#qz .nav [aria-current=page]{color:var(--gd)}#qz .note{font-size:12.5px;color:var(--mut);margin:28px 2px 0}
-/* tekrar destesi + konu haritası (9 Aralık 2026) */
-#qz .rev{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:0 0 18px;background:var(--card)}
-#qz .rev.due{border-color:#c77700;background:var(--amb)}
-#qz .rev .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--lock);color:var(--mut);flex:none;font:700 17px var(--fd)}
-#qz .rev.due .ic{background:#c77700;color:#fff}
-#qz .rev p{margin:0;flex:1 1 0;font-size:14px;color:var(--mut)}#qz .rev b{color:var(--ink)}
-#qz .rev button{width:100%;min-height:46px;padding:0 16px;border-radius:12px;border:0;border-bottom:3px solid #8f5600;background:#c77700;color:#fff;font:700 14px var(--fb);cursor:pointer;white-space:nowrap}
-#qz .tm{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
-#qz .tm h3{font-size:17px}.tm>p{margin:4px 0 10px;font-size:13.5px;color:var(--mut)}
-#qz .tr{margin:10px 0}.tr .l{display:flex;justify-content:space-between;gap:8px;font-size:14px}.tr .l span:last-child{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-#qz .tr .t{position:relative;height:10px;border-radius:5px;background:var(--lock);margin-top:4px;overflow:hidden}
-#qz .tr .t i{display:block;height:100%;border-radius:5px;background:var(--red)}.tr.ok .t i{background:var(--g)}.tr.na .t i{background:none}
-#qz .tr .t::after{content:"";position:absolute;left:80%;top:0;bottom:0;border-left:2px dashed var(--ink);opacity:.45}
-#qz .tm .wk{margin:12px 0 0;font-size:14px;padding:10px 12px;border-radius:12px;background:var(--amb)}
-#qz .tm .wk.ok{background:var(--mist)}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-[hidden]{display:none!important}#qz{background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);min-height:100vh}
+<title>E-İhracat Atölyesi</title>
+<meta name="claude:search" content="E-İhracat Atölyesi: e-ihracat devlet desteklerini tek öğrenme yolunda öğreten uygulama. Beş konu, her derste kısa okuma kartı ve üç soru, karşılaştırmalı dersler, tekrar destesi, haftalık lig ve hesaplama araçları.">
+<meta name="theme-color" content="#00a862">
+<script>try{var t=localStorage.getItem("eihr-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#f6f8f7;--card:#fff;--ink:#0b0b10;--mut:#5b6370;--line:#dfe7e2;--g:#00a862;--gd:#007a47;--mist:#eafaf2;--y:#ffd84d;--yl:#fff3b8;--or:#c77700;--orl:#fff1d6;--rd:#c0362c;--rdl:#fdeeec;--dk:#0b3d26;--sh:0 1px 2px rgba(11,61,38,.06),0 4px 14px rgba(11,61,38,.06)}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1210;--card:#151c19;--ink:#eef3f0;--mut:#9aa6a0;--line:#26312c;--mist:#11372a;--yl:#4a3f10;--orl:#3a2a0c;--rdl:#3a1714;--dk:#0f4a30;--sh:none}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]){color-scheme:dark;--bg:#0d1210;--card:#151c19;--ink:#eef3f0;--mut:#9aa6a0;--line:#26312c;--mist:#11372a;--yl:#4a3f10;--orl:#3a2a0c;--rdl:#3a1714;--dk:#0f4a30;--sh:none}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+a{color:var(--gd)}html[data-theme=dark] a{color:#3fd48e}
+button{font:inherit;color:inherit}
+button,a,input,select{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+svg.i{width:20px;height:20px;flex:none}
 
-/* Ana sayfa A: öğrenme yolu */
-#at .hst{order:3;display:flex;gap:12px;font:700 15px Inter,sans-serif}
-#at .hst span{display:inline-flex;align-items:center;gap:4px}
-#at .hst .f{color:light-dark(#c2410c,#ff9a5c)}
-#at .hst .x{color:var(--gd)}
-#at .hst svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#at .home{padding-top:clamp(20px,3vw,32px)}
-#at .hm{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
-#at .hl{flex:999 1 540px;display:flex;flex-direction:column;gap:18px}
-#at .hr{flex:1 1 300px;display:flex;flex-direction:column;gap:16px}
-#at .gocard{background:var(--g);color:#fff;border-radius:20px;padding:24px 26px}
-#at .gocard .ey{margin:0;font-weight:600;opacity:.92}
-#at .gocard h1{font-size:clamp(28px,4vw,40px);margin-top:6px}
-#at .gocard .gd{margin:8px 0 0;font-size:17px;max-width:48ch;opacity:.95}
-#at .gpb{height:14px;background:rgba(255,255,255,.3);border-radius:7px;margin-top:18px;overflow:hidden}
-#at .gpb i{display:block;height:100%;width:0;background:#fff;border-radius:7px;transition:width .4s}
-#at .gact{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
-#at .gbtn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:14px;background:#fff;color:#006b3e;font-weight:700;text-decoration:none;border-bottom:4px solid #d5dbd7}
-#at .gbtn:active{transform:translateY(2px)}
-#at .gcount{font-weight:600;opacity:.9}
-#at .pth{font-size:24px;margin-top:6px}
-#at .path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-#at .path a{display:flex;align-items:center;gap:16px;padding:12px 16px;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;text-decoration:none;color:var(--ink);background:var(--card)}
-#at .path a:hover{border-color:var(--g)}
-#at .path .nd{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;font:700 20px "Space Grotesk",sans-serif;background:light-dark(#e8ece9,#1a2e23);color:var(--mut);box-shadow:0 4px 0 light-dark(#c9d1cc,#10211a)}
-#at .path .tx{flex:1}
-#at .path .tx b{display:block;font:700 18px "Space Grotesk",sans-serif;line-height:1.2}
-#at .path .tx span{display:block;font-size:14px;color:var(--mut);margin-top:2px}
-#at .path .st{font-weight:700;font-size:14px;color:var(--gd);white-space:nowrap}
-#at .path li.dn .nd{background:var(--g);color:#fff;box-shadow:0 4px 0 #007a47}
-#at .path li.cur a{border-color:#ffc83d;background:light-dark(#fffbea,#2a2408)}
-#at .path li.cur .nd{background:#ffc83d;color:#0b0b10;box-shadow:0 4px 0 #d9a21b}
-#at .path li.cur .st{color:var(--ink)}
-#at .path li.qz a{border:2px dashed var(--g);background:var(--mist)}
-#at .path li.qz .nd{border-radius:14px;background:var(--g);color:#fff;box-shadow:none}
-#at .path li.qz svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#at .hc{border:2px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
-#at .hc h2{font-size:20px}
-#at .ey2{margin:0 0 4px;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:light-dark(#8a5a00,#f0b040)}
-#at .vz{margin-top:16px}
-#at .vz>b{display:block;font-size:14px;font-weight:600}
-#at .vz p{margin:6px 0 0;font-size:13px;color:var(--mut)}
-#at .bars{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:8px;font-size:13px;color:var(--mut)}
-#at .bars .nw{color:var(--ink);font-weight:700}
-#at .bars .bo,#at .bars .bn{height:20px;border-radius:5px;font-size:12px;line-height:20px;padding-left:8px}
-#at .bars .bo{background:light-dark(#e8ece9,#1a2e23)}
-#at .bars .bn{width:50%;background:var(--g);color:#fff;font-weight:700}
-#at .bars .bn i{font-style:normal;white-space:nowrap}
-#at .mo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:8px;font-size:11px;text-align:center}
-#at .mo span{padding:6px 0;border-radius:6px;background:var(--off)}
-#at .mo .on{background:var(--g);color:#fff;font-weight:700}
-#at .mo .off{color:var(--mut);text-decoration:line-through}
-#at .vz.rg{display:flex;gap:12px;align-items:center}
-#at .vz.rg p{margin:0;font-size:14px;color:var(--ink)}
-#at .vz.rg svg{width:44px;height:44px;flex:none}
-#at .r0,#at .r1{fill:none;stroke-width:6}
-#at .r0{stroke:light-dark(#e8ece9,#1a2e23)}
-#at .r1{stroke:var(--g);stroke-dasharray:47 95;transform:rotate(-90deg);transform-origin:18px 18px}
-#at .hl2{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;font-weight:700;font-size:14px;color:var(--gd);text-decoration:none}
-#at .hh{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#at .hh .hl2{margin:0}
-#at .dl{list-style:none;margin:8px 0 0;padding:0}
-#at .dl a{display:flex;align-items:center;gap:10px;min-height:46px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
-#at .dl li:last-child a{border-bottom:0}
-#at .dl .ty{font:700 11px Inter,sans-serif;background:light-dark(#fde2e0,#3a1714);color:light-dark(#9b1c13,#ff9a90);border-radius:6px;padding:3px 6px}
-#at .dl .t{flex:1;font-size:15px}
-#at .dl .nw2{font:700 11px Inter,sans-serif;background:#ffe58a;color:#0b0b10;border-radius:6px;padding:2px 6px}
-#at .hc.lg{display:block;background:#0b3d26;border-color:#0b3d26;color:#fff;text-decoration:none}
-#at .hc.lg .ey2{color:#bfe8d2}
-#at .hc.lg .lgx{display:block;font:700 22px "Space Grotesk",sans-serif;margin:2px 0 6px}
-#at .hc.lg span{font-size:14px;opacity:.88}
-</style><style id="mobil-duzeltme">
-/* Mobil ekran kayması düzeltmesi (9 Aralık 2026): sayfa yana kaymasın, çift dokunuşta yakınlaşmasın, adres çubuğu açılıp kapanınca zıplamasın. */
-html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
-body{overflow-wrap:break-word}
-img,video,canvas,iframe,table{max-width:100%}
-.ccs{grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr))!important}
-.track{overscroll-behavior:contain!important}
-.slide{overscroll-behavior-y:contain}
-body.lock{overscroll-behavior:none}
-.app{min-height:100dvh!important}
-</style>
-<style id="kontrol-css">
-/* "Desteklenir mi?" kontrolü (9 Aralık 2026) */
-.menu a{flex:none}
-#kontrol .ck{max-width:720px;background:var(--card,#fff);border:1.5px solid var(--line,#dfe7e2);border-radius:18px;padding:18px}
-#kontrol .ck label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
-#kontrol .ck select{width:100%;min-height:46px;font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line,#dfe7e2);background:var(--bg,#fff);color:inherit;margin-bottom:12px}
-#kontrol .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:0 14px}
-#kontrol .qs{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
-#kontrol .qs li{border-radius:14px;padding:12px 14px;background:var(--bg,#f6f8f7);border:1.5px solid var(--line,#dfe7e2)}
-#kontrol .qs li p{margin:0 0 8px;font-weight:600}
-#kontrol .qs li small{display:block;font-weight:400;color:var(--mut,#5b6370);margin-top:2px}
-#kontrol .yn{display:flex;gap:8px}
-#kontrol .yn button{min-height:44px;min-width:84px;border-radius:12px;border:1.5px solid var(--line,#dfe7e2);background:var(--card,#fff);color:inherit;font:600 15px inherit;cursor:pointer}
-#kontrol .yn button[aria-pressed=true]{background:var(--g,#00a862);border-color:var(--g,#00a862);color:#fff}
-#kontrol .yn button.no[aria-pressed=true]{background:#c0362c;border-color:#c0362c}
-#kontrol .qs li.off{opacity:.45}
-#kontrol .vd{margin-top:14px;border-radius:14px;padding:14px 16px;background:var(--mist,#eafaf2)}
-#kontrol .vd.bad{background:#fdeeec;color:#7a1f18}
-#kontrol .vd h3{margin:0 0 6px;font-size:18px}
-#kontrol .vd p{margin:0 0 8px}
-#kontrol .vd ul{margin:6px 0 0;padding-left:20px}#kontrol .vd li{margin:4px 0}
-#kontrol .vd .was,#kontrol .vd .chg{display:none}
-#kontrol .vd a{color:inherit;font-weight:600}
-#kontrol .fine{font-size:13px;color:var(--mut,#5b6370);margin:10px 0 0}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #kontrol .vd.bad{background:#2a1412;color:#ffb3ab}}
-:root[data-theme=dark] #kontrol .vd.bad{background:#2a1412;color:#ffb3ab}
-</style>
-</head><body>
-<div id="at">
+/* Başlık */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .w{max-width:1280px;margin:0 auto;height:60px;padding:0 16px;display:flex;align-items:center;gap:16px}
+.brand{font:700 18px "Space Grotesk";margin-right:auto;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--g);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.tnav{display:none;gap:4px}
+.tnav a{min-height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:10px;text-decoration:none;color:var(--mut);font:600 15px Inter}
+.tnav a[aria-current=page]{background:var(--mist);color:var(--gd)}
+html[data-theme=dark] .tnav a[aria-current=page]{color:#3fd48e}
+.stats{display:flex;gap:10px;align-items:center;font:700 14px Inter;white-space:nowrap}
+.stats .sf{color:#d9480f}.stats .sx{color:var(--gd)}
+html[data-theme=dark] .stats .sx{color:#3fd48e}
+.stats .su{background:var(--mist);color:var(--gd);border-radius:8px;padding:3px 8px;font-size:13px}
+.thm{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:0 10px;display:flex;align-items:center;gap:6px;cursor:pointer;font:600 14px Inter}
+.thm span{display:none}
 
-<header class="top"><div class="in">
-<a class="brand" href="#">E-İhracat Atölyesi</a>
-<nav class="menu" aria-label="Bölümler">
-<a href="#destekler">Destekler</a>
-<a href="#surec">Süreç</a>
-<a href="#hesapla">Hesapla</a>
-<a href="#kontrol">Desteklenir mi?</a>
-<a href="#sayilar">10 sayı</a>
-<a href="#evraklar">Evraklar</a>
+/* Alt menü (telefon) */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bnav a{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--mut);font:600 12px Inter;border-radius:12px}
+.bnav a[aria-current=page]{color:var(--gd)}
+html[data-theme=dark] .bnav a[aria-current=page]{color:#3fd48e}
+.bnav a .dot{position:relative}
+.bnav a .dot b{position:absolute;top:-6px;right:-10px;background:var(--or);color:#fff;border-radius:9px;font:700 11px Inter;padding:1px 5px}
+
+/* Düzen */
+.app{max-width:1280px;margin:0 auto;padding:14px 16px 96px}
+.learn{display:grid;gap:20px}
+.learn .stage{display:none}
+body.v-ders .learn .side{display:none}
+body.v-ders .learn .stage{display:block}
+body .view{display:none}
+body.v-ogren .vw-learn,body.v-ders .vw-learn{display:block}
+body.v-tekrar .vw-tekrar,body.v-lig .vw-lig,body.v-araclar .vw-araclar{display:flex}
+@media(min-width:900px){
+ .tnav{display:flex}.bnav{display:none}.thm span{display:inline}
+ .app{padding:24px 24px 48px}
+ .learn{grid-template-columns:340px minmax(0,1fr);align-items:start}
+ .learn .side{display:block!important;position:sticky;top:84px;max-height:calc(100dvh - 100px);overflow:auto;padding-right:4px}
+ .learn .stage{display:block}
+ .side .pnode,.side .prc{display:none}.side .plist{display:flex}
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh)}
+.eb{font:700 12px Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:3px 10px;font:700 12px Inter;background:var(--mist);color:var(--gd)}
+.chip.y{background:var(--yl);color:#7a5600}.chip.o{background:var(--orl);color:#9a5b00}.chip.r{background:var(--rdl);color:var(--rd)}
+html[data-theme=dark] .chip{color:#3fd48e}html[data-theme=dark] .chip.y,html[data-theme=dark] .chip.o{color:#ffd84d}html[data-theme=dark] .chip.r{color:#ff8a80}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:14px;border:0;border-bottom:4px solid var(--gd);background:var(--g);color:#fff!important;font:700 16px Inter;text-decoration:none;cursor:pointer}
+.btn:active{transform:translateY(2px);border-bottom-width:2px}
+.btn.full{width:100%}
+.btn.ghost{background:var(--card);color:var(--ink)!important;border:1.5px solid var(--line);border-bottom-width:4px}
+.btn.red{background:var(--rd);border-bottom-color:#8f2018}
+.btn.org{background:var(--or);border-bottom-color:#8a5300;min-height:40px;font-size:14px;padding:0 14px;border-bottom-width:3px}
+.lnk{background:none;border:0;padding:0;color:var(--gd);font:700 15px Inter;cursor:pointer;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+html[data-theme=dark] .lnk{color:#3fd48e}
+
+/* Öğrenme yolu */
+.side{display:flex;flex-direction:column;gap:12px}
+.rev{display:flex;gap:12px;align-items:center;border:1.5px solid var(--or);background:var(--orl);border-radius:16px;padding:12px 14px}
+.rev .n{width:38px;height:38px;border-radius:12px;background:var(--or);color:#fff;display:grid;place-items:center;font:700 16px "Space Grotesk";flex:none}
+.rev p{margin:0;flex:1;font-size:14px;line-height:1.35}
+.kon{border-radius:16px;padding:14px 16px;background:var(--card);border:1px solid var(--line);display:block;width:100%;text-align:left;cursor:pointer}
+.kon .h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kon h3{font-size:18px}
+.kon.done{background:var(--g);border-color:var(--g);color:#fff}.kon.done .eb{color:#fff;opacity:.85}
+.kon.cur{background:var(--dk);border-color:var(--dk);color:#fff}.kon.cur .eb{color:#fff;opacity:.8}
+.mb{margin-top:10px;height:8px;border-radius:4px;background:#e4e9e6;position:relative}
+.kon.cur .mb,.kon.done .mb{background:rgba(255,255,255,.22)}
+.mb i{display:block;height:100%;border-radius:4px;background:var(--g)}
+.kon.cur .mb i,.kon.done .mb i{background:#3fd48e}
+.mb:after{content:"";position:absolute;left:80%;top:-3px;bottom:-3px;border-left:2px dashed var(--mut)}
+.kon.cur .mb:after,.kon.done .mb:after{border-color:#fff}
+/* telefon: zikzak düğümler */
+.pnode{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 4px}
+.pn{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.pn .c{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;flex:none;background:#e4e9e6;box-shadow:0 5px 0 #c9d2cd;color:var(--mut)}
+.pn.dn .c{background:var(--g);box-shadow:0 5px 0 var(--gd);color:#fff}
+.pn.cu .c{width:76px;height:76px;background:var(--y);box-shadow:0 6px 0 #d9a900,0 0 0 8px var(--yl);color:var(--ink)}
+.pn .t{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:2px;max-width:170px}
+.pn.cu .t{color:var(--ink)}.pn.cu .t b{font-size:15px}
+.pn .t .cmp{align-self:flex-start}
+.pn:nth-child(4n+1){margin-left:-90px}.pn:nth-child(4n+2){margin-left:10px}.pn:nth-child(4n+3){margin-left:90px}.pn:nth-child(4n){margin-left:10px}
+.prc{display:flex;justify-content:center}
+.prc button{border:1.5px dashed var(--line);background:var(--card);border-radius:12px;min-height:40px;padding:0 14px;font:600 14px Inter;color:var(--mut);cursor:pointer}
+/* masaüstü: liste */
+.plist{display:none;flex-direction:column;gap:2px;margin-top:6px}
+.pl{width:100%;display:flex;align-items:center;gap:10px;min-height:42px;padding:0 10px;border-radius:10px;border:0;background:transparent;cursor:pointer;text-align:left;font:600 14px Inter}
+.pl:hover{background:var(--mist)}
+.pl[aria-current=true]{background:var(--mist)}
+.pl .d{width:22px;height:22px;border-radius:50%;flex:none;border:2.5px solid var(--g);display:grid;place-items:center}
+.pl.dn .d{background:var(--g);border-color:var(--g)}
+.pl.cu .d{background:var(--y);border:0;box-shadow:0 0 0 4px var(--yl)}
+.pl .no{color:var(--mut);width:28px;flex:none}
+.pl.pr{color:var(--mut);font-weight:500}.pl.pr .d{border-style:dashed}
+.kgrp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.kgrp .kon{border:0;padding:4px 6px;background:none;color:inherit;cursor:default}
+.kgrp .kon .eb{color:var(--mut);opacity:1}
+.qz{display:flex;gap:12px;align-items:center;background:var(--dk);color:#fff;border-radius:16px;padding:14px 16px;text-decoration:none}
+.qz p{margin:0;flex:1;font-size:14px}.qz b{display:block;font:700 16px "Space Grotesk"}
+html[data-theme=dark] .qz{color:#fff}
+
+/* Ana panel (masaüstü) */
+.home{display:grid;gap:16px}
+.cont{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.cont h2{font-size:26px;margin:6px 0 4px}.cont p{margin:0;color:var(--mut)}
+.tmap .tr{margin:10px 0}
+.tr .l{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.tr .t{height:10px;border-radius:5px;background:#e4e9e6;position:relative;margin-top:5px}
+html[data-theme=dark] .tr .t,html[data-theme=dark] .mb{background:#26312c}
+.tr .t i{display:block;height:100%;border-radius:5px;background:var(--or)}
+.tr.ok .t i{background:var(--g)}.tr.na{color:var(--mut)}
+.tr .t:after{content:"";position:absolute;left:80%;top:-3px;bottom:-3px;border-left:2px dashed var(--mut)}
+
+/* Ders */
+.les{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.lh{display:flex;align-items:center;gap:12px}
+.x{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:none;font-size:28px;line-height:1;color:var(--mut);cursor:pointer;border-radius:12px}
+.pb{flex:1;height:12px;border-radius:6px;background:#e4e9e6}
+html[data-theme=dark] .pb{background:#26312c}
+.pb i{display:block;height:100%;border-radius:6px;background:var(--g);transition:width .3s}
+.lh .c{font:700 13px Inter;color:var(--mut)}
+.les h1{font-size:clamp(24px,4vw,30px)}
+.lead{margin:0;color:var(--mut);font-size:16px}
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fx div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.fx b{display:block;font:700 26px "Space Grotesk"}.fx b.g{color:var(--gd)}
+html[data-theme=dark] .fx b.g{color:#3fd48e}
+.fx span{font-size:13px;color:var(--mut)}
+.tip{background:var(--yl);border-radius:14px;padding:12px 14px;font-size:15px}
+html[data-theme=dark] .tip{color:#fff3b8}
+.tip>b:first-child{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.src{font-size:13px;color:var(--mut)}
+.sl{margin:0;padding-left:20px}.sl li{margin:5px 0}
+em{font-style:normal;font-weight:700}
+.chg{display:inline-block;margin-left:6px;background:var(--y);color:#3b2d00;border-radius:6px;padding:0 6px;font:700 11px Inter;vertical-align:1px}
+.was{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font:600 14px Inter;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.dark{background:var(--dk);color:#fff;border-radius:18px;padding:16px}
+.dark .eb{color:#9fe3bf}
+.dark .seg button{background:rgba(255,255,255,.1);border-color:transparent;color:#fff}
+.dark .seg button.ok{background:#3fd48e;color:#0b0b10}.dark .seg button.no{background:var(--rd)}
+.dark p{margin:8px 0 0;font-size:14px}
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--card);font-size:14px}
+.row b{font:700 14px "Space Grotesk"}.row span{color:var(--gd);font-weight:600}
+html[data-theme=dark] .row span{color:#3fd48e}
+.row small{grid-column:2;color:var(--mut);font-size:12px;margin-top:-6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair>div{border:1px solid var(--line);border-top:4px solid var(--g);border-radius:14px;padding:12px;background:var(--card)}
+.pair>div+div{border-top-color:#3b6fd8}
+.pair h3{font-size:16px;margin:2px 0 6px}.pair p{margin:0;font-size:14px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{border:1.5px solid var(--g);background:var(--mist);border-radius:12px;padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.tile .r{font-size:12px;color:var(--gd)}
+.tile.no{border-color:var(--line);background:var(--card);color:var(--mut)}.tile.no .r{color:var(--mut)}
+.tile.dead{border-style:dashed;border-color:var(--line);background:none;color:var(--mut);text-decoration:line-through}
+.tile[aria-pressed=true]{outline:3px solid var(--y)}
+html[data-theme=dark] .tile .r{color:#3fd48e}
+.det{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);font-size:14px}
+.det ul{margin:8px 0 0;padding-left:18px}.det li{margin:4px 0}
+.bars .b{margin:8px 0}
+.bars .l{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.bars .t{height:14px;border-radius:7px;background:#e4e9e6;margin-top:4px}
+html[data-theme=dark] .bars .t{background:#26312c}
+.bars .t i{display:block;height:100%;border-radius:7px;background:var(--g)}
+.bars .b.cut .t i{background:var(--or)}
+.frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.frm label{display:flex;flex-direction:column;gap:4px;font:600 13px Inter;color:var(--mut)}
+.frm input,.frm select{min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:500 16px Inter;background:var(--card);color:var(--ink)}
+.frm .ck{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:15px;min-height:44px}
+.frm .ck input{min-height:0;width:20px;height:20px}
+.res{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-radius:14px;background:var(--mist);padding:12px 14px;margin-top:10px}
+.res b{font:700 26px "Space Grotesk";color:var(--gd)}
+html[data-theme=dark] .res b{color:#3fd48e}
+.why{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mut)}
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.tl:before{content:"";position:absolute;left:8%;right:8%;top:9px;border-top:2px solid var(--line)}
+.tl>div{position:relative;font-size:13px}
+.tl .o{width:20px;height:20px;border-radius:50%;background:var(--card);border:4px solid var(--g);margin-bottom:8px}
+.tl .o.w{border-color:var(--or)}.tl .o.s{border-color:#5b6370}
+.tl .dt{font:700 13px Inter;color:var(--gd)}.tl .dt.w{color:var(--or)}
+.tl b{display:block;font:700 15px "Space Grotesk";margin:2px 0}
+.tl span{color:var(--mut);font-size:12px}
+.err{background:var(--rdl);border-radius:12px;padding:10px 12px;font-size:14px}
+.err b{color:var(--rd)}
+.step{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card);min-height:220px;display:flex;flex-direction:column;gap:8px}
+.step .no{width:40px;height:40px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center;font:700 18px "Space Grotesk"}
+.step p{margin:0}.step .warn{background:var(--rdl);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--rd);font-weight:600}
+.stnav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.kq li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.kq li.off{opacity:.45}
+.kq p{margin:0 0 8px;font-size:14px;font-weight:600}.kq small{display:block;font-weight:400;color:var(--mut);margin-top:2px}
+.yn{display:flex;gap:8px}
+.yn button{min-height:40px;min-width:80px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:700 14px Inter;cursor:pointer}
+.yn button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.yn button.no[aria-pressed=true]{background:var(--rd);border-color:var(--rd)}
+.vd{border-radius:14px;padding:14px;background:var(--mist);font-size:14px}.vd.bad{background:var(--rdl)}
+.vd h3{font-size:17px}.vd ul{margin:6px 0 0;padding-left:18px}.vd p{margin:6px 0 0}
+.chs{display:grid;gap:10px}
+.ch{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
+.ch .h{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ch h3{font-size:16px;margin:6px 0}
+.ch .ew{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.ch .ew div{border-radius:10px;padding:8px 10px;font-size:14px}
+.ch .ew .e{background:#eef1ef;color:var(--mut);text-decoration:line-through}
+html[data-theme=dark] .ch .ew .e{background:#1c2420}
+.ch .ew .s{background:var(--mist);font-weight:700}
+.ch .ew small{display:block;font:700 11px Inter;letter-spacing:.04em;text-decoration:none;text-transform:uppercase}
+.ch p{margin:8px 0 0;font-size:14px}
+.sort .yn button{min-width:110px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.num{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);cursor:pointer;text-align:left;font-size:14px}
+.num b{display:block;font:700 24px "Space Grotesk";color:var(--gd)}
+html[data-theme=dark] .num b{color:#3fd48e}
+.num.hid span{filter:blur(5px)}
+.docs{display:grid;gap:8px}
+.doc{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.doc i{font:700 11px Inter;font-style:normal;background:var(--mist);color:var(--gd);border-radius:6px;padding:3px 6px;flex:none}
+.doc span{flex:1;font-size:14px}.doc small{display:block;color:var(--mut);font-size:12px}
+/* Soru */
+.qh{font:700 clamp(19px,2.6vw,23px)/1.3 "Space Grotesk";margin:2px 0 4px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:54px;padding:10px 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--card);cursor:pointer;font:500 16px Inter}
+.opt .k{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;font:700 13px Inter;color:var(--mut);flex:none}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--g);background:var(--mist)}.opt.bad{border-color:var(--rd);background:var(--rdl)}
+.sheet{position:sticky;bottom:0;margin:8px -16px -96px;padding:16px 16px calc(84px + env(safe-area-inset-bottom));background:#d7f7e6;display:flex;flex-direction:column;gap:10px;border-radius:18px 18px 0 0;color:#0b0b10}
+.sheet.no{background:#fdeeec}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sheet .hd b{font:700 22px "Space Grotesk";color:#007a47}.sheet.no .hd b{color:#c0362c}
+.sheet .pill{font:700 13px Inter;background:#ffd84d;border-radius:8px;padding:3px 9px}.sheet.no .pill{background:#fff}
+.sheet p{margin:0;font-size:15px}
+.sheet .back{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;border:0;cursor:pointer;text-align:left;font:500 14px Inter;color:#0b0b10}
+.sheet .back span{flex:1}
+@media(min-width:900px){.sheet{position:static;margin:8px 0 0;padding:16px;border-radius:18px}}
+.done{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 0}
+.done .big{width:96px;height:96px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:44px}
+.done .sc{display:flex;gap:10px}
+.done .sc div{border:1px solid var(--line);border-radius:14px;padding:10px 16px;background:var(--card)}
+.done .sc b{display:block;font:700 24px "Space Grotesk"}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* Lig */
+.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lb li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.lb li.me{border-color:var(--g);background:var(--mist)}
+.lb .rk{width:28px;font:700 16px "Space Grotesk";text-align:center}
+.lb .rk.r1{color:#c99700}.lb .rk.r2{color:#8a96a0}.lb .rk.r3{color:#b0643a}
+.lb .av{width:32px;height:32px;border-radius:50%;background:var(--dk);color:#fff;display:grid;place-items:center;font:700 14px Inter}
+.lb .nm{flex:1;font-weight:600}.lb .sc{font:700 14px Inter;color:var(--gd)}
+.lb .cut{justify-content:center;border:0;background:none;font:700 11px Inter;letter-spacing:.06em;color:var(--mut);padding:2px}
+.lb .gap{justify-content:center;border:0;background:none;padding:0}
+.grid2{display:grid;gap:16px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.inp{min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:500 16px Inter;background:var(--card);color:var(--ink);width:100%}
+.inp.need{border-color:var(--or)}
+.tools{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.tool{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card);cursor:pointer;text-align:left}
+.tool b{font:700 17px "Space Grotesk"}.tool span{font-size:14px;color:var(--mut)}
+.tool[aria-pressed=true]{border-color:var(--g);background:var(--mist)}
+.sec{display:flex;flex-direction:column;gap:14px}
+.ph{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ph h1{font-size:clamp(26px,3vw,32px)}
+.empty{color:var(--mut);font-size:15px}
+@media(max-width:560px){.pair{grid-template-columns:1fr}.frm{grid-template-columns:1fr}.tl{grid-template-columns:1fr;gap:12px}.tl:before{display:none}.tl>div{display:grid;grid-template-columns:28px 1fr;column-gap:8px}.tl .o{grid-row:span 4;margin:0}.row{grid-template-columns:110px minmax(0,1fr)}.cont{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.view,.stage>*{animation:f .2s ease-out}@keyframes f{from{opacity:0;transform:translateY(4px)}}}
+@media(max-width:899px){body.v-ders .bnav{display:none}body.v-ders .sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+
+@media(max-width:899px){.brand{font-size:16px;white-space:nowrap}.top .w{gap:10px;padding:0 12px}.stats .su{display:none}}
+@media(max-width:360px){.brand span{display:none}}
+
+.les>.cmp{align-self:flex-start}
+</style>
+<style id="mobil-duzeltme">html{overflow-x:hidden;-webkit-text-size-adjust:100%}body{overflow-x:hidden;touch-action:manipulation;min-height:100dvh}img,svg,video{max-width:100%}</style>
+</head><body class="v-ogren">
+<header class="top"><div class="w">
+<a class="brand" href="#ogren" aria-label="E-İhracat Atölyesi"><i aria-hidden="true">E</i><span>E-İhracat Atölyesi</span></a>
+<nav class="tnav" aria-label="Ana menü">
+<a href="#ogren" data-nav="ogren">Öğren</a><a href="#tekrar" data-nav="tekrar">Tekrar</a><a href="#lig" data-nav="lig">Lig</a><a href="#araclar" data-nav="araclar">Araçlar</a>
 </nav>
-<div class="hst" id="hst" hidden></div>
-<button type="button" class="thm"></button>
-<a class="pk" data-quiz href="#sinav">Pata Küte Öğren →</a>
+<div class="stats" id="stats"></div>
+<button type="button" class="thm" aria-label="Koyu moda geç"></button>
 </div></header>
 
-<section class="band home"><div class="wrap hm">
-<div class="hl">
-<div class="gocard" id="goc">
-<p class="ey" id="goe">E-ihracat destekleri, sade anlatım</p>
-<h1 id="got">Hangi destekler sana açık?</h1>
-<p class="gd" id="god">Statünü seç, sana açık destekleri gör. Yolun ilk durağı burası.</p>
-<div class="gpb" role="progressbar" aria-label="Öğrenme yolu ilerlemesi" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="gpb"><i id="gpi"></i></div>
-<div class="gact"><a class="gbtn" id="gob" href="#destekler">Başla</a><span class="gcount" id="goc2">0 / 5 durak</span></div>
+<div class="app">
+<section class="view vw-learn" aria-label="Öğren">
+<div class="learn">
+<aside class="side" id="side" aria-label="Öğrenme yolu"></aside>
+<main class="stage" id="stage"></main>
 </div>
-<h2 class="pth">Öğrenme yolu</h2>
-<ol class="path" id="path">
-<li data-u="destekler"><a href="#destekler"><span class="nd">1</span><span class="tx"><b>Hangi destekler var?</b><span>10 destek kalemi, statüne göre</span></span><span class="st"></span></a></li>
-<li data-u="surec"><a href="#surec"><span class="nd">2</span><span class="tx"><b>Süreç: 7 adım</b><span>Kayıttan yıllık beyana, kayan kartlarla</span></span><span class="st"></span></a></li>
-<li data-u="hesapla"><a href="#hesapla"><span class="nd">3</span><span class="tx"><b>Ne kadarı geri döner?</b><span>Kendi rakamınla hesapla</span></span><span class="st"></span></a></li>
-<li data-u="sayilar"><a href="#sayilar"><span class="nd">4</span><span class="tx"><b>Akılda kalan 10 sayı</b><span>Bakmadan söyleyebiliyor musun?</span></span><span class="st"></span></a></li>
-<li data-u="degisti"><a href="#degisti"><span class="nd">5</span><span class="tx"><b>16 Kasım değişiklikleri</b><span>7 kural, eskisi ve yenisi yan yana</span></span><span class="st"></span></a></li>
-<li class="qz"><a data-quiz href="#sinav"><span class="nd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="tx"><b>Haftanın sınavı</b><span>45 yeni soru, XP kazan, ligde yüksel</span></span><span class="st">Sınava git →</span></a></li>
-</ol>
-</div>
-<aside class="hr">
-<section class="hc">
-<p class="ey2">16 Kasım 2026'da değişti</p>
-<h2>En önemli 3 değişiklik</h2>
-<div class="vz"><b>Mağaza desteği için ihracat şartı</b>
-<div class="bars"><span>Eskiden</span><div class="bo"><s>1 milyon $</s></div><span class="nw">Şimdi</span><div class="bn"><i>500 bin $</i></div></div>
-<p>Şart yarıya indi.</p></div>
-<div class="vz"><b>Yıllık beyanın son günü</b>
-<div class="mo" aria-label="Son gün nisandan şubata alındı"><span>Oca</span><span class="on">Şub</span><span>Mar</span><span class="off">Nis</span><span>May</span><span>Haz</span></div>
-<p>Nisan başı yerine şubatın son iş günü.</p></div>
-<div class="vz rg"><svg viewBox="0 0 36 36" role="img" aria-label="Yüzde 50 tavan"><circle cx="18" cy="18" r="15" class="r0"/><circle cx="18" cy="18" r="15" class="r1"/></svg>
-<p><b>2027'den</b> yıllık toplam destek, e-ihracatının <b>%50'sini</b> geçemez.</p></div>
-<a class="hl2" href="#degisti">7 değişikliğin hepsi →</a>
 </section>
-<section class="hc">
-<div class="hh"><h2>Evraklar</h2><a class="hl2" href="#evraklar">Tümü →</a></div>
-<ul class="dl">
-<li><a href="https://ticaret.gov.tr/data/6447baf113b8761694f892bb/E-%C4%B0HRACAT%20DESTEKLER%C4%B0NE%20%C4%B0L%C4%B0%C5%9EK%C4%B0N%20GENELGE%2016.11.2026.pdf" target="_blank" rel="noopener"><span class="ty">PDF</span><span class="t">Genelge, 16.11.2026</span><span class="nw2">Güncel</span></a></li>
-<li><a href="https://ticaret.gov.tr/data/632b143413b8767974670b97/E-%C4%B0hracat%20Destekleri%20Rehberi.pdf" target="_blank" rel="noopener"><span class="ty">PDF</span><span class="t">E-İhracat Destekleri Rehberi</span></a></li>
-<li><a href="https://ticaret.gov.tr/data/632b13e013b8767974670b91/E-ihracat%20Karar.pdf" target="_blank" rel="noopener"><span class="ty">PDF</span><span class="t">5986 sayılı Karar</span></a></li>
-</ul>
+<section class="view vw-tekrar sec" id="tekrar" aria-label="Tekrar"></section>
+<section class="view vw-lig sec" aria-label="Lig">
+<div class="ph"><div><span class="eb" id="lbwk"></span><h1>Haftalık lig</h1></div></div>
+<p class="lead" style="margin:0">Puan, bu hafta ilk denemede doğru bildiğin soru sayısıdır. Lig her pazartesi sıfırlanır.</p>
+<div class="grid2">
+<div class="card"><label for="lbn" class="eb" style="display:block;margin-bottom:6px">Tablodaki adın</label><input id="lbn" class="inp" maxlength="24" placeholder="Adını yaz" autocomplete="nickname">
+<p id="lbst" class="empty" hidden></p><ol class="lb" id="lbl" style="margin-top:12px"></ol></div>
+<div class="sec"><div class="card tmap" id="mymap"></div><div class="card tmap" id="team"></div></div>
+</div>
 </section>
-<a class="hc lg" data-quiz href="#sinav">
-<p class="ey2">Haftalık lig</p>
-<b class="lgx" id="lgx">Bu hafta sıralamaya gir</b>
-<span>Lig her pazartesi sıfırlanır. Sıralamayı sınav sayfasında gör →</span>
-</a>
-</aside>
-</div></section>
-
-<div class="upd" id="degisti"><details>
-<summary><span class="chg" style="margin:0">16 Kas 2026</span> 7 kural değişti <span class="sumd" aria-label="5 kolaylık, 2 sıkılaşma"><i class="up"></i><i class="down"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="down"></i><em>5 kolaylık · 2 sıkılaşma</em></span></summary>
-<p class="note" style="margin:0 0 12px">Solda eski kural, sağda yenisi. Değişen yerler sayfada da <span class="chg">16 Kas 2026</span> etiketiyle gösteriliyor.</p>
-<ul class="ccs"><li class="cc up"><div class="ch"><span class="md">Md. 18</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Kolaylaştı</span></div>
-<h3>Mağaza desteğinin ihracat şartı</h3><div class="ba"><div class="old"><small>Eskiden</small><s>1 milyon $</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>500 bin $</b></div></div>
-<p class="mn">Yarım milyon yeter: şart yarıya indi.</p></li><li class="cc down"><div class="ch"><span class="md">Md. 39</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Sıkılaştı</span></div>
-<h3>Yıllık beyanın son günü</h3><div class="ba"><div class="old"><small>Eskiden</small><s>Nisan'ın ilk iş günü</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>Şubat'ın son iş günü</b></div></div>
-<p class="mn">Beyan artık bahara kalmıyor: şubat biterken ver.</p></li><li class="cc up"><div class="ch"><span class="md">Md. 13·14·15·17·18·19</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Kolaylaştı</span></div>
-<h3>Destek süresi</h3><div class="ba"><div class="old"><small>Eskiden</small><s>3 yıl</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>3 yıl + 1 ek yıl</b></div></div>
-<p class="mn">Ödeme almadığın yıl sayılmaz, bir defa sona eklenir.</p></li><li class="cc up"><div class="ch"><span class="md">Md. 28/5</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Kolaylaştı</span></div>
-<h3>Ödemesiz ön onay</h3><div class="ba"><div class="old"><small>Eskiden</small><s>İptal yolu yoktu</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>İptal et, yeniden al</b></div></div>
-<p class="mn">Hiç ödeme almadıysan sıfırla; 3 yıl yeniden başlar.</p></li><li class="cc up"><div class="ch"><span class="md">Md. 5/7</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Kolaylaştı</span></div>
-<h3>Marka kimin adına</h3><div class="ba"><div class="old"><small>Eskiden</small><s>Sadece firmanın</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>Organik bağlı şirketin de</b></div></div>
-<p class="mn">Kardeş şirketin markası da olur. Madrid'de tek ülke başvurusu yeter.</p></li><li class="cc up"><div class="ch"><span class="md">Md. 37/7</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Kolaylaştı</span></div>
-<h3>Kartla ödeme</h3><div class="ba"><div class="old"><small>Eskiden</small><s>Sadece şirket kartı</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>Ortak ve yetkili kartı da</b></div></div>
-<p class="mn">Ortağın kartı da geçer.</p></li><li class="cc down"><div class="ch"><span class="md">Md. 20/A</span><span class="ef"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Sıkılaştı</span></div>
-<h3>Yıllık toplam destek</h3><div class="ba"><div class="old"><small>Eskiden</small><s>Böyle bir sınır yoktu</s></div><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="new"><small>Şimdi</small><b>En çok %50</b></div></div>
-<p class="mn">1 Ocak 2027'den itibaren: destek, e-ihracatının yarısını aşamaz.</p></li></ul>
-</details></div>
-
-<section class="band" id="destekler"><div class="wrap">
-<h2>Hangi desteklerden yararlanırsın?</h2>
-<p class="lead">Statünü seç. Yeşil yazanlar sana açık; ayrıntı için kutuya dokun.</p>
-<div class="seg" id="chips" role="tablist" aria-label="Yararlanıcı statüsü"></div>
-<div class="spn" id="spn" role="tabpanel" aria-live="polite"></div>
-<div class="map" id="map"></div>
-<div class="legend" id="legend"></div>
-<div class="detail" id="detail" aria-live="polite"></div>
-</div></section>
-
-<section class="band alt" id="hesapla"><div class="wrap">
-<h2>Bir harcamanın ne kadarı geri döner?</h2>
-<p class="lead">Kendi rakamını gir, sonucu anında gör.</p>
-<div class="calc">
-<div>
-<label for="cs">Statü</label><select id="cs"></select>
-<label for="cd">Destek kalemi</label><select id="cd"></select>
-<label for="ca">Harcama (TL, KDV hariç)</label><input id="ca" type="number" inputmode="decimal" min="0" value="1000000">
-<div id="salesBox"><label for="cv" id="cvl">Satış (TL)</label><input id="cv" type="number" inputmode="decimal" min="0" value="4000000"></div>
-<label class="chk" id="hbox"><input type="checkbox" id="ch" checked> Hedef ülkede (+20 puan)</label>
-</div>
-<div class="out" aria-live="polite">
-<div>Alacağın destek</div><div class="big" id="res">—</div>
-<div id="bars"></div><ul class="why" id="why"></ul>
-</div>
-</div>
-</div></section>
-
-<section class="band" id="kontrol"><div class="wrap">
-<h2>Bu harcama desteklenir mi?</h2>
-<p class="lead">Ödeme başvurusundan önce dört soruyu cevapla. Hepsi evetse, hazırlaman gereken belgeleri ve kalemin kurallarını görürsün.</p>
-<div class="ck">
-<div class="two"><div><label for="kks">Statün</label><select id="kks"></select></div><div><label for="kkd">Harcamanın kalemi</label><select id="kkd"></select></div></div>
-<ol class="qs" id="kkq"></ol>
-<div id="kkv" aria-live="polite"></div>
-<p class="fine">Bu kontrol eğitim amaçlıdır ve resmî belge listesi değildir. Başvurudan önce <a href="https://ticaret.gov.tr/data/6015230f13b876581ceee3a0/Harcama%20Bilgileri%20ve%20%C3%96deme%20Belgesi%20Ekleme.pdf" target="_blank" rel="noopener">Harcama ve ödeme belgesi ekleme kılavuzu</a> ile karşılaştır.</p>
-</div>
-</div></section>
-
-<section class="band" id="sayilar"><div class="wrap">
-<h2>Akılda kalması gereken 10 sayı</h2>
-<p class="lead">Bunları bakmadan söyleyebiliyorsan hazırsın.</p>
-<div class="nums" id="nums"></div>
-</div></section>
-
-<section class="band alt end"><div class="wrap">
-<h2>Kendini dene</h2>
-<p class="lead" style="margin-left:auto;margin-right:auto">Her pazartesi yenilenen 45 vaka sorusu, kolaydan zora.</p>
-<div class="cta"><a class="main" data-quiz href="#sinav">Pata Küte Öğren →</a></div>
-</div></section>
-
-<section class="band" id="evraklar"><div class="wrap">
-<h2>Evraklar</h2>
-<p class="lead">Sayfadaki bilgilerin kaynağı olan resmî belgeler. Hepsi Bakanlık ya da Sekretarya sitesinde açılır.</p>
-<div class="docs"><div><h3>Resmî metinler</h3><ul><li><a class="doc now" href="https://ticaret.gov.tr/data/6447baf113b8761694f892bb/E-%C4%B0HRACAT%20DESTEKLER%C4%B0NE%20%C4%B0L%C4%B0%C5%9EK%C4%B0N%20GENELGE%2016.11.2026.pdf" target="_blank" rel="noopener"><span class="ty">PDF</span><span class="tx"><b>Genelge, 16.11.2026<span class=nw>Güncel</span></b><span class="d">Yürürlükteki uygulama kuralları</span></span><span class="go" aria-hidden="true">Aç →</span></a></li><li><a class="doc" href="https://ticaret.gov.tr/data/6447baf113b8761694f892bb/E-%C4%B0HRACAT%20DESTEKLER%C4%B0NE%20%C4%B0L%C4%B0%C5%9EK%C4%B0N%20GENELGE%2013.04.2026.pdf" target="_blank" rel="noopener"><span class="ty">PDF</span><span class="tx"><b>Genelge, 13.04.2026</b><span class="d">Önceki sürüm; eskisiyle karşılaştırmak için</span></span><span class="go" aria-hidden="true">Aç →</span></a></li><li><a class="doc" href="https://ticaret.gov.tr/data/632b13e013b8767974670b91/E-ihracat%20Karar.pdf" target="_blank" rel="noopener"><span class="ty">PDF</span><span class="tx"><b>5986 sayılı Karar</b><span class="d">Desteklerin yasal dayanağı</span></span><span class="go" aria-hidden="true">Aç →</span></a></li></ul></div><div><h3>Rehber ve kılavuzlar</h3><ul><li><a class="doc" href="https://ticaret.gov.tr/data/632b143413b8767974670b97/E-%C4%B0hracat%20Destekleri%20Rehberi.pdf" target="_blank" rel="noopener"><span class="ty">PDF</span><span class="tx"><b>E-İhracat Destekleri Rehberi</b><span class="d">Statüler, limitler, örnekler</span></span><span class="go" aria-hidden="true">Aç →</span></a></li><li><a class="doc" href="https://ticaret.gov.tr/data/6407286513b876ad78bc874f/E-ihracat%20Beyan%20K%C4%B1lavuzu.pdf" target="_blank" rel="noopener"><span class="ty">PDF</span><span class="tx"><b>E-ihracat Beyan Kılavuzu</b><span class="d">Yıllık beyan nasıl verilir</span></span><span class="go" aria-hidden="true">Aç →</span></a></li><li><a class="doc" href="https://ticaret.gov.tr/data/6015230f13b876581ceee3a0/Harcama%20Bilgileri%20ve%20%C3%96deme%20Belgesi%20Ekleme.pdf" target="_blank" rel="noopener"><span class="ty">PDF</span><span class="tx"><b>Harcama ve ödeme belgesi ekleme</b><span class="d">Ödeme başvurusunda belge yükleme</span></span><span class="go" aria-hidden="true">Aç →</span></a></li><li><a class="doc" href="https://eihracatsekretaryasi.org.tr/tr/kilavuzlar/pazaryeri" target="_blank" rel="noopener"><span class="ty">WEB</span><span class="tx"><b>Pazaryeri kılavuzları</b><span class="d">E-İhracat Sekretaryası hazırladı</span></span><span class="go" aria-hidden="true">Aç →</span></a></li></ul></div><div><h3>Bakanlık sayfaları</h3><ul><li><a class="doc" href="https://ticaret.gov.tr/destekler/e-ihracat-destekleri/karara-iliskin-genelge" target="_blank" rel="noopener"><span class="ty">WEB</span><span class="tx"><b>Genelge sayfası</b><span class="d">Yeni sürüm çıkınca ilk burada görünür</span></span><span class="go" aria-hidden="true">Aç →</span></a></li><li><a class="doc" href="https://ticaret.gov.tr/destekler/e-ihracat-destekleri/kilavuzlar" target="_blank" rel="noopener"><span class="ty">WEB</span><span class="tx"><b>Kılavuzlar sayfası</b><span class="d">Bakanlığın bütün e-ihracat kılavuzları</span></span><span class="go" aria-hidden="true">Aç →</span></a></li></ul></div></div>
-</div></section>
-
-<footer class="band"><div class="wrap">
-<p class="note">Kaynak: Ticaret Bakanlığı E-İhracat Desteklerine İlişkin Genelge (16.11.2026; önceki sürüm 13.04.2026), 5986 sayılı Karar ve E-İhracat Destekleri Rehberi (Mayıs 2026). 2026 TL üst limitleri rehberden alındı; limitler her yıl (TÜFE+Yİ-ÜFE)/2 oranında güncellenir. Komisyon limitinin 12 milyon TL'ye çıktığına dair haber resmî kaynakta doğrulanamadı; sayfadaki komisyon limitleri rehberdeki 2026 rakamlarıdır. Başvurudan önce rakamları Bakanlık sayfasından doğrula. Hesaplayıcı eğitim amaçlıdır.</p>
-</div></footer>
-
-<div id="sv" role="dialog" aria-modal="true" aria-label="Süreç: 7 adım">
-<div class="svh"><button type="button" id="svx">← Ana sayfa</button><span class="ct" id="svc">1 / 7</span></div>
-<div class="track" id="track"></div>
-<div class="svf"><button type="button" id="svp">← Geri</button><div class="dots" id="dots"></div><button type="button" class="nx" id="svn">İleri →</button></div>
+<section class="view vw-araclar sec" aria-label="Araçlar">
+<div class="ph"><h1>Araçlar</h1></div>
+<div class="tools" id="tools"></div>
+<div id="tool"></div>
+</section>
 </div>
 
+<nav class="bnav" aria-label="Alt menü">
+<a href="#ogren" data-nav="ogren"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></svg>Öğren</a>
+<a href="#tekrar" data-nav="tekrar"><span class="dot"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.7-4.4M4 4v4h4M4 13a8 8 0 0 0 14.7 4.4M20 20v-4h-4"/></svg><b id="revb" hidden></b></span>Tekrar</a>
+<a href="#lig" data-nav="lig"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Lig</a>
+<a href="#araclar" data-nav="araclar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Araçlar</a>
+</nav>
 <script>
-{
-const I={
-sir:'<path d="M3 21V10l5 3V10l5 3V6l8 4v11z"/><path d="M3 21h18M8 17h2M13 17h2M17 17h1"/>',
-kon:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/>',
-per:'<path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 11V6.5a3 3 0 0 1 6 0V11"/>',
-paz:'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9M10 21v-5h4v5"/>',
-b2b:'<rect x="2.5" y="8" width="7" height="13" rx="1"/><rect x="14.5" y="4" width="7" height="17" rx="1"/><path d="M9.5 13h5M12.5 11l2 2-2 2M5 12h2M5 15.5h2M17 8h2M17 11.5h2M17 15h2"/>'};
-const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const S=[
 {k:"sir",n:"Şirket",kim:"Kendi markalı Türk ürününü yurt dışına satan firma",
 def:"Türk Ticaret Kanunu'ndaki şirketler (kollektif, komandit, anonim, limited, kooperatif) ile ticari veya sınai faaliyet yapan kooperatif ve birlikler. Ürününü kendi üreten ya da tedarikçiden alıp kendi markasıyla satan firma. Desteklerin çoğu buraya açık; çoğu kişi bu statüyle başlar.",
@@ -323,8 +361,9 @@ def:"İşletmeden işletmeye e-ticarette sipariş alma imkânı sunan aracı şi
 sart:["En az <em>500 aktif üye</em>","Dünya sıralamasında ilk <em>400.000</em> içinde","Arama motorunda en az <em>125.000</em> indekslenmiş sayfa","Son <em>2 takvim yılı</em> faaliyette, en az <em>%99</em> erişilebilir"],
 ek:["İş merkezi Türkiye'de","Güven damgası ya da muadil uluslararası sertifika","Ürün veya şirket arama filtresi; ücretli üyelerin iletişim bilgisi ve ürün katalogları","Türkiye E-İhracat Platformu ile iş birliği"],
 orn:"Türk mobilya üreticilerini yurt dışındaki toptancılarla buluşturan bir sipariş platformu.",bas:"E-İhracat Sekretaryası (TİM). Kararı Genel Müdürlük verir."}];
-const li=a=>a.map(x=>`<li><span>${x}</span></li>`).join("");
+
 const GEN={sir:73990019,kon:221970061,per:221970061,paz:221970061,b2b:19728673};
+
 const D=[
 {id:"rap",m:12,n:"Pazara giriş raporu",who:["kon","per","paz"],r:50,bonus:false,lim:{kon:7396548,per:7396548,paz:7396548},what:"Yurt dışı pazar, sektör ve dijital pazarlama raporları, veri tabanı üyelikleri.",rules:["En fazla 20 rapor ve 20 üyelik","Veriler başvurudan en fazla 2 yıl eski olabilir"]},
 {id:"rek",m:13,n:"Dijital pazaryeri tanıtım",who:["sir","kon","per"],r:50,bonus:true,lim:{sir:36993646,kon:123315792,per:73990019},sales:"srmo",what:"Yurt dışı pazaryerinde tıklama başına, sipariş başına, görüntülü reklam ve yorum hizmetleri.",rules:["Her pazaryeri için 3 yıl<span class=\"chg\">16 Kas 2026</span><span class=\"was\">Şimdi: ödeme alınmayan bir yıl, bir defaya mahsus süre sonuna eklenebilir. Eskiden ek yıl yoktu.</span>","Reklam gideri, reklamdan dönen satışın %20'sini aşamaz (SRMO ≤ %20, RDK ≥ 5)","Komisyon ve üyelik ücreti dahil değil","Ön onay şart"]},
@@ -335,66 +374,9 @@ const D=[
 {id:"kom",m:19,n:"Pazaryeri komisyonu",who:["sir","kon","per"],r:50,bonus:false,lim:{sir:3698274,kon:14795823,per:12329398},what:"Hedef ülke pazaryerlerine ödenen satış komisyonları.",rules:["3 yıl<span class=\"chg\">16 Kas 2026</span><span class=\"was\">Şimdi: ödeme alınmayan bir yıl, bir defaya mahsus süre sonuna eklenebilir.</span>","KTÜN/GTIN barkodu ve tescilli marka zorunlu<span class=\"chg\">16 Kas 2026</span><span class=\"was\">Şimdi: yurt içi tescil + yurt dışı başvuru; firma ya da organik bağlı şirket adına olabilir. Madrid sistemindeki hedef ülkelerde tek Madrid ülkesi yeter. Eskiden firma adına tescil isteniyordu.</span>","Sadece hedef ülkelerdeki pazaryerleri"]},
 {id:"dep",m:16,n:"Depo kira",who:[],r:0,dead:true,what:"Genelgede mülga. Yurt dışı birim kira desteği artık 5973 sayılı Lojistik Dağıtım Ağları Kararı kapsamında.",rules:["Sipariş karşılama içinde, 5973 kapsamındaki kira giderleri Genel Müdürlük onayıyla desteklenebilir"]}
 ];
-const tl=v=>v==null?"—":new Intl.NumberFormat("tr-TR",{maximumFractionDigits:0}).format(v)+" TL";
-const $=id=>document.getElementById(id);
-let cur="sir",open=null;
 
-// Sınav linki: yerelde göreli dosya, çevrimiçinde sınav artifaktı
-
-function chips(){
- $("chips").innerHTML=S.map(s=>`<button role="tab" aria-selected="${s.k===cur}" data-k="${s.k}">${ic(s.k)}${s.n}</button>`).join("");
- const s=S.find(x=>x.k===cur);
- $("spn").innerHTML=`<p class="kim"><b>${s.n}:</b> ${s.kim}.</p><ul class="sl">${li(s.sart)}</ul>
- <details class="more"><summary>Tanım, diğer şartlar ve nereye başvurulur</summary><div class="body">
- <p>${s.def}</p><ul class="sl">${li(s.ek)}</ul>
- <p><b>Örnek:</b> ${s.orn}</p><p><b>Nereye başvurulur:</b> ${s.bas}</p></div></details>`}
-function map(){
- $("map").innerHTML=D.map(d=>{const ok=d.who.includes(cur);return `<button class="tile ${d.dead?"dead":ok?"":"no"}" data-id="${d.id}" aria-pressed="${open===d.id}" aria-label="${d.n}${d.dead?", kaldırıldı":ok?", yararlanabilir":", yararlanamaz"}"><b>${d.n}</b><span class="r">${d.dead?"Kaldırıldı":ok?("%"+d.r+(d.bonus?", hedef ülkede %70":"")):"Sana kapalı"}</span></button>`}).join("");
- const c=D.filter(d=>d.who.includes(cur)).length;
- $("legend").textContent=`${S.find(s=>s.k===cur).n} için ${c} destek açık. Yıllık toplam tavan ${tl(GEN[cur])}.`;
- if(open)detail(open)
-}
-function detail(id){
- const d=D.find(x=>x.id===id),el=$("detail");open=id;
- const ok=d.who.includes(cur),l=d.lim&&d.lim[cur];
- el.innerHTML=`<div class="m">Madde ${d.m}</div><h3>${d.n}</h3><p style="margin:6px 0 0">${d.what}</p>
- <div class="kv"><span><b>Kimler:</b> ${d.who.map(k=>S.find(s=>s.k===k).n).join(", ")||"—"}</span>${d.dead?"":`<span><b>Oran:</b> %${d.r}${d.bonus?" (hedef ülkede %70)":""}</span>`}${ok?`<span><b>2026 limit:</b> ${l?tl(l):"genel tavan içinde"}</span>`:""}</div>
- <ul>${d.rules.map(r=>`<li>${r}</li>`).join("")}</ul>`;
- el.classList.add("on");
- document.querySelectorAll("#map .tile").forEach(t=>t.setAttribute("aria-pressed",t.dataset.id===id))
-}
-$("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;chips();$("chips").querySelector("[aria-selected=true]").scrollIntoView({block:"nearest",inline:"nearest"});map();$("cs").value=cur;fillD();calc()};
-$("map").onclick=e=>{const t=e.target.closest(".tile");if(t)detail(t.dataset.id)};
-
-// Hesaplayıcı
-$("cs").innerHTML=S.filter(s=>s.k!=="b2b").map(s=>`<option value="${s.k}">${s.n}</option>`).join("");
-function fillD(){const s=$("cs").value;$("cd").innerHTML=D.filter(d=>d.who.includes(s)).map(d=>`<option value="${d.id}">${d.n}</option>`).join("")}
-function calc(){
- const s=$("cs").value,d=D.find(x=>x.id===$("cd").value);if(!d)return;
- const a=Math.max(0,+$("ca").value||0),v=Math.max(0,+$("cv").value||0);
- $("salesBox").style.display=d.sales?"block":"none";
- $("cvl").textContent=d.sales==="srmo"?"Reklamdan dönen satış (TL)":"O ülkedeki e-ticaret satışı (TL)";
- $("hbox").style.display=d.bonus?"flex":"none";
- const why=[];let base=a;
- if(d.sales){const cap=v*(d.sales==="srmo"?.2:.1);if(a>cap){base=cap;why.push(`Harcama satışın %${d.sales==="srmo"?20:10}'u olan ${tl(cap)} ile sınırlandı.`)}}
- const rate=d.r+(d.bonus&&$("ch").checked?20:0);
- let sup=base*rate/100;why.push(`Desteğe esas tutar × %${rate} = ${tl(sup)}`);
- const lim=(d.lim&&d.lim[s])||GEN[s];let fin=Math.min(sup,lim,GEN[s]);
- if(sup>lim)why.push(`Yıllık kalem limiti ${tl(lim)} uygulandı.`);
- why.push("Ön onay, banka ödemesi ve 6 ay kuralına uyulduğu varsayıldı.");
- why.push("1 Ocak 2027'den itibaren: yıllık toplam destek, firmanın e-ihracat değerinin %50'sini geçemez (Md. 20/A, 16 Kas 2026).");
- $("res").textContent=tl(fin);
- const mx=Math.max(a,1),row=(t,x,c)=>`<div class="bar ${c||""}"><div class="l"><span>${t}</span><span>${tl(x)}</span></div><div class="t"><i style="width:${Math.min(100,x/mx*100)}%"></i></div></div>`;
- $("bars").innerHTML=row("Harcaman",a)+row("Desteğe esas",base,base<a?"cut":"")+row("Geri dönen",fin);
- $("why").innerHTML=why.map(w=>`<li>${w}</li>`).join("")
-}
-$("cs").onchange=()=>{fillD();calc()};["cd","ca","cv","ch"].forEach(i=>$(i).addEventListener("input",calc));
-
-// 10 sayı
 const N=[["%50","Temel destek oranı"],["+20 puan","Hedef ülkede tanıtım, reklam ve fulfillment bonusu"],["%20","Pazaryeri reklamı / reklamdan dönen satış tavanı"],["%10","Fulfillment / ülkedeki satış tavanı"],["3 yıl","Pazaryeri veya ülke başına destek süresi"],["6 ay","Ödeme belgesinden sonra başvuru süresi"],["7 gün","Revize için faaliyetten önceki süre"],["500 bin $","Şirketin mağaza desteği için ihracat şartı<span class=\"was\">16 Kas 2026'da değişti. Eskiden 1 milyon $.</span>"],["1.000 SKU","Entegrasyon desteği için alt sınır"],["10 yıl","Belge saklama süresi"]];
-$("nums").innerHTML=N.map(n=>`<div class="num"><b>${n[0]}</b><span>${n[1]}</span></div>`).join("");
 
-// Süreç: 7 adım, kayan sayfa
 const ST=[
 ["Kayıt ol","Başlangıç","İhracatçı birliğine üye ol, Destek Yönetim Sistemi'ne (DYS) kayıt ol, MERSİS ve NACE bilgilerini güncelle. Aynı anda tek statü taşıyabilirsin."],
 ["Statü başvurusu","Bir kez","Şirket → incelemeci kuruluş (üyesi olduğun ihracatçı birliği). Perakende site, pazaryeri, B2B, konsorsiyum ve işbirliği kuruluşu → TİM bünyesindeki E-İhracat Sekretaryası; kararı Genel Müdürlük verir. Statülerin tanımı ve şartları ana sayfadaki Destekler bölümünde."],
@@ -403,105 +385,15 @@ const ST=[
 ["Ödeme başvurusu","6 ay","Ödeme belgesi tarihinden itibaren en geç 6 ay içinde incelemeci kuruluşa başvur. Eksik belge için 3 ay, gerekirse bir kez 3 ay daha.","En sık ikinci hata: 6 aylık süreyi kaçırmak."],
 ["Paranı al","Mahsup","Döviz harcamalar ödeme tarihindeki TCMB döviz alış kuruyla TL'ye çevrilir. Vadesi geçmiş vergi ve SGK borcun varsa önce mahsup edilir."],
 ["Yıllık beyan ve arşiv","Her şubat","E-İhracat Değerlendirme Beyanı bir sonraki yılın şubat ayının son iş gününe kadar verilir, verilmezse destekler askıya alınır.<span class=\"chg\">16 Kas 2026</span><span class=\"was\">Eskiden nisan ayının ilk iş günüydü. 2026 faaliyetleri için son gün şubat 2027'nin son iş günü.</span> Belgeleri 10 yıl sakla. Ortaklık değişikliğini 1 ay içinde bildir."]];
-const tr=$("track"),sv=$("sv");let si=0;
-tr.innerHTML=ST.map((s,i)=>`<section class="slide" aria-label="Adım ${i+1} / ${ST.length}"><div class="card"><div class="no">${i+1}</div><span class="when">${s[1]}</span><h2>${s[0]}</h2><p>${s[2]}</p>${s[3]?`<div class="warn">${s[3]}</div>`:""}${i===ST.length-1?`<div class="fin"><a data-quiz href="#sinav">Hepsi bu. Şimdi Pata Küte Öğren →</a></div>`:""}</div></section>`).join("");
-$("dots").innerHTML=ST.map((_,i)=>`<button type="button" aria-label="Adım ${i+1}"></button>`).join("");
-function mark(){
- $("svc").textContent=`${si+1} / ${ST.length}`;
- $("dots").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",i===si));
- $("svp").disabled=si===0;$("svn").disabled=si===ST.length-1;
-}
-function go(i){si=Math.max(0,Math.min(ST.length-1,i));tr.scrollTo({left:si*tr.clientWidth,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});mark()}
-let stT;tr.addEventListener("scroll",()=>{clearTimeout(stT);stT=setTimeout(()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!==si){si=i;mark()}},120)},{passive:true});
-$("svp").onclick=()=>go(si-1);$("svn").onclick=()=>go(si+1);
-$("dots").onclick=e=>{const b=e.target.closest("button");if(b)go([...b.parentNode.children].indexOf(b))};
-function route(){
- const on=location.hash==="#surec";
- sv.classList.toggle("on",on);document.body.classList.toggle("lock",on);
- if(on){si=0;tr.scrollLeft=0;mark();$("svn").focus({preventScroll:true})}
-}
-$("svx").onclick=()=>{if(sessionStorageSafe())history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}};
-function sessionStorageSafe(){try{return sessionStorage.getItem("svPushed")==="1"}catch(e){return false}}
-document.addEventListener("click",e=>{const a=e.target.closest('a[href="#surec"]');if(a){try{sessionStorage.setItem("svPushed","1")}catch(_){}}});
-addEventListener("hashchange",()=>{route();if(location.hash!=="#surec"){try{sessionStorage.removeItem("svPushed")}catch(_){}}});
-document.addEventListener("keydown",e=>{if(!sv.classList.contains("on"))return;
- if(e.key==="ArrowRight"){e.preventDefault();go(si+1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(si-1)}else if(e.key==="Escape")$("svx").click()});
-addEventListener("resize",()=>{if(sv.classList.contains("on"))tr.scrollLeft=si*tr.clientWidth});
 
-// "Desteklenir mi?" kontrolü (9 Aralık 2026). Kurallar atölyedeki süreç adımlarından ve destek kalemlerinden gelir.
-{
 const KQ=[
 ["Ön onayı harcamadan önce aldın mı, ödeme ön onayı izleyen ayın 1'inden sonra mı yapıldı?","Destek süresi ön onayı izleyen ayın 1'inde başlar.","Desteklenmez: ön onaydan önceki harcama yanar. Destek süresi ön onayı izleyen ayın 1'inde başlar. Bu ön onayla hiç ödeme almadıysan ön onayı iptal edip yeniden alabilirsin (Md. 28/5, 16 Kas 2026)."],
 ["Ödeme banka havalesiyle ya da kartla mı yapıldı?","Şirket kartı, ortağın ya da ticaret sicilinde harcama yetkisi olan kişinin kartı olabilir (Md. 37/7).","Desteklenmez: elden ödeme ve müşteri çeki ya da ciro edilmiş çekle ödeme kabul edilmez (Md. 37)."],
 ["Faturayı kesen firma seninle ilişkili değil ve bedel piyasa fiyatında mı?","Ortağın ya da yakınının firması ilişkili sayılır.","Desteklenmez: ilişkili kişi faturası ve rayiç üstü bedel kabul edilmez."],
 ["Ödeme belgesinin tarihinden bu yana 6 ay geçmedi mi?","Kartla ödemede ödeme tarihi, ekstredeki işlem tarihidir (Md. 37/6).","Desteklenmez: ödeme başvurusu ödeme belgesinin tarihinden itibaren en geç 6 ay içinde yapılır. Süre kaçtıysa bu harcama için başvuru yapılamaz."]];
+
 const KE={rek:"Pazaryerinin reklam raporu: reklamdan dönen satışı gösterir. Reklam gideri bu satışın %20'sini aşamaz.",tan:"Reklamların yabancı dilde, yurt dışına yönelik olduğunu ve UTM kodlu bağlantıları gösteren kayıtlar.",sip:"O ülkedeki e-ticaret satışını gösteren kayıt (gider bu satışın %10'unu aşamaz) ve hizmetin listedeki bir firmadan alındığını gösteren fatura.",ent:"Platformdaki ürün çeşidinin en az 1.000 SKU olduğunu gösteren kayıt.",mag:"Mağazanın hedef ülkede olduğunu gösteren kayıt. Şirket statüsündeysen önceki yıl ihracatının en az 500.000 $ olduğunu gösteren belge (16 Kas 2026).",kom:"Ürünlerin KTÜN/GTIN barkodu, yurt içi marka tescili ve yurt dışı tescil başvurusu.",rap:"Raporun ya da üyeliğin faturası; verilerin başvurudan en fazla 2 yıl eski olduğunu gösteren kayıt."};
-let ans=[];
-const ks=$("kks"),kd=$("kkd");
-ks.innerHTML=S.map(s=>`<option value="${s.k}">${s.n}</option>`).join("");
-function kFill(){kd.innerHTML=D.filter(d=>!d.dead).map(d=>`<option value="${d.id}">${d.n} (Md. ${d.m})</option>`).join("")}
-function kDraw(){
- const st=ks.value,d=D.find(x=>x.id===kd.value),open=d.who.includes(st);
- let stop=-1;ans.forEach((a,i)=>{if(a===false&&stop<0)stop=i});
- $("kkq").innerHTML=KQ.map((q,i)=>{const off=stop>=0&&i>stop||!open;return `<li class="${off?"off":""}"><p>${i+1}. ${q[0]}<small>${q[1]}</small></p><div class="yn"><button type="button" data-i="${i}" data-v="1" aria-pressed="${ans[i]===true}" ${off?"disabled":""}>Evet</button><button type="button" class="no" data-i="${i}" data-v="0" aria-pressed="${ans[i]===false}" ${off?"disabled":""}>Hayır</button></div></li>`}).join("");
- const v=$("kkv");
- if(!open){v.innerHTML=`<div class="vd bad"><h3>Bu kalem sana kapalı</h3><p>${d.n} desteğinden ${d.who.map(k=>S.find(s=>s.k===k).n).join(", ")} yararlanabilir. Statünün açık kalemlerini yukarıdaki Destekler bölümünde görebilirsin.</p></div>`;return}
- if(stop>=0){v.innerHTML=`<div class="vd bad"><h3>Bu harcama desteklenmez</h3><p>${KQ[stop][2]}</p></div>`;return}
- if(ans.filter(a=>a===true).length<KQ.length){v.innerHTML="";return}
- const docs=["Ön onay yazısı: faaliyet, pazaryeri ya da ülke ve onay tarihi.","Fatura: KDV hariç tutar görünmeli.","Ödeme belgesi: banka dekontu ya da kart ekstresi.","Döviz ödemede ödeme günündeki TCMB döviz alış kuru.","Kart ortağa ya da yetkiliye aitse, ortaklığı ya da ticaret sicilindeki harcama yetkisini gösteren kayıt."];
- if(KE[d.id])docs.push(KE[d.id]);
- v.innerHTML=`<div class="vd"><h3>Büyük ihtimalle desteklenir</h3><p>Tutarı görmek için <a href="#hesapla">Hesapla</a> bölümünü kullan. Ödeme başvurusundan önce hazır tut:</p><ul>${docs.map(x=>`<li>${x}</li>`).join("")}</ul><p style="margin-top:10px"><b>${d.n} kalemi kuralları:</b></p><ul>${d.rules.map(r=>`<li>${r}</li>`).join("")}</ul></div>`;
-}
-$("kkq").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i;ans[i]=b.dataset.v==="1";ans=ans.slice(0,i+1).concat(ans.slice(i+1).map(a=>ans[i]?a:undefined));kDraw()});
-ks.onchange=()=>{ans=[];kDraw()};kd.onchange=()=>{ans=[];kDraw()};
-ks.value=cur;kFill();kDraw();
-}
 
-chips();map();fillD();calc();route();
-}
-</script>
-</div>
-<div id="qz" hidden>
-<div class="app">
-<header class="bar" id="bar"></header>
-<main id="main">
-<section class="hero" id="hero">
-<p class="wk" style="margin:6px 0 0;font:600 15px var(--fb);opacity:.95">Hafta 3 · 7 Aralık 2026</p>
-<h1>E-ihracat vaka sınavı</h1>
-<p class="s" id="herosub">Yolu takip et: her ders 3 soru. Yanlış yaptığın sorular 1, 3 ve 7 gün sonra tekrar karşına çıkar.</p>
-<button class="go" id="herogo" type="button">Devam et →</button>
-</section>
-<div id="view"></div>
-
-<!-- LİDERLİK TABLOSU: soru verisinden bağımsız, haftalık yenilemede bu bölümü ve aşağıdaki "Liderlik tablosu" script'ini koru -->
-<section id="lb" hidden>
-<div class="lg"><small id="lbwk"></small><h2>Haftalık lig</h2><p>Puan = bu haftaki sorulardan ilk denemede doğru bildiklerin. Tekrar çözmek puanı artırmaz, bilmek artırır. Pazartesi 08:47'de lig sıfırlanır.</p></div>
-<div class="lbx">
-<ol class="lbl" id="lbl"></ol>
-<p class="lbmsg" id="lbst" aria-live="polite">Sıralama yükleniyor…</p>
-<div class="lbname"><label for="lbn">Tablodaki adın</label><input id="lbn" maxlength="24" autocomplete="nickname" placeholder="Örn. Ayşe K."></div>
-</div>
-<p class="sec">KONU HARİTAN · HEDEF HER KONUDA %80</p>
-<div class="tm" id="mymap"></div>
-<p class="sec">EKİBİN KONU HARİTASI · BU HAFTA</p>
-<div class="tm" id="team"><p>Ekip haritası ortak sıralamayla birlikte, sayfanın çevrimiçi sürümünde görünür.</p></div>
-<p class="sec">ROZETLERİN</p>
-<div class="bdg" id="bdg"></div>
-</section>
-<p class="note" id="foot">Sorular Ticaret Bakanlığı E-İhracat Desteklerine İlişkin Genelge (16.11.2026; önceki sürüm 13.04.2026) ve 5986 sayılı Karar esas alınarak atölye sayfasındaki bilgilerle hazırlandı. 16 Kasım 2026 değişikliği iki soruyu etkiledi (mağaza desteğinin ihracat eşiği ve yıllık beyan süresi); açıklamalarında eski ve yeni kural yazıyor. TL limitleri 2026 içindir ve her yıl (TÜFE+Yİ-ÜFE)/2 oranında güncellenir. Hesap sorularındaki döviz kuru gibi değerler örnektir. Eğitim amaçlıdır; başvurudan önce güncel rakamları Bakanlık sayfasından doğrula.</p>
-</main>
-<nav class="nav" id="nav" aria-label="Sınav menüsü"><div class="in">
-<button type="button" data-v="yol" aria-current="page"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Yol</button>
-<button type="button" data-v="lig"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Lig ve rozetler</button>
-<button type="button" class="thm"></button>
-<a class="back" href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg>Atölye</a>
-</div></nav>
-</div>
-
-<script>
-{
-const LV={k:"Kolay",o:"Orta",z:"Zor"};
-// [seviye, soru, 4 seçenek, doğru index, açıklama (sonunda madde no), konu: st|or|li|su|yn]
 const Q=[
 // ---------- KOLAY ----------
 ["k","Pazaryeri komisyonu desteğinde hedef ülke için ek puan var mı?",["Evet, +20 puan","Hayır, oran %50","Evet, +10 puan","Evet, oran %60"],1,"Komisyon desteğinde bonus yok; oran %50. Bonus yalnızca pazaryeri tanıtımı, e-ihracat tanıtımı ve sipariş karşılamada. (Md. 19)","or"],
@@ -552,170 +444,362 @@ const Q=[
 ["z","Firma pazaryeri tanıtım desteğinin 3 yılından birinde hiç ödeme almadı ve ek yılı kullandı. Bir yıl daha ödeme almazsa ikinci kez ek yıl alabilir mi?",["Evet, her seferinde","Hayır, ek yıl bir defaya mahsus","Evet, Genel Müdürlük onayıyla","Evet, ama yalnızca hedef ülkede"],1,"16 Kasım 2026 değişikliği: ödeme alınmayan yıl süre sonuna yalnızca bir defaya mahsus eklenir. (Md. 13)","yn"],
 ["z","Ön onayı 10 Haziran'da alınan faaliyet için 20 Haziran'da yapılan ödeme ve 3 Temmuz'da yapılan ödemenin belge tarihleri. Hangisi için ödeme başvurusu yapılabilir, son gün ne?",["İkisi de; son gün 20 Aralık","Sadece 3 Temmuz'daki; son gün 3 Ocak","Sadece 20 Haziran'daki; son gün 20 Aralık","Sadece 3 Temmuz'daki; son gün 3 Ekim"],1,"Destek süresi 1 Temmuz'da başlar; 20 Haziran ödemesi kapsam dışı. 3 Temmuz ödemesi için 6 ay: 3 Ocak. (Süreç, adım 3 ve 5)","su"]
 ];
-Q.forEach((q,i)=>q.id=i);
+
+/* ===== E-İhracat Atölyesi: tek öğrenme yolu (9 Aralık 2026) =====
+   Ders = kısa okuma kartı + 3 soru. İlerleme localStorage "eihr-app".
+   Sınavla ortak anahtarlar: eihr-quiz-topics (konu haritası), eihr-quiz-rev (tekrar destesi), eihr-quiz-streak (seri), eihr-quiz-name (lig adı). */
+{
 const $=id=>document.getElementById(id);
-const KEY="eihr-quiz-w3";
-const SK="eihr-quiz-streak";
-/* Konu etiketleri ve hafta değişse de kalan anahtarlar: eihr-quiz-topics (konu haritası), eihr-quiz-rev (tekrar destesi) */
-const TOP={st:"Statüler ve şartlar",or:"Destek kalemleri ve süreler",li:"Limitler ve hesap",su:"Süreç ve belgeler",yn:"16 Kasım değişiklikleri"};
-const tpOf=q=>TOP[q[5]]?q[5]:"or";
-window.EIHR_TOPICS=TOP;
-const MK="eihr-quiz-topics",RK="eihr-quiz-rev";
-const ICO={
-fire:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 2 3 4"/></svg>',
-heart:'<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>',
-bolt:'<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
-check:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
-lock:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
-star:'<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
-medal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 10L5 3h4l3 5 3-5h4l-3.5 7"/><path d="M12 12.5v5M10 14l2-1.5"/></svg>'};
-
-// ders = aynı seviyeden 3 soru (kalan 1 soru önceki derse eklenir)
-const LESS=[];
-["k","o","z"].forEach(l=>{const qs=Q.filter(q=>q[0]===l);const n=[];for(let i=0;i<qs.length;i+=3)n.push(qs.slice(i,i+3));if(n.length>1&&n[n.length-1].length===1)n[n.length-2].push(n.pop()[0]);n.forEach((qs,i)=>LESS.push({id:l+i,l,qs,no:i+1,of:n.length}))});
-
-let S={best:{},done:{},perfect:0,first:{}};
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.best)S=Object.assign(S,s)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-if(!S.first||!Object.keys(S.first).length)S.first=Object.fromEntries(Object.entries(S.best).map(([k,v])=>[k,v>0?1:0]));
-let M={};try{M=JSON.parse(localStorage.getItem(MK)||"{}")||{}}catch(e){}
-let R={items:[],learned:0};try{const r=JSON.parse(localStorage.getItem(RK)||"null");if(r&&Array.isArray(r.items))R=r}catch(e){}
-const saveM=()=>{try{localStorage.setItem(MK,JSON.stringify(M))}catch(e){}};
-if(!Object.keys(M).length&&Object.keys(S.first).length){Q.forEach(q=>{if(!(q.id in S.first))return;const k=TOP[q[5]]?q[5]:"or";M[k]=M[k]||[0,0];M[k][1]++;if(S.first[q.id]===1)M[k][0]++});saveM()}
-const saveR=()=>{try{localStorage.setItem(RK,JSON.stringify(R))}catch(e){}};
-const qkey=q=>q[1];
-const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const GAP=[1,3,7];
-function toDeck(q){const k=qkey(q),it=R.items.find(x=>x.k===k);if(it){it.box=0;it.due=addDays(1)}else R.items.push({k,q:q.slice(0,6),box:0,due:addDays(1)});saveR()}
-const dueItems=()=>R.items.filter(x=>x.due<=today());
-const PU=()=>Object.values(S.first).filter(v=>v===1).length;
-const weekTp=()=>{const t={};Q.forEach(q=>{if(!(q.id in S.first))return;const k=tpOf(q);t[k]=t[k]||[0,0];t[k][1]++;if(S.first[q.id]===1)t[k][0]++});return t};
-let ST={n:0,last:""};try{ST=JSON.parse(localStorage.getItem(SK)||"null")||ST}catch(e){}
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-function bumpStreak(){const t=today();if(ST.last===t)return;const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");ST={n:ST.last===ys?ST.n+1:1,last:t};try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}}
-const streakNow=()=>{const t=today(),y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");return ST.last===t||ST.last===ys?ST.n:0};
-const XP=()=>Object.values(S.best).reduce((a,b)=>a+b,0);
-const RIGHT=()=>Object.values(S.best).filter(v=>v>0).length;
-const curIdx=()=>{const i=LESS.findIndex(x=>!S.done[x.id]);return i<0?LESS.length:i};
-const regDone=l=>LESS.filter(x=>x.l===l).every(x=>S.done[x.id]);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const tl=v=>v==null?"—":new Intl.NumberFormat("tr-TR",{maximumFractionDigits:0}).format(v)+" TL";
 const fmt=n=>new Intl.NumberFormat("tr-TR").format(n);
-function shout(){document.dispatchEvent(new CustomEvent("quiz:xp",{detail:{xp:XP(),right:RIGHT(),total:Q.length,pu:PU(),tp:weekTp()}}))}
+const AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const ds=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+const today=()=>ds(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ds(d)};
+const ld=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?f:v}catch(e){return f}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const CHECK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const BOOK='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg>';
+const sn=k=>S.find(s=>s.k===k).n;
 
-const BADGES=[
-["ilk","İlk ders",()=>LESS.some(x=>S.done[x.id])],
-["k","Kolay bölge",()=>regDone("k")],
-["o","Orta bölge",()=>regDone("o")],
-["z","Hesap ustası (Zor)",()=>regDone("z")],
-["hat","Hatasız ders",()=>S.perfect>0],
-["seri","3 gün seri",()=>streakNow()>=3||ST.n>=3],
-["tek","Tekrarla öğrendi (5 soru)",()=>R.learned>=5],
-["hdf","Hedefte: her konu %80",()=>Object.keys(TOP).every(k=>M[k]&&M[k][1]>=3&&M[k][0]/M[k][1]>=.8)]];
+/* ---------- Konular ve ek sorular ---------- */
+const TOP={st:"Statüler ve şartlar",or:"Destek kalemleri ve süreler",li:"Limitler ve hesap",su:"Süreç ve belgeler",yn:"16 Kasım değişiklikleri"};
+window.EIHR_TOPICS=TOP;
+const TK=Object.keys(TOP);
+const EX=[
+["k","Ödeme başvurusu, ödeme belgesinin tarihinden itibaren en geç ne kadar sürede yapılır?",["3 ay","6 ay","1 yıl","30 gün"],1,"Ödeme belgesi tarihinden itibaren en geç 6 ay içinde incelemeci kuruluşa başvurulur. (Süreç, adım 5)","su"],
+["k","Ödeme başvurusunda eksik belge çıktı. Tamamlamak için ne kadar süre var?",["15 gün","3 ay, gerekirse bir kez 3 ay daha","6 ay","Süre verilmez"],1,"Eksik belge için 3 ay, gerekirse bir kez 3 ay daha verilir. (Süreç, adım 5)","su"],
+["o","Ön onaylı bir faaliyette değişiklik olacak. Revize en geç ne zaman yapılmalı?",["Faaliyetten en az 7 gün önce","Faaliyetten sonraki 7 gün içinde","Ödeme başvurusuyla birlikte","Yıllık beyanda"],0,"Değişiklik varsa faaliyetten en az 7 gün önce revize edilir. (Süreç, adım 4)","su"],
+["k","Destekle ilgili belgeler kaç yıl saklanmalı?",["2 yıl","5 yıl","10 yıl","3 yıl"],2,"Belgeler 10 yıl saklanır. (Süreç, adım 7)","su"],
+["o","Dolarla ödenen bir harcama TL'ye hangi kurla çevrilir?",["Fatura tarihindeki efektif satış kuru","Ödeme tarihindeki TCMB döviz alış kuru","Başvuru tarihindeki TCMB satış kuru","Yıl sonu ortalama kuru"],1,"Döviz harcamalar ödeme tarihindeki TCMB döviz alış kuruyla TL'ye çevrilir. (Süreç, adım 6)","su"],
+["o","Aşağıdaki ödemelerden hangisi kabul edilmez?",["Şirketin banka havalesi","Şirket kredi kartı","Elden nakit ödeme","Ticaret sicilinde harcama yetkisi olan kişinin kartı"],2,"Elden ödeme, ciro edilmiş çek, ilişkili kişi faturası ve rayiç üstü bedel kabul edilmez. (Md. 37)","su"],
+["z","Firmanın vadesi geçmiş SGK borcu var. Destek ödemesinde ne olur?",["Ödeme iptal edilir","Borç önce destekten mahsup edilir","Borç bitene kadar başvuru alınmaz","Hiçbir etkisi olmaz"],1,"Vadesi geçmiş vergi ve SGK borcu varsa önce destekten mahsup edilir. (Süreç, adım 6)","su"],
+["o","Şirketin ortaklık yapısı değişti. Ne kadar sürede bildirilmeli?",["1 hafta","1 ay","3 ay","Yıllık beyanda"],1,"Ortaklık değişikliği 1 ay içinde bildirilir. (Süreç, adım 7)","su"],
+["k","16 Kasım 2026'da şirketin mağaza desteği için istenen önceki yıl ihracatı ne oldu?",["1 milyon $'dan 500 bin $'a indi","500 bin $'dan 1 milyon $'a çıktı","2 milyon $ oldu","Şart kaldırıldı"],0,"Mağaza desteği için şirketin önceki yıl ihracat şartı 1 milyon $'dan 500 bin $'a indi. (Md. 18)","yn"],
+["k","Yıllık E-İhracat Değerlendirme Beyanı'nın son günü artık ne zaman?",["Nisan'ın ilk iş günü","Şubat'ın son iş günü","Ocak'ın son günü","Mart'ın son iş günü"],1,"Beyan izleyen yılın şubat ayının son iş gününe kadar verilir. Eskiden nisanın ilk iş günüydü. (Md. 39)","yn"],
+["o","Hiç ödeme alınmamış bir ön onay için 16 Kasım'dan sonra ne yapılabilir?",["Hiçbir şey yapılamaz","İptal edilip yeniden alınabilir, 3 yıl yeniden başlar","Süre 6 ay uzatılır","Başka firmaya devredilir"],1,"Ödeme alınmamış ön onay iptal edilip yeniden alınabilir. 3 yıllık süre yeni onayı izleyen ayın 1'inde başlar. (Md. 28/5)","yn"],
+["o","Ödeme alınmayan bir yıl için destek süresinde ne değişti?",["Hiçbir şey değişmedi","Bir defaya mahsus süre sonuna 1 yıl eklenebilir","Süre 5 yıla çıktı","Süre 2 yıla indi"],1,"Ödeme alınmayan bir yıl, bir defaya mahsus süre sonuna eklenebilir: 3 yıl + 1 ek yıl. (Md. 13-19)","yn"],
+["k","16 Kasım'dan sonra harcama hangi kartla ödenebilir?",["Yalnızca şirket kartıyla","Şirket kartı, ortağın ya da sicilde harcama yetkisi olanın kartıyla","Herhangi bir çalışanın kartıyla","Kartla ödeme kabul edilmez"],1,"Ortakların ve ticaret sicilinde harcama yetkisi olanların kartı da kabul edilir. (Md. 37/7)","yn"],
+["z","1 Ocak 2027'den itibaren hangi yeni sınır başlıyor?",["Yıllık toplam destek, e-ihracat değerinin %50'sini geçemez","Reklam gideri satışın %10'unu geçemez","Statü başına en fazla 3 pazaryeri desteklenir","Destek oranı %40'a iner"],0,"2027'den itibaren yıllık toplam destek, firmanın e-ihracat değerinin %50'sini aşamaz. (Md. 20/A)","yn"],
+["o","Marka şartında 16 Kasım'da ne değişti?",["Marka şartı kaldırıldı","Organik bağlı şirket adına tescilli marka da kabul ediliyor","Yalnızca yurt dışı tescil yeterli oldu","Marka yalnızca firma adına olabilir"],1,"Marka organik bağlı şirket adına da olabilir. Madrid sisteminde tek ülke başvurusu yeter. (Md. 5/7)","yn"]];
+const seen=new Set(Q.map(q=>q[1]));
+const ALL=Q.map(q=>q.slice(0,6)).concat(EX.filter(q=>!seen.has(q[1])));
+const tpOf=q=>TOP[q[5]]?q[5]:"or";
+const POOL={};TK.forEach(k=>POOL[k]=ALL.filter(q=>tpOf(q)===k));
 
-let view="yol",L=null;
+/* ---------- Durum ---------- */
+const AK="eihr-app",MK="eihr-quiz-topics",RK="eihr-quiz-rev",SK="eihr-quiz-streak";
+function isoWeek(d){d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return d.getUTCFullYear()+"-W"+String(Math.ceil(((d-y)/864e5+1)/7)).padStart(2,"0")}
+const WK=isoWeek(new Date());
+let A=ld(AK,{});A.done=A.done||{};A.first=A.first||{};A.xp=+A.xp||0;
+if(!A.w||A.w.wk!==WK)A.w={wk:WK,xp:0,pu:0,n:0,tp:{},seen:{}};
+let M=ld(MK,{});if(typeof M!=="object"||Array.isArray(M))M={};
+let R=ld(RK,{items:[],learned:0});if(!R||!Array.isArray(R.items))R={items:[],learned:0};
+let STK=ld(SK,{n:0,last:""});if(!STK||typeof STK!=="object")STK={n:0,last:""};
+const saveA=()=>sv(AK,A),saveM=()=>sv(MK,M),saveR=()=>sv(RK,R);
+function bumpStreak(){const t=today();if(STK.last===t)return;const y=new Date();y.setDate(y.getDate()-1);STK={n:STK.last===ds(y)?STK.n+1:1,last:t};sv(SK,STK)}
+const streakNow=()=>{const y=new Date();y.setDate(y.getDate()-1);return STK.last===today()||STK.last===ds(y)?STK.n:0};
+const dueItems=()=>R.items.filter(x=>x.due<=today());
+const GAP=[1,3,7];
+function toDeck(q){const k=q[1],it=R.items.find(x=>x.k===k);if(it){it.box=0;it.due=addDays(1)}else R.items.push({k,q:q.slice(0,6),box:0,due:addDays(1)});saveR()}
+const mastery=k=>{const m=M[k];return m&&m[1]?Math.round(m[0]/m[1]*100):null};
+function shout(){document.dispatchEvent(new CustomEvent("quiz:xp",{detail:{xp:A.w.xp,right:A.w.pu,total:A.w.n,pu:A.w.pu,tp:A.w.tp}}))}
 
-function bar(){
- const b=$("bar");
- if(view==="ders"&&L){
-  b.innerHTML=`<button class="x" type="button" id="quit" aria-label="Dersten çık">×</button><div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="${L.qs.length}" aria-valuenow="${L.pos}"><i style="width:${L.pos/L.qs.length*100}%"></i></div><span class="st hp" aria-label="${L.hp} can">${ICO.heart}${L.hp}</span>`;
-  $("quit").onclick=()=>{L=null;go("yol")};if(L.rev)$("bar").querySelector(".hp").remove();return}
- const s=streakNow();
- b.innerHTML=`<span class="st fire" title="Gün serisi">${ICO.fire}${s} gün</span><span class="st xp" title="Bu haftaki XP">${ICO.bolt}${fmt(XP())} XP</span><span style="margin-left:auto;font:600 14px var(--fb);color:var(--mut)">${RIGHT()}/${Q.length} soru</span>`;
-}
-function go(v){
- view=v;$("hero").hidden=v!=="yol";$("lb").hidden=v!=="lig";$("view").hidden=v==="lig";
- $("nav").hidden=v==="ders";$("foot").hidden=v==="ders";
- document.querySelectorAll("#nav button").forEach(x=>{if(x.dataset.v===v)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
- bar();
- if(v==="yol")path();else if(v==="lig")badges();
- scrollTo(0,0);
-}
-$("nav").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)go(b.dataset.v)};
+/* ---------- Dersler ---------- */
+const L=[
+{id:"st1",t:"st",no:"1.1",ti:"5 statü, 5 fark",cmp:1},
+{id:"st2",t:"st",no:"1.2",ti:"Statü şartlarındaki sayılar"},
+{id:"st3",t:"st",no:"1.3",ti:"Nereye başvurulur?"},
+{id:"or1",t:"or",no:"2.1",ti:"Hangi kalem kime açık?",cmp:1},
+{id:"or2",t:"or",no:"2.2",ti:"Benzer ama farklı",cmp:1},
+{id:"or3",t:"or",no:"2.3",ti:"Oranlar, bonus ve süreler"},
+{id:"li1",t:"li",no:"3.1",ti:"Statü tavanları",cmp:1},
+{id:"li2",t:"li",no:"3.2",ti:"Destek nasıl hesaplanır?"},
+{id:"li3",t:"li",no:"3.3",ti:"Kalem limitleri"},
+{id:"su1",t:"su",no:"4.1",ti:"Bir harcamanın yolculuğu"},
+{id:"su2",t:"su",no:"4.2",ti:"7 adımda süreç"},
+{id:"su3",t:"su",no:"4.3",ti:"Bu harcama desteklenir mi?"},
+{id:"yn1",t:"yn",no:"5.1",ti:"7 kural: eskisi ve yenisi",cmp:1},
+{id:"yn2",t:"yn",no:"5.2",ti:"Kolaylaştı mı, sıkılaştı mı?"}];
+const nextLesson=()=>L.find(l=>!A.done[l.id]);
+const konuDone=k=>L.filter(l=>l.t===k).every(l=>A.done[l.id]);
+const CMP='<span class="chip cmp">⇄ Karşılaştır</span>';
 
-const OFF=[0,-64,-92,-64,0,64,92,64];
-function path(){
- const ci=curIdx(),c=LESS[ci];
- $("herosub").textContent=c?`Sıradaki: ${LV[c.l]} bölge, ${c.no}. ders. Her ders ${c.qs.length} soru, her doğru +10 XP.`:"Bu haftanın bütün derslerini bitirdin. Pazartesi yeni sorular gelecek.";
- $("herogo").textContent=c?(XP()?"Devam et →":"Başla →"):"Ligi gör →";
- $("herogo").onclick=()=>c?start(c.id):go("lig");
- let h="",k=0;
- ["k","o","z"].forEach((l,ri)=>{
-  const ls=LESS.filter(x=>x.l===l);if(!ls.length)return;
-  const open=ls.some(x=>LESS.indexOf(x)<=ci),dn=ls.filter(x=>S.done[x.id]).length;
-  const nq=Q.filter(q=>q[0]===l).length;
-  h+=`<div class="reg ${open?l:"lk"}"><div><small>BÖLGE ${ri+1} · ${LV[l].toUpperCase()} · ${nq} SORU</small><b>${["Temel sayılar ve oranlar","Kurallar ve istisnalar","Hesaplama ve vakalar"][ri]}</b></div><span class="pc">${dn}/${ls.length} ders</span></div><div class="path">`;
-  ls.forEach(x=>{const i=LESS.indexOf(x),st=S.done[x.id]?"dn":i===ci?"cur":"lk";
-   h+=`<button type="button" class="node ${st}" data-id="${x.id}" style="left:${OFF[k++%OFF.length]}px" aria-label="${LV[l]} ders ${x.no}${st==="dn"?", tamamlandı, tekrar çöz":st==="cur"?", sıradaki ders, başla":", kilitli"}" ${st==="lk"?"aria-disabled=\"true\"":""}>${st==="dn"?ICO.check:st==="cur"?`<span class="tip">${XP()||ci?"Devam":"Başla"}</span>${ICO.star}`:ICO.lock}</button>`});
-  const got=regDone(l);
-  h+=`</div><div class="chest ${got?"got":""}"><span class="ic">${ICO.star}</span><span>${got?`<b>${LV[l]} bölge tamam.</b> Rozet kazandın.`:`Sandık: ${LV[l]} bölgeyi bitir, rozet kazan.`}</span></div>`;
- });
- const du=dueItems().length,all=R.items.length;
- const rc=all?`<div class="rev ${du?"due":""}"><span class="ic">${du||all}</span><p>${du?`<b>Tekrar destesi: ${du} soru bugün seni bekliyor.</b> Yanlış yaptığın sorular 1, 3 ve 7 gün sonra yeniden gelir; üç kez bilince desteden çıkar.`:`<b>Tekrar destesinde ${all} soru var.</b> Bugün sırası gelen yok. Sıradaki ${R.items.map(x=>x.due).sort()[0].split("-").reverse().slice(0,2).join(".")} günü.`}</p>${du?`<button type="button" id="revgo">Tekrar et</button>`:""}</div>`:"";
- $("view").innerHTML=rc+h;
- const rg=$("revgo");if(rg)rg.onclick=startRev;
-}
-function startRev(){const it=dueItems().slice(0,10);if(!it.length)return;L={rev:true,items:it,qs:it.map(x=>x.q),x:{no:1,of:1},pos:0,hp:99,combo:0,gain:0,ok:0,miss:0,learned:0};go("ders");ask()}
-$("view").addEventListener("click",e=>{const n=e.target.closest(".node");if(n&&!n.classList.contains("lk"))start(n.dataset.id)});
+/* ---------- Ders içerikleri ---------- */
+const PAIRS=[
+{a:["Md. 13","Dijital pazaryeri tanıtım","Pazaryerinin içindeki reklam: tıklama başına, görüntülü reklam, yorum hizmeti."],b:["Md. 14","E-ihracat tanıtım","Pazaryeri dışındaki yurt dışı tanıtım: sosyal medya, arama motoru, influencer. UTM kodu zorunlu."],f:"Reklam pazaryerinin <b>içinde</b> mi, <b>dışında</b> mı?",q:"Instagram'da yurt dışına reklam verdin. Hangi kalem?",o:["Md. 13","Md. 14"],c:1,e:"Instagram pazaryeri değil. Pazaryeri dışındaki tanıtım Md. 14."},
+{a:["Md. 13","Reklam tavanı","Reklam gideri, reklamdan dönen satışın %20'sini aşamaz."],b:["Md. 15","Sipariş karşılama tavanı","Gider, o ülkedeki e-ticaret satışının %10'unu aşamaz."],f:"Reklamda <b>%20</b>, depoda <b>%10</b>.",q:"Reklamdan dönen satış 1.000.000 TL. Desteğe esas en çok reklam gideri ne kadar?",o:["100.000 TL","200.000 TL"],c:1,e:"1.000.000 × %20 = 200.000 TL. %10 sipariş karşılamanın tavanı."},
+{a:["Md. 18","Çevrim içi mağaza","Hedef ülkede mağaza açma, tasarım, yönetim danışmanlığı. Şirket için önceki yıl 500 bin $ ihracat şartı."],b:["Md. 19","Pazaryeri komisyonu","Hedef ülke pazaryerine ödenen satış komisyonu. KTÜN/GTIN barkodu ve tescilli marka şart."],f:"Mağazayı <b>kurmak</b> mı, satıştan kesilen <b>komisyon</b> mu? Ortak noktaları: ikisi de yalnızca hedef ülkede, ikisinde de +20 puan yok.",q:"Pazaryerinin her satıştan kestiği ücret hangi kalemde?",o:["Md. 18 Mağaza","Md. 19 Komisyon"],c:1,e:"Satış komisyonu Md. 19. Mağaza desteği komisyonu kapsamaz."},
+{a:["Md. 17","Pazaryeri entegrasyonu","Yazılım entegrasyonu, bulut, bakım. En fazla 6 pazaryeri, en az 1.000 SKU, limit entegrasyon başına."],b:["Md. 12","Pazara giriş raporu","Pazar ve sektör raporu, veri tabanı üyeliği. En fazla 20 rapor ve 20 üyelik, veri en fazla 2 yıl eski."],f:"Entegrasyonda <b>6 ve 1.000</b>, raporda <b>20 ve 2 yıl</b>. Ortak noktaları: ikisi de şirket statüsüne kapalı.",q:"En az 1.000 SKU şartı hangi kalemde?",o:["Md. 17 Entegrasyon","Md. 12 Rapor"],c:0,e:"1.000 SKU alt sınırı entegrasyon desteğinin şartı."}];
+const CH=[
+["Md. 18","Mağaza desteğinin ihracat şartı","1 milyon $","500 bin $","k","Yarım milyon yeter: şart yarıya indi."],
+["Md. 39","Yıllık beyanın son günü","Nisan'ın ilk iş günü","Şubat'ın son iş günü","s","Beyan artık bahara kalmıyor: şubat biterken ver."],
+["Md. 13-19","Destek süresi","3 yıl","3 yıl + 1 ek yıl","k","Ödeme almadığın yıl sayılmaz, bir defa sona eklenir."],
+["Md. 28/5","Ödemesiz ön onay","İptal yolu yoktu","İptal et, yeniden al","k","Hiç ödeme almadıysan sıfırla; 3 yıl yeniden başlar."],
+["Md. 5/7","Marka kimin adına","Sadece firmanın","Organik bağlı şirketin de","k","Kardeş şirketin markası da olur. Madrid'de tek ülke başvurusu yeter."],
+["Md. 37/7","Kartla ödeme","Sadece şirket kartı","Ortak ve yetkili kartı da","k","Ortağın kartı da geçer."],
+["Md. 20/A","Yıllık toplam destek","Böyle bir sınır yoktu","En çok %50","s","1 Ocak 2027'den itibaren destek, e-ihracatın yarısını aşamaz."]];
+const ONE={sir:["Marka yeter, ihracat şartı yok.","Kendi markalı Türk ürünü"],kon:["Toplar, depolar, satar.","5 milyon TL sermaye, 1.000 m² depo"],per:["Satış kendi sitesinden.","Satışın 2/3'ü çevrim içi, 500 bin $ ihracat"],paz:["Kendisi değil, satıcılar satar.","1.000 satıcı, 100.000 ürün, 2 milyon $"],b2b:["Tüketiciye değil, firmaya.","500 aktif üye, dünyada ilk 400.000"]};
 
-function start(id){
- const x=LESS.find(y=>y.id===id);L={x,qs:x.qs,pos:0,hp:3,combo:0,gain:0,ok:0,miss:0};go("ders");ask();
+function calcBox(id){return `<div id="${id}"><div class="frm">
+<label>Statü<select data-c="s">${S.filter(s=>s.k!=="b2b").map(s=>`<option value="${s.k}">${s.n}</option>`).join("")}</select></label>
+<label>Destek kalemi<select data-c="d"></select></label>
+<label>Harcama (TL, KDV hariç)<input data-c="a" type="number" inputmode="numeric" min="0" value="300000"></label>
+<label data-c="vl">Satış (TL)<input data-c="v" type="number" inputmode="numeric" min="0" value="5000000"></label>
+<label class="ck" data-c="hl"><input data-c="h" type="checkbox" checked> Hedef ülkede (+20 puan)</label>
+</div><div class="res"><span>Alacağın destek</span><b data-c="r">—</b></div><div class="bars" data-c="b"></div><ul class="why" data-c="w"></ul></div>`}
+function calcBind(root,pre){
+ const g=k=>root.querySelector(`[data-c="${k}"]`);
+ const fill=()=>{const s=g("s").value;g("d").innerHTML=D.filter(d=>d.who.includes(s)).map(d=>`<option value="${d.id}">${d.n} (Md. ${d.m})</option>`).join("")};
+ const run=()=>{const s=g("s").value,d=D.find(x=>x.id===g("d").value);if(!d)return;
+  const a=Math.max(0,+g("a").value||0),v=Math.max(0,+g("v").value||0);
+  g("vl").hidden=!d.sales;g("hl").hidden=!d.bonus;
+  g("vl").firstChild.textContent=d.sales==="srmo"?"Reklamdan dönen satış (TL)":"O ülkedeki e-ticaret satışı (TL)";
+  const why=[];let base=a;
+  if(d.sales){const cap=v*(d.sales==="srmo"?.2:.1);if(a>cap){base=cap;why.push(`Harcama, satışın %${d.sales==="srmo"?20:10}'u olan ${tl(cap)} ile sınırlandı.`)}else why.push(`Tavan kontrolü: satışın %${d.sales==="srmo"?20:10}'u ${tl(cap)}, harcama bunu aşmıyor.`)}
+  const rate=d.r+(d.bonus&&g("h").checked?20:0);
+  const sup=base*rate/100;why.push(`Desteğe esas tutar × %${rate} = ${tl(sup)}`);
+  const lim=(d.lim&&d.lim[s])||GEN[s],fin=Math.min(sup,lim,GEN[s]);
+  if(sup>lim)why.push(`Yıllık kalem limiti ${tl(lim)} uygulandı.`);
+  why.push("1 Ocak 2027'den itibaren yıllık toplam destek, e-ihracatın %50'sini geçemez (Md. 20/A).");
+  g("r").textContent=tl(fin);
+  const mx=Math.max(a,1),row=(t,x,c)=>`<div class="b ${c||""}"><div class="l"><span>${t}</span><span>${tl(x)}</span></div><div class="t"><i style="width:${Math.min(100,x/mx*100)}%"></i></div></div>`;
+  g("b").innerHTML=row("Harcaman",a)+row("Desteğe esas",base,base<a?"cut":"")+row("Geri dönen",fin);
+  g("w").innerHTML=why.map(w=>`<li>${w}</li>`).join("")};
+ if(pre){g("s").value=pre[0];fill();g("d").value=pre[1]}else fill();
+ g("s").onchange=()=>{fill();run()};["d","a","v","h"].forEach(k=>g(k).addEventListener("input",run));run();
 }
-function ask(){
- const q=L.qs[L.pos],ord=[...q[2].keys()];for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
- $("view").innerHTML=`<span class="lvl ${q[0]}">${L.rev?`TEKRAR · ${(TOP[q[5]]||"").toLocaleUpperCase("tr")}`:`${LV[q[0]].toUpperCase()} · DERS ${L.x.no}/${L.x.of}`} · SORU ${L.pos+1}/${L.qs.length}</span><h2 class="qh">${q[1]}</h2>${ord.map((o,i)=>`<button class="opt" type="button" data-o="${o}"><b>${"ABCD"[i]}</b><span>${q[2][o]}</span></button>`).join("")}<div id="sh"></div>`;
- bar();
+function kontrolBox(id){return `<div id="${id}"><div class="frm"><label>Statün<select data-k="s">${S.map(s=>`<option value="${s.k}">${s.n}</option>`).join("")}</select></label><label>Harcamanın kalemi<select data-k="d">${D.filter(d=>!d.dead).map(d=>`<option value="${d.id}">${d.n} (Md. ${d.m})</option>`).join("")}</select></label></div><ol class="kq" data-k="q" style="margin-top:10px"></ol><div data-k="v" style="margin-top:10px"></div></div>`}
+function kontrolBind(root){
+ const g=k=>root.querySelector(`[data-k="${k}"]`);let ans=[];
+ const draw=()=>{const st=g("s").value,d=D.find(x=>x.id===g("d").value),open=d.who.includes(st);
+  let stop=-1;ans.forEach((a,i)=>{if(a===false&&stop<0)stop=i});
+  g("q").innerHTML=KQ.map((q,i)=>{const off=stop>=0&&i>stop||!open;return `<li class="${off?"off":""}"><p>${i+1}. ${q[0]}<small>${q[1]}</small></p><div class="yn"><button type="button" data-i="${i}" data-v="1" aria-pressed="${ans[i]===true}" ${off?"disabled":""}>Evet</button><button type="button" class="no" data-i="${i}" data-v="0" aria-pressed="${ans[i]===false}" ${off?"disabled":""}>Hayır</button></div></li>`}).join("");
+  const v=g("v");
+  if(!open){v.innerHTML=`<div class="vd bad"><h3>Bu kalem sana kapalı</h3><p>${d.n} desteğinden ${d.who.map(sn).join(", ")} yararlanabilir.</p></div>`;return}
+  if(stop>=0){v.innerHTML=`<div class="vd bad"><h3>Bu harcama desteklenmez</h3><p>${KQ[stop][2]}</p></div>`;return}
+  if(ans.filter(a=>a===true).length<KQ.length){v.innerHTML="";return}
+  const docs=["Ön onay yazısı: faaliyet, pazaryeri ya da ülke ve onay tarihi.","Fatura: KDV hariç tutar görünmeli.","Ödeme belgesi: banka dekontu ya da kart ekstresi.","Döviz ödemede ödeme günündeki TCMB döviz alış kuru.","Kart ortağa ya da yetkiliye aitse, ortaklığı ya da ticaret sicilindeki harcama yetkisini gösteren kayıt."];
+  if(KE[d.id])docs.push(KE[d.id]);
+  v.innerHTML=`<div class="vd"><h3>Büyük ihtimalle desteklenir</h3><p>Ödeme başvurusundan önce hazır tut:</p><ul>${docs.map(x=>`<li>${x}</li>`).join("")}</ul><p><b>${d.n} kalemi kuralları:</b></p><ul>${d.rules.map(r=>`<li>${r}</li>`).join("")}</ul></div>`};
+ g("q").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i;ans[i]=b.dataset.v==="1";if(!ans[i])ans=ans.slice(0,i+1);draw()});
+ g("s").onchange=g("d").onchange=()=>{ans=[];draw()};draw();
 }
-$("view").addEventListener("click",e=>{
- const b=e.target.closest(".opt");if(!b||view!=="ders"||b.disabled)return;
- const q=L.qs[L.pos],ok=+b.dataset.o===q[3];
- document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.o===q[3])x.classList.add("ok");else if(x===b)x.classList.add("bad")});
- let pill="";
- if(L.rev){const it=L.items[L.pos];
-  if(ok){L.ok++;it.box++;if(it.box>=GAP.length){R.items=R.items.filter(x=>x!==it);R.learned=(R.learned||0)+1;L.learned++;pill="Öğrenildi, desteden çıktı"}else{it.due=addDays(GAP[it.box]);pill=`${GAP[it.box]} gün sonra yine sorulacak`}}
-  else{L.miss++;it.box=0;it.due=addDays(1)}
-  saveR();L.pos++;bar();
-  const last=L.pos>=L.qs.length;
-  $("sh").innerHTML=`<div class="sheet ${ok?"":"no"}" role="status"><div class="in"><div class="hd"><b>${ok?"Doğru!":"Olmadı."}</b>${ok?`<span class="pill">${pill}</span>`:`<span class="pill" style="background:var(--card)">Yarın yine sorulacak</span>`}</div><p>${q[4]}</p><button class="cta" type="button" id="nx">${last?"Tekrarı bitir":"Devam"}</button></div></div>`;
-  $("nx").onclick=()=>last?finish():ask();$("nx").focus({preventScroll:true});
-  $("view").style.paddingBottom=$("sh").firstChild.offsetHeight+"px";return}
- if(!(q.id in S.first)){S.first[q.id]=ok?1:0;const k=tpOf(q);M[k]=M[k]||[0,0];M[k][1]++;if(ok)M[k][0]++;saveM()}
- if(!ok)toDeck(q);
- if(ok){L.combo++;L.ok++;const g=L.combo>=3?15:10;L.gain+=g;S.best[q.id]=Math.max(S.best[q.id]||0,g);pill=`+${g} XP${L.combo>=3?` · ${L.combo}'lü seri ×1,5`:""}`}
- else{L.combo=0;L.miss++;L.hp--;if(!(q.id in S.best))S.best[q.id]=0}
- save();L.pos++;bar();
- const last=L.pos>=L.qs.length||L.hp<=0;
- $("sh").innerHTML=`<div class="sheet ${ok?"":"no"}" role="status"><div class="in"><div class="hd"><b>${ok?["Doğru!","Harika!","Aynen öyle!"][L.ok%3]:"Olmadı."}</b>${ok?`<span class="pill">${pill}</span>`:`<span class="st hp" style="display:flex;gap:4px;align-items:center;font-weight:700;color:var(--red)">${ICO.heart}${L.hp} can kaldı</span>`}</div><p>${q[4]}</p><button class="cta" type="button" id="nx">${last?(L.hp<=0?"Sonuca bak":"Dersi bitir"):"Devam"}</button></div></div>`;
- $("nx").onclick=()=>last?finish():ask();$("nx").focus({preventScroll:true});
- $("view").style.paddingBottom=$("sh").firstChild.offsetHeight+"px";
-});
-function finish(){
- $("view").style.paddingBottom="";
- if(L.rev){const left=dueItems().length;
-  $("view").innerHTML=`<div class="done"><span class="lvl o">TEKRAR BİTTİ</span><div class="big">${L.ok}/${L.qs.length}</div><p style="margin:0;color:var(--mut);max-width:36ch">${L.learned?`${L.learned} soruyu artık biliyorsun, desteden çıktı. `:""}Bilemediklerin yarın yeniden gelecek.${left?` Bugün ${left} soru daha var.`:""}</p>${left?`<button class="cta" type="button" id="more">Devam et</button>`:""}<button class="cta ghost" type="button" id="home">Yola dön</button></div>`;
-  bar();$("home").onclick=()=>{L=null;go("yol")};if($("more"))$("more").onclick=startRev;return}
- const fail=L.hp<=0,x=L.x,wasNew=!S.done[x.id];
- if(!fail){S.done[x.id]=true;if(!L.miss)S.perfect++;bumpStreak()}
- save();shout();
- const nx=LESS[curIdx()];
- $("view").innerHTML=fail?`<div class="done"><span class="lvl z">CANLARIN BİTTİ</span><h2>Bu ders bir dahaki sefere</h2><p style="margin:0;color:var(--mut);max-width:34ch">Doğru cevapların XP'si kaydedildi. Dersi baştan çözüp geçebilirsin.</p><div class="stats"><div><b>+${L.gain}</b><span>XP</span></div><div><b>${L.ok}/${L.qs.length}</b><span>doğru</span></div><div><b>${streakNow()}</b><span>gün seri</span></div></div><button class="cta" type="button" id="again">Tekrar dene</button><button class="cta ghost" type="button" id="home">Yola dön</button></div>`
- :`<div class="done"><span class="lvl k">${L.miss?"DERS TAMAM":"HATASIZ DERS"}</span><div class="big">+${L.gain} XP</div><p style="margin:0;color:var(--mut)">${wasNew?"Yolda bir adım ilerledin.":"Tekrar çözdün, en iyi XP'n saklandı."} Toplam ${fmt(XP())} XP.</p><div class="stats"><div><b>${L.ok}/${L.qs.length}</b><span>doğru</span></div><div><b>${L.hp}</b><span>can kaldı</span></div><div><b>${streakNow()}</b><span>gün seri</span></div></div>${nx?`<button class="cta" type="button" id="nxt">Sıradaki ders →</button>`:`<button class="cta" type="button" id="lig">Bütün dersler bitti · Lige bak</button>`}<button class="cta ghost" type="button" id="home">Yola dön</button></div>`;
- bar();
- const on=(id,f)=>{const el=$(id);if(el)el.onclick=f};
- on("again",()=>start(x.id));on("home",()=>{L=null;go("yol")});on("nxt",()=>start(nx.id));on("lig",()=>{L=null;go("lig")});
+function lastBiz(y,m){const d=new Date(y,m+1,0);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()-1);return d}
+const f2=x=>x.getDate()+" "+AY[x.getMonth()]+" "+x.getFullYear();
+function journey(v){const[y,m,d]=v.split("-").map(Number);if(!y)return"";
+ const on=new Date(y,m-1,d),st=new Date(y,m,1),od=new Date(y,m,3),son=new Date(y,m+6,3),pre=new Date(y,m-1,Math.min(d+10,new Date(y,m,0).getDate())),bey=lastBiz(od.getFullYear()+1,1);
+ const same=pre>on;
+ return `<div class="tl">
+<div><span class="o s"></span><span class="dt">${f2(on)}</span><b>Ön onay</b><span>Harcama henüz yok.</span></div>
+<div><span class="o"></span><span class="dt">${f2(st)}</span><b>Destek başlar</b><span>Ön onayı izleyen ayın 1'i.</span></div>
+<div><span class="o"></span><span class="dt">${f2(od)}</span><b>Örnek ödeme</b><span>Banka ya da kartla.</span></div>
+<div><span class="o w"></span><span class="dt w">${f2(son)}</span><b>Başvuru son gün</b><span>Ödeme belgesinden 6 ay.</span></div>
+<div><span class="o w"></span><span class="dt w">${f2(bey)}</span><b>Yıllık beyan</b><span>Şubatın son iş günü, incelemeci kuruluşa.</span></div></div>
+${same?`<div class="err" style="margin-top:12px"><b>Dikkat:</b> ${f2(pre)} tarihinde yapılan bir ödeme, ön onaydan sonra olsa bile desteklenmez. Destek ${f2(st)} günü başlar.</div>`:""}`}
+
+const CARD={
+st1:()=>`<p class="lead">Beş statü birbirine çok benziyor. Her birini tek cümleyle ayırt edebiliyorsan bu konu tamam.</p>
+<div class="dark" data-guess><span class="eb">Önce tahmin et</span><p style="font:700 17px 'Space Grotesk';margin:6px 0 10px">Önceki yıl en az 2.000.000 $ ihracat isteyen statü hangisi?</p>
+<div class="seg">${S.map(s=>`<button type="button" data-g="${s.k}">${s.n}</button>`).join("")}</div><p data-gr hidden></p></div>
+<div class="rows">${S.map(s=>`<div class="row"><b>${s.n}</b><span>${ONE[s.k][0]}</span><small>${ONE[s.k][1]}</small></div>`).join("")}</div>
+<div class="tip"><b>Akılda kalsın</b>Ürünü kim satıyor? Kendin satıyorsan şirket ya da perakende site. Başkaları satıyorsa pazaryeri. Toplayıp sen satıyorsan konsorsiyum. Firmaya satılıyorsa B2B.</div>`,
+st2:()=>`<p class="lead">Statü seç, şartlarını gör. Sayılara dikkat et, sorular çoğunlukla bunları soruyor.</p>
+<div class="seg" data-sp>${S.map((s,i)=>`<button type="button" data-s="${s.k}" aria-pressed="${i===0}">${s.n}</button>`).join("")}</div><div class="card" data-spp></div>`,
+st3:()=>`<p class="lead">Statü başvurusu bir kez yapılır. Nereye yapıldığı statüye göre değişir.</p>
+<div class="pair"><div><span class="eb">Şirket</span><h3>İncelemeci kuruluş</h3><p>Üyesi olduğun ihracatçı birliği. İlk destek başvurusundan önce ya da ön onayla birlikte.</p></div>
+<div><span class="eb">Diğer 4 statü</span><h3>E-İhracat Sekretaryası (TİM)</h3><p>Konsorsiyum, perakende site, pazaryeri, B2B. Kararı Genel Müdürlük verir.</p></div></div>
+<div class="fx"><div><b>2 dönem</b><span>Konsorsiyum başvurusu: ocak–mart ve temmuz–eylül</span></div><div><b>200.000 $</b><span>Konsorsiyum teminatı, her ilave 100 firma için +200.000 $</span></div><div><b>Tek statü</b><span>Aynı anda yalnızca bir statü taşınabilir</span></div><div><b>DYS</b><span>Önce Destek Yönetim Sistemi'ne kayıt</span></div></div>
+<div class="tip"><b>Akılda kalsın</b>Şirket birliğe, diğerleri Sekretaryaya.</div>`,
+or1:()=>`<p class="lead">Statünü seç. Yeşil kutular sana açık. Kutuya dokunursan kuralları görürsün.</p>
+<div class="seg" data-mp>${S.map((s,i)=>`<button type="button" data-s="${s.k}" aria-pressed="${i===0}">${s.n}</button>`).join("")}</div><p class="src" data-ml></p><div class="tiles" data-mt></div><div class="det" data-md hidden></div>`,
+or2:()=>`<p class="lead">Bu ikililer en çok karıştırılanlar. Her ikilinin tek farkını öğren, sonra hızlıca seç.</p><div data-pr></div>`,
+or3:()=>`<div class="fx"><div><b class="g">%50</b><span>Temel destek oranı, bütün kalemlerde</span></div><div><b class="g">%70</b><span>Hedef ülkede, yalnızca 3 kalemde (+20 puan)</span></div><div><b>3 yıl</b><span>Pazaryeri ya da ülke başına süre</span></div><div><b>+1 yıl</b><span>Ödeme alınmayan yıl bir defa sona eklenir<span class="chg">16 Kas</span></span></div></div>
+<div class="card"><span class="eb">+20 puan alan üçlü</span><div class="rows" style="margin-top:8px"><div class="row"><b>Md. 13</b><span>Dijital pazaryeri tanıtım</span></div><div class="row"><b>Md. 14</b><span>E-ihracat tanıtım</span></div><div class="row"><b>Md. 15</b><span>Sipariş karşılama</span></div></div>
+<p class="src" style="margin:10px 0 0">Mağaza (Md. 18) ve komisyon (Md. 19) zaten yalnızca hedef ülkede verilir, bonusları yoktur. Depo kira (Md. 16) kaldırıldı.</p></div>
+<div class="tip"><b>Akılda kalsın</b>Reklam, tanıtım, depo: hedef ülkede yüzde yetmiş.</div>`,
+li1:()=>{const mx=Math.max(...Object.values(GEN));return `<p class="lead">Her statünün yıllık toplam destek tavanı var (2026). Kalem limitleri bu tavanın içinde kalır.</p>
+<div class="card bars">${S.map(s=>`<div class="b"><div class="l"><span>${s.n}</span><span>${tl(GEN[s.k])}</span></div><div class="t"><i style="width:${GEN[s.k]/mx*100}%"></i></div></div>`).join("")}</div>
+<div class="tip"><b>Akılda kalsın</b>Şirket 74 milyon, B2B 20 milyon, diğer üçü 222 milyon TL.</div>
+<div class="err"><b>16 Kasım:</b> 1 Ocak 2027'den itibaren yıllık toplam destek, e-ihracat değerinin %50'sini de geçemez (Md. 20/A).</div>
+<p class="src">Limitler her yıl (TÜFE + Yİ-ÜFE)/2 oranında güncellenir.</p>`},
+li2:()=>`<p class="lead">Üç adım: önce satış tavanı, sonra oran, en son kalem limiti. Rakamları değiştir, sonuç anında değişsin.</p>
+<div class="fx"><div><b>1</b><span>Tavan: reklamda satışın %20'si, depoda %10'u</span></div><div><b>2</b><span>Oran: %50, hedef ülkede %70</span></div><div><b>3</b><span>Limit: kalemin yıllık limiti ve statü tavanı</span></div><div><b>Örnek</b><span>300.000 TL depo gideri, 5 milyon TL satış</span></div></div>
+<div class="card">${calcBox("lc")}</div>`,
+li3:()=>`<p class="lead">Statü seç, her kalemin 2026 yıllık limitini gör.</p>
+<div class="seg" data-lp>${S.map((s,i)=>`<button type="button" data-s="${s.k}" aria-pressed="${i===0}">${s.n}</button>`).join("")}</div><div class="rows" data-ll></div>`,
+su1:()=>`<p class="lead">Ön onay tarihini değiştir, bütün tarihler kendiliğinden kaysın.</p>
+<div class="frm"><label>Ön onay tarihi<input type="date" data-on value="2026-06-10"></label></div><div class="card" data-jr></div>
+<div class="pair"><div style="border-top-color:var(--rd)"><span class="eb">Hata 1</span><h3>Erken harcama</h3><p>Ön onaydan ve izleyen ayın 1'inden önceki harcama yanar.</p></div><div style="border-top-color:var(--rd)"><span class="eb">Hata 2</span><h3>6 ayı kaçırmak</h3><p>Ödeme belgesinden itibaren 6 ay içinde başvur.</p></div></div>`,
+su2:()=>`<div class="stnav"><span class="eb" data-sc></span><div class="btns"><button type="button" class="btn ghost" data-sp2="-1" style="min-height:44px">← Geri</button><button type="button" class="btn" data-sp2="1" style="min-height:44px">İleri →</button></div></div><div data-sb></div>`,
+su3:()=>`<p class="lead">Ödeme başvurusundan önce dört soruyu cevapla. Hepsi evetse hazırlaman gereken belgeleri görürsün.</p><div class="card">${kontrolBox("kc")}</div>`,
+yn1:()=>`<p class="lead">16 Kasım 2026'da 7 kural değişti. Beşi kolaylaştı, ikisi sıkılaştı.</p><div class="chs">${CH.map(c=>`<div class="ch"><div class="h"><span class="eb">${c[0]}</span><span class="chip ${c[4]==="k"?"":"r"}">${c[4]==="k"?"Kolaylaştı":"Sıkılaştı"}</span></div><h3>${c[1]}</h3><div class="ew"><div class="e"><small>Eskiden</small>${c[2]}</div><span aria-hidden="true">→</span><div class="s"><small>Şimdi</small>${c[3]}</div></div><p>${c[5]}</p></div>`).join("")}</div>`,
+yn2:()=>`<p class="lead">Her değişikliği oku, firmalar için kolaylaştı mı sıkılaştı mı karar ver.</p><div class="chs sort">${CH.map((c,i)=>`<div class="ch" data-so="${i}"><span class="eb">${c[0]}</span><h3>${c[1]}: ${c[3]}</h3><div class="yn"><button type="button" data-v="k">Kolaylaştı</button><button type="button" class="no" data-v="s">Sıkılaştı</button></div><p data-sr hidden></p></div>`).join("")}</div><p class="src" data-sct></p>`};
+
+const BIND={
+st1(r){const box=r.querySelector("[data-guess]");box.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;const ok=b.dataset.g==="paz";box.querySelectorAll("[data-g]").forEach(x=>{x.classList.remove("ok","no");if(x.dataset.g==="paz")x.classList.add("ok")});if(!ok)b.classList.add("no");const p=box.querySelector("[data-gr]");p.hidden=false;p.textContent=ok?"Doğru. Pazaryeri 2.000.000 $ ister. Perakende site 500.000 $ ister.":"Olmadı. Doğrusu Pazaryeri: 2.000.000 $. Perakende sitede eşik 500.000 $."})},
+st2(r){const p=r.querySelector("[data-spp]"),draw=k=>{const s=S.find(x=>x.k===k);p.innerHTML=`<p style="margin:0 0 6px"><b>${s.n}:</b> ${s.kim}.</p><ul class="sl">${s.sart.map(x=>`<li>${x}</li>`).join("")}</ul><p class="src" style="margin:10px 0 0"><b>Örnek:</b> ${s.orn}</p>`};segBind(r.querySelector("[data-sp]"),draw);draw("sir")},
+or1(r){const t=r.querySelector("[data-mt]"),dt=r.querySelector("[data-md]"),lg=r.querySelector("[data-ml]");let cur="sir";
+ const draw=()=>{t.innerHTML=D.map(d=>{const ok=d.who.includes(cur);return `<button type="button" class="tile ${d.dead?"dead":ok?"":"no"}" data-id="${d.id}" aria-pressed="false"><b>${d.n}</b><span class="r">${d.dead?"Kaldırıldı":ok?("%"+d.r+(d.bonus?", hedef ülkede %70":"")):"Kapalı"}</span></button>`}).join("");
+  lg.textContent=`${sn(cur)} için ${D.filter(d=>d.who.includes(cur)).length} destek açık. Yıllık toplam tavan ${tl(GEN[cur])}.`;dt.hidden=true};
+ segBind(r.querySelector("[data-mp]"),k=>{cur=k;draw()});
+ t.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;const d=D.find(x=>x.id===b.dataset.id),l=d.lim&&d.lim[cur];t.querySelectorAll(".tile").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  dt.hidden=false;dt.innerHTML=`<span class="eb">Madde ${d.m}</span><h3 style="font-size:18px;margin:4px 0">${d.n}</h3><p style="margin:0">${d.what}</p><p class="src" style="margin:6px 0 0"><b>Kimler:</b> ${d.who.map(sn).join(", ")||"—"}${d.who.includes(cur)&&l?` · <b>2026 limit:</b> ${tl(l)}`:""}</p><ul>${d.rules.map(x=>`<li>${x}</li>`).join("")}</ul>`});draw()},
+or2(r){const box=r.querySelector("[data-pr]");let i=0;
+ const draw=()=>{const p=PAIRS[i];box.innerHTML=`<div class="pair"><div><span class="eb">${p.a[0]}</span><h3>${p.a[1]}</h3><p>${p.a[2]}</p></div><div><span class="eb">${p.b[0]}</span><h3>${p.b[1]}</h3><p>${p.b[2]}</p></div></div>
+ <div class="tip" style="margin-top:10px"><b>Tek fark</b>${p.f}</div>
+ <div class="dark" style="margin-top:10px"><span class="eb">Hangisi? Hızlı seç</span><p style="font:700 16px 'Space Grotesk';margin:6px 0 10px">${p.q}</p><div class="seg">${p.o.map((o,j)=>`<button type="button" data-pq="${j}">${o}</button>`).join("")}</div><p data-pa hidden></p></div>
+ <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center"><span class="src">İkili ${i+1} / ${PAIRS.length}</span><button type="button" class="btn ghost" data-nx style="min-height:44px">Sıradaki ikili →</button></div>`};
+ box.addEventListener("click",e=>{const b=e.target.closest("[data-pq]");if(b){const p=PAIRS[i],ok=+b.dataset.pq===p.c;box.querySelectorAll("[data-pq]").forEach(x=>{x.classList.remove("ok","no");if(+x.dataset.pq===p.c)x.classList.add("ok")});if(!ok)b.classList.add("no");const a=box.querySelector("[data-pa]");a.hidden=false;a.textContent=(ok?"Doğru. ":"Olmadı. ")+p.e;return}
+  if(e.target.closest("[data-nx]")){i=(i+1)%PAIRS.length;draw()}});draw()},
+li2(r){calcBind(r.querySelector("#lc"),["sir","sip"])},
+li3(r){const l=r.querySelector("[data-ll]"),draw=k=>{l.innerHTML=D.filter(d=>!d.dead).map(d=>{const ok=d.who.includes(k);return `<div class="row"><b>Md. ${d.m}</b><span style="${ok?"":"color:var(--mut);font-weight:500"}">${d.n}: ${ok?(d.lim&&d.lim[k]?tl(d.lim[k]):"genel tavan içinde"):"kapalı"}</span></div>`}).join("")+`<div class="row"><b>Toplam</b><span>${tl(GEN[k])}</span></div>`};segBind(r.querySelector("[data-lp]"),draw);draw("sir")},
+su1(r){const i=r.querySelector("[data-on]"),j=r.querySelector("[data-jr]"),d=()=>j.innerHTML=journey(i.value);i.addEventListener("input",d);d()},
+su2(r){let i=0;const b=r.querySelector("[data-sb]"),c=r.querySelector("[data-sc]");
+ const draw=()=>{const s=ST[i];c.textContent=`Adım ${i+1} / ${ST.length}`;b.innerHTML=`<div class="step"><div class="no">${i+1}</div><span class="chip">${s[1]}</span><h2 style="font-size:22px">${s[0]}</h2><p>${s[2]}</p>${s[3]?`<div class="warn">${s[3]}</div>`:""}</div>`;
+  r.querySelector('[data-sp2="-1"]').disabled=i===0;r.querySelector('[data-sp2="1"]').disabled=i===ST.length-1};
+ r.addEventListener("click",e=>{const x=e.target.closest("[data-sp2]");if(x){i=Math.max(0,Math.min(ST.length-1,i+ +x.dataset.sp2));draw()}});draw()},
+su3(r){kontrolBind(r.querySelector("#kc"))},
+yn2(r){let n=0,ok=0;const ct=r.querySelector("[data-sct]");
+ r.addEventListener("click",e=>{const b=e.target.closest(".sort [data-v]");if(!b)return;const card=b.closest("[data-so]");if(card.dataset.ans)return;const c=CH[+card.dataset.so],good=b.dataset.v===c[4];card.dataset.ans=1;n++;if(good)ok++;
+  card.querySelectorAll("[data-v]").forEach(x=>{x.disabled=true;if(x.dataset.v===c[4])x.setAttribute("aria-pressed","true")});
+  const p=card.querySelector("[data-sr]");p.hidden=false;p.innerHTML=`${good?"Doğru.":"Olmadı."} Eskiden: ${c[2]}. ${c[5]}`;ct.textContent=`${n} / ${CH.length} karar, ${ok} doğru.`})}};
+function segBind(seg,cb){seg.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;seg.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b.dataset.s)})}
+
+/* ---------- Yol ---------- */
+function stats(){const s=streakNow(),u=TK.map(mastery).filter(x=>x!=null),avg=u.length?Math.round(u.reduce((a,b)=>a+b,0)/u.length):null;
+ $("stats").innerHTML=`<span class="sf" title="Gün serisi">${s} gün</span><span class="sx" title="Toplam XP">${fmt(A.xp)} XP</span>${avg!=null?`<span class="su" title="Konulardaki ilk deneme doğruluğu">Ustalık %${avg}</span>`:""}`;
+ const n=dueItems().length,b=$("revb");b.hidden=!n;b.textContent=n}
+function side(){
+ const nx=nextLesson(),due=dueItems().length;
+ let h="";
+ if(due)h+=`<div class="rev"><span class="n">${due}</span><p><b>Tekrar: ${due} soru bugün.</b><br>Daha önce yanlış yaptıkların.</p><a class="btn org" href="#tekrar">Başla</a></div>`;
+ TK.forEach((k,ki)=>{const ls=L.filter(l=>l.t===k),dn=ls.filter(l=>A.done[l.id]).length,m=mastery(k),all=dn===ls.length,cur=nx&&nx.t===k;
+  const pct=m!=null?m:Math.round(dn/ls.length*100);
+  h+=`<div class="kgrp-m"><button type="button" class="kon ${all?"done":cur?"cur":""}" data-kon="${k}"><div class="h"><div><span class="eb">Konu ${ki+1} · ${all?"Tamam":cur?"Sürüyor":dn?"Başladı":"Yeni"}</span><h3>${TOP[k]}</h3></div><b>${m!=null?"%"+m:dn+"/"+ls.length}</b></div><div class="mb" title="Kesikli çizgi %80 hedef"><i style="width:${pct}%"></i></div></button>
+  <div class="plist">${ls.map(l=>`<button type="button" class="pl ${A.done[l.id]?"dn":nx&&nx.id===l.id?"cu":""}" data-go="${l.id}" aria-current="${!!(curLesson&&curLesson.id===l.id)}"><span class="d">${A.done[l.id]?'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':""}</span><span class="no">${l.no}</span><span style="flex:1">${l.ti}</span>${l.cmp?'<span title="Karşılaştırmalı ders" aria-label="Karşılaştırmalı ders">⇄</span>':""}</button>`).join("")}<button type="button" class="pl pr" data-pr="${k}"><span class="d"></span><span class="no"></span>Pratik: 5 soru</button></div>
+  ${cur?`<div class="pnode">${ls.map(l=>`<button type="button" class="pn ${A.done[l.id]?"dn":nx.id===l.id?"cu":""}" data-go="${l.id}"><span class="c">${A.done[l.id]?CHECK:nx.id===l.id?BOOK:l.no}</span><span class="t">${nx.id===l.id?`<b>${l.no} ${l.ti}</b>2 dk okuma · 3 soru`:`${l.no} ${l.ti}`}${l.cmp?CMP:""}</span></button>`).join("")}</div><div class="prc"><button type="button" data-pr="${k}">Konu pratiği: 5 soru</button></div>`:""}</div>`});
+ h+=`<a class="qz" href="index.html#sinav"><p><b>Haftanın sınavı</b>Her pazartesi 45 yeni soru.</p><span aria-hidden="true">→</span></a>`;
+ $("side").innerHTML=h;
 }
-function mymap(){
- const ks=Object.keys(TOP),done=ks.filter(k=>M[k]&&M[k][1]>=3&&M[k][0]/M[k][1]>=.8).length;
- const rows=ks.map(k=>{const m=M[k]||[0,0],p=m[1]?Math.round(m[0]/m[1]*100):null;return `<div class="tr ${p==null?"na":p>=80?"ok":""}"><div class="l"><span>${TOP[k]}</span><span>${p==null?"henüz yok":`%${p} · ${m[0]}/${m[1]}`}</span></div><div class="t"><i style="width:${p||0}%"></i></div></div>`}).join("");
- const weak=ks.filter(k=>M[k]&&M[k][1]).sort((a,b)=>M[a][0]/M[a][1]-M[b][0]/M[b][1])[0];
- $("mymap").innerHTML=`<h3>${done}/${ks.length} konu hedefte</h3><p>Bütün haftalardaki ilk denemelerinden hesaplanır. Kesikli çizgi %80 hedefi.</p>${rows}${weak&&M[weak][0]/M[weak][1]<.8?`<p class="wk">En zayıf konun: <b>${TOP[weak]}</b>. Atölyede bu bölüme bir göz at, sonra tekrar destesini çöz.</p>`:done===ks.length?`<p class="wk ok">Bütün konularda hedeftesin.</p>`:""}`;
+/* Telefonda konu kartına dokununca o konunun düğümleri açılır */
+let openKon=null;
+$("side").addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){location.hash="#ders/"+g.dataset.go;return}
+ const p=e.target.closest("[data-pr]");if(p){location.hash="#pratik/"+p.dataset.pr;return}
+ const k=e.target.closest("[data-kon]");if(k){const first=L.find(l=>l.t===k.dataset.kon&&!A.done[l.id])||L.find(l=>l.t===k.dataset.kon);location.hash="#ders/"+first.id}});
+
+function home(){
+ const nx=nextLesson(),due=dueItems().length;
+ $("stage").innerHTML=`<div class="home">
+ <div class="cont">${nx?`<div><span class="eb">Kaldığın yer · Konu ${TK.indexOf(nx.t)+1}</span><h2>${nx.no} ${nx.ti}</h2><p>2 dakikalık okuma kartı, ardından 3 soru.${nx.cmp?" Karşılaştırmalı ders.":""}</p></div><a class="btn" href="#ders/${nx.id}">${Object.keys(A.done).length?"Devam et":"Başla"}</a>`:`<div><span class="eb">Yolun tamamı bitti</span><h2>Şimdi pratikle pekiştir</h2><p>Zayıf konundan 5 soru çöz ya da haftanın sınavına gir.</p></div><a class="btn" href="index.html#sinav">Haftanın sınavı</a>`}</div>
+ ${due?`<div class="rev"><span class="n">${due}</span><p><b>Tekrar: ${due} soru bugün.</b> Yanlış yaptığın sorular 1, 3 ve 7 gün sonra yeniden gelir.</p><a class="btn org" href="#tekrar">Başla</a></div>`:""}
+ <div class="card tmap">${mapHtml("Konu haritan","İlk denemede doğru bildiğin soruların oranı. Kesikli çizgi %80 hedefi.")}</div></div>`}
+function mapHtml(t,p){const ks=TK.map(k=>[k,mastery(k)]);const weak=ks.filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1])[0];
+ return `<h3>${t}</h3><p class="src" style="margin:4px 0 0">${p}</p>${ks.map(([k,v])=>`<div class="tr ${v==null?"na":v>=80?"ok":""}"><div class="l"><span>${TOP[k]}</span><span>${v==null?"henüz yok":"%"+v}</span></div><div class="t"><i style="width:${v||0}%"></i></div></div>`).join("")}${weak&&weak[1]<80?`<p style="margin:8px 0 0;font-size:14px">En zayıf konun: <b>${TOP[weak[0]]}</b>. <a href="#pratik/${weak[0]}">5 soru çöz →</a></p>`:""}`}
+
+/* ---------- Ders akışı ---------- */
+let curLesson=null,Sx=null;
+function pick(k,n){const pool=POOL[k].slice(),rnd=new Map(pool.map(q=>[q[1],Math.random()]));
+ const sc=q=>{const f=A.first[q[1]];return (f==null?0:f===0?1:2)+(A.w.seen[q[1]]?3:0)+rnd.get(q[1])};
+ return pool.sort((a,b)=>sc(a)-sc(b)).slice(0,n)}
+function startLesson(id){const l=L.find(x=>x.id===id);if(!l){location.hash="#ogren";return}
+ curLesson=l;Sx={mode:"les",l,qs:pick(l.t,3),pos:0,ok:0,xp:0,phase:"card",ans:null};drawLesson()}
+function startPractice(k){if(!TOP[k]){location.hash="#ogren";return}curLesson=null;Sx={mode:"pr",k,qs:pick(k,5),pos:0,ok:0,xp:0,phase:"q",ans:null};drawLesson()}
+function startReview(){const it=dueItems().slice(0,10);if(!it.length){location.hash="#tekrar";return}curLesson=null;Sx={mode:"rev",items:it,qs:it.map(x=>x.q),pos:0,ok:0,xp:0,phase:"q",ans:null,learned:0};drawLesson()}
+function head(){const tot=Sx.qs.length,p=Sx.phase==="card"?0:Sx.pos/tot*100;
+ return `<div class="lh"><button type="button" class="x" data-a="exit" aria-label="Çık">×</button><div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${Sx.pos}"><i style="width:${p}%"></i></div><span class="c">${Sx.phase==="card"?"Oku":Math.min(Sx.pos+1,tot)+"/"+tot}</span></div>`}
+function drawLesson(){
+ const st=$("stage");
+ if(Sx.phase==="card"){const l=Sx.l;
+  st.innerHTML=`<div class="les">${head()}<span class="chip y" style="align-self:flex-start">KONU ${TK.indexOf(l.t)+1} · DERS ${l.no} · ÖNCE OKU</span>${l.cmp?CMP:""}<h1>${l.ti}</h1>${CARD[l.id]()}<button type="button" class="btn full" data-a="toq">${Sx.pos?"Sorulara dön":"Anladım, sorulara geç"} (${Sx.qs.length-Sx.pos} soru)</button></div>`;
+  if(BIND[l.id])BIND[l.id](st);scrollTo(0,0);return}
+ if(Sx.phase==="end")return drawEnd();
+ const q=Sx.qs[Sx.pos],lab=Sx.mode==="les"?`DERS ${Sx.l.no} · SORU ${Sx.pos+1}/3`:Sx.mode==="pr"?`PRATİK · ${TOP[Sx.k]}`:"TEKRAR";
+ const ans=Sx.ans;
+ st.innerHTML=`<div class="les">${head()}<span class="chip o" style="align-self:flex-start">${lab}</span><h2 class="qh">${esc(q[1])}</h2>
+ <div class="opts">${q[2].map((o,i)=>`<button type="button" class="opt ${ans!=null&&i===q[3]?"ok":ans===i?"bad":""}" data-o="${i}" ${ans!=null?"disabled":""}><span class="k">${"ABCD"[i]}</span>${esc(o)}</button>`).join("")}</div>
+ ${ans==null?`<p class="src">Bir şık seç.${Sx.mode==="les"?" Az önce okuduğun kart yeter.":""}</p>`:sheet(q,ans===q[3])}</div>`;
+ if(ans!=null){const b=st.querySelector("[data-a=next]");if(b)b.focus({preventScroll:true})}
 }
-function badges(){
- mymap();
- $("bdg").innerHTML=BADGES.map(b=>{const on=b[2]();return `<div class="${on?"on":""}" aria-label="${b[1]}${on?", kazanıldı":", henüz yok"}">${ICO.medal}${b[1]}</div>`}).join("");
+function sheet(q,ok){const last=Sx.pos>=Sx.qs.length-1,lesson=Sx.mode==="les"||(Sx.mode!=="les"&&L.find(l=>l.t===tpOf(q)));
+ const back=!ok?(Sx.mode==="les"?`<button type="button" class="back" data-a="card"><span><b>Kartı tekrar oku</b> · ${Sx.l.ti}</span><b>→</b></button>`:`<a class="back" href="#ders/${L.find(l=>l.t===tpOf(q)).id}" style="text-decoration:none"><span><b>Konuyu oku</b> · ${TOP[tpOf(q)]}</span><b>→</b></a>`):"";
+ return `<div class="sheet ${ok?"":"no"}" role="status"><div class="hd"><b>${ok?"Doğru!":"Olmadı."}</b><span class="pill">${Sx.pill}</span></div><p>${esc(q[4])}</p>${back}<button type="button" class="btn full ${ok?"":"red"}" data-a="next">${last?"Bitir":"Devam"}</button></div>`}
+function answer(i){const q=Sx.qs[Sx.pos],ok=i===q[3],k=q[1],tp=tpOf(q);Sx.ans=i;
+ if(ok){Sx.ok++;Sx.xp+=10;A.xp+=10;A.w.xp+=10}
+ if(!(k in A.first)){A.first[k]=ok?1:0;M[tp]=M[tp]||[0,0];M[tp][1]++;if(ok)M[tp][0]++;saveM()}
+ if(!A.w.seen[k]){A.w.seen[k]=1;A.w.n++;A.w.tp[tp]=A.w.tp[tp]||[0,0];A.w.tp[tp][1]++;if(ok){A.w.pu++;A.w.tp[tp][0]++}}
+ if(Sx.mode==="rev"){const it=Sx.items[Sx.pos];if(ok){it.box++;if(it.box>=GAP.length){R.items=R.items.filter(x=>x!==it);R.learned=(R.learned||0)+1;Sx.learned++;Sx.pill="Öğrenildi, desteden çıktı"}else{it.due=addDays(GAP[it.box]);Sx.pill=`${GAP[it.box]} gün sonra yine sorulacak`}}else{it.box=0;it.due=addDays(1);Sx.pill="Yarın tekrar sorulacak"}saveR()}
+ else{if(!ok)toDeck(q);Sx.pill=ok?"+10 XP":"Yarın tekrar sorulacak"}
+ saveA();stats();shout();drawLesson()}
+function next(){Sx.pos++;Sx.ans=null;if(Sx.pos>=Sx.qs.length){Sx.phase="end";
+  if(Sx.mode==="les"){A.done[Sx.l.id]=1}bumpStreak();saveA();stats();side()}
+ drawLesson();scrollTo(0,0)}
+function drawEnd(){const n=Sx.qs.length,nx=nextLesson();
+ const t=Sx.mode==="les"?"Ders bitti":Sx.mode==="pr"?"Pratik bitti":"Tekrar bitti";
+ $("stage").innerHTML=`<div class="les"><div class="done"><div class="big" aria-hidden="true">${Sx.ok===n?"★":"✓"}</div><h1>${t}</h1><p class="lead">${Sx.ok===n?"Hepsi doğru, harika.":"Yanlış yaptıkların tekrar destesine eklendi; yarın yeniden gelecek."}</p>
+ <div class="sc"><div><b>${Sx.ok}/${n}</b><span class="src">doğru</span></div><div><b>+${Sx.xp}</b><span class="src">XP</span></div><div><b>${streakNow()}</b><span class="src">gün seri</span></div>${Sx.mode==="rev"?`<div><b>${Sx.learned}</b><span class="src">öğrenildi</span></div>`:""}</div>
+ <div class="btns">${nx&&Sx.mode==="les"?`<a class="btn" href="#ders/${nx.id}">Sıradaki: ${nx.no} ${nx.ti}</a>`:""}<a class="btn ghost" href="#ogren">Yola dön</a></div></div></div>`}
+$("stage").addEventListener("click",e=>{if(!Sx)return;
+ const o=e.target.closest(".opt[data-o]");if(o&&Sx.ans==null){answer(+o.dataset.o);return}
+ const a=e.target.closest("[data-a]");if(!a)return;const act=a.dataset.a;
+ if(act==="exit"){location.hash="#ogren"}
+ else if(act==="toq"){Sx.phase="q";drawLesson();scrollTo(0,0)}
+ else if(act==="card"){Sx.phase="card";Sx.pos++;Sx.ans=null;if(Sx.pos>=Sx.qs.length){Sx.pos--;Sx.phase="q";next();return}drawLesson()}
+ else if(act==="next")next()});
+
+/* ---------- Tekrar ---------- */
+function tekrar(){const due=dueItems(),all=R.items.length;
+ const nextDue=all&&!due.length?R.items.map(x=>x.due).sort()[0].split("-").reverse().slice(0,2).join("."):"";
+ $("tekrar").innerHTML=`<div class="ph"><div><span class="eb">Aralıklı tekrar</span><h1>Tekrar</h1></div></div>
+ <p class="lead" style="margin:0">Yanlış yaptığın her soru buraya düşer ve 1, 3, 7 gün sonra yeniden sorulur. Üst üste 3 kez doğru bilince desteden çıkar.</p>
+ <div class="fx"><div><b>${due.length}</b><span>Bugün sorulacak</span></div><div><b>${all}</b><span>Destede toplam</span></div><div><b>${R.learned||0}</b><span>Öğrenildi, desteden çıktı</span></div><div><b>${streakNow()}</b><span>Gün serisi</span></div></div>
+ ${due.length?`<a class="btn" href="#tekrar/basla">${Math.min(10,due.length)} soruyu tekrar et</a>`:`<div class="card empty">${all?`Bugün tekrar yok. Sıradaki tekrar ${nextDue} günü.`:"Destede soru yok. Yanlış yaptığın sorular buraya gelecek."}</div>`}
+ <div class="card tmap">${mapHtml("Konu haritan","İlk denemede doğru bildiğin soruların oranı.")}</div>`}
+
+/* ---------- Araçlar ---------- */
+const DOCS=[["PDF","Genelge, 16.11.2026","Güncel uygulama kuralları","https://ticaret.gov.tr/data/6447baf113b8761694f892bb/E-%C4%B0HRACAT%20DESTEKLER%C4%B0NE%20%C4%B0L%C4%B0%C5%9EK%C4%B0N%20GENELGE%2016.11.2026.pdf"],["PDF","Genelge, 13.04.2026","Önceki sürüm","https://ticaret.gov.tr/data/6447baf113b8761694f892bb/E-%C4%B0HRACAT%20DESTEKLER%C4%B0NE%20%C4%B0L%C4%B0%C5%9EK%C4%B0N%20GENELGE%2013.04.2026.pdf"],["PDF","5986 sayılı Karar","Desteklerin yasal dayanağı","https://ticaret.gov.tr/data/632b13e013b8767974670b91/E-ihracat%20Karar.pdf"],["PDF","E-İhracat Destekleri Rehberi","Statüler, limitler, örnekler","https://ticaret.gov.tr/data/632b143413b8767974670b97/E-%C4%B0hracat%20Destekleri%20Rehberi.pdf"],["PDF","E-ihracat Beyan Kılavuzu","Yıllık beyan nasıl verilir","https://ticaret.gov.tr/data/6407286513b876ad78bc874f/E-ihracat%20Beyan%20K%C4%B1lavuzu.pdf"],["PDF","Harcama ve ödeme belgesi ekleme","Ödeme başvurusunda belge yükleme","https://ticaret.gov.tr/data/6015230f13b876581ceee3a0/Harcama%20Bilgileri%20ve%20%C3%96deme%20Belgesi%20Ekleme.pdf"],["WEB","Pazaryeri kılavuzları","E-İhracat Sekretaryası","https://eihracatsekretaryasi.org.tr/tr/kilavuzlar/pazaryeri"],["WEB","Genelge sayfası","Yeni sürüm ilk burada görünür","https://ticaret.gov.tr/destekler/e-ihracat-destekleri/karara-iliskin-genelge"],["WEB","Kılavuzlar sayfası","Bakanlığın bütün e-ihracat kılavuzları","https://ticaret.gov.tr/destekler/e-ihracat-destekleri/kilavuzlar"]];
+const TOOLS=[["hesapla","Hesapla","Bir harcamanın ne kadarı geri döner?"],["kontrol","Desteklenir mi?","Başvurudan önce 4 soru"],["sayilar","10 sayı","Bakmadan söyleyebiliyor musun?"],["evraklar","Evraklar","Resmî genelge, karar ve kılavuzlar"]];
+function araclar(sub){sub=TOOLS.some(t=>t[0]===sub)?sub:"hesapla";
+ $("tools").innerHTML=TOOLS.map(t=>`<a class="tool" href="#araclar/${t[0]}" aria-pressed="${t[0]===sub}" style="text-decoration:none;color:inherit"><b>${t[1]}</b><span>${t[2]}</span></a>`).join("");
+ const T=$("tool");
+ if(sub==="hesapla"){T.innerHTML=`<div class="card">${calcBox("ac")}<p class="src" style="margin:10px 0 0">Eğitim amaçlıdır. 2026 limitleri rehberden alındı.</p></div>`;calcBind($("ac"))}
+ else if(sub==="kontrol"){T.innerHTML=`<div class="card">${kontrolBox("ak")}<p class="src" style="margin:10px 0 0">Eğitim amaçlıdır, resmî belge listesi değildir.</p></div>`;kontrolBind($("ak"))}
+ else if(sub==="sayilar"){T.innerHTML=`<p class="lead">Önce kendini dene: kartlar kapalı, dokununca açılır.</p><div class="nums">${N.map(n=>`<button type="button" class="num hid"><b>${n[0]}</b><span>${n[1]}</span></button>`).join("")}</div>`;T.onclick=e=>{const b=e.target.closest(".num");if(b)b.classList.toggle("hid")}}
+ else{T.innerHTML=`<div class="docs">${DOCS.map(d=>`<a class="doc" href="${d[3]}" target="_blank" rel="noopener"><i>${d[0]}</i><span>${d[1]}<small>${d[2]}</small></span><b aria-hidden="true">→</b></a>`).join("")}</div><p class="src">Kaynak: Ticaret Bakanlığı E-İhracat Desteklerine İlişkin Genelge (16.11.2026), 5986 sayılı Karar ve E-İhracat Destekleri Rehberi. Başvurudan önce rakamları Bakanlık sayfasından doğrula.</p>`}}
+
+/* ---------- Yönlendirme ---------- */
+function route(){const h=(location.hash||"#ogren").slice(1).split("/"),v=h[0];
+ let view="ogren";
+ if(v==="ders"&&h[1]){view="ders";if(!Sx||Sx.mode!=="les"||Sx.l.id!==h[1]||Sx.phase==="end")startLesson(h[1]);else drawLesson()}
+ else if(v==="pratik"&&h[1]){view="ders";startPractice(h[1])}
+ else if(v==="tekrar"&&h[1]==="basla"){view="ders";startReview()}
+ else if(v==="tekrar"){view="tekrar";tekrar()}
+ else if(v==="lig"){view="lig";const el=$("mymap");el.innerHTML=mapHtml("Konu haritan","İlk denemede doğru bildiğin soruların oranı.")}
+ else if(v==="araclar"){view="araclar";araclar(h[1])}
+ else{Sx=null;curLesson=null;home()}
+ if(view!=="ders"){Sx=view==="ogren"?null:Sx;curLesson=null}
+ document.body.className="v-"+view;
+ const nv=view==="ders"?"ogren":view;
+ document.querySelectorAll("[data-nav]").forEach(a=>a.setAttribute("aria-current",a.dataset.nav===nv?"page":"false"));
+ side();stats();if(view!=="ders")scrollTo(0,0)}
+addEventListener("hashchange",route);
+addEventListener("keydown",e=>{if(!document.body.classList.contains("v-ders")||!Sx||Sx.phase!=="q")return;if(e.target.matches("input,select,textarea"))return;
+ const i="1234abcd".indexOf(e.key.toLowerCase());if(Sx.ans==null&&i>=0){answer(i%4);return}if(Sx.ans!=null&&e.key==="Enter"&&!e.target.closest("button,a")){e.preventDefault();next()}});
+route();shout();
 }
-go("yol");shout();
-}
+
+/* Açık/koyu mod: seçim cihazda "eihr-theme" anahtarında saklanır */
+{const S='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',M='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',R=document.documentElement;
+const eff=()=>R.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+function paint(){const d=eff()==="dark";document.querySelectorAll(".thm").forEach(b=>{b.innerHTML=(d?S:M)+"<span>"+(d?"Açık mod":"Koyu mod")+"</span>";b.setAttribute("aria-label",d?"Açık moda geç":"Koyu moda geç")})}
+document.addEventListener("click",e=>{if(!e.target.closest(".thm"))return;const n=eff()==="dark"?"light":"dark";R.dataset.theme=n;try{localStorage.setItem("eihr-theme",n)}catch(_){}paint()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paint);paint();}
+
 </script>
 <script>
+
 /* ---------- Liderlik tablosu (soru verisinden bağımsız) ---------- */
 /* Ortak lig: Claude artifaktında Claude veritabanı, GitHub sitesinde Firebase Realtime Database kullanılır.
    FIREBASE: Firebase konsolundaki web config'i buraya yapıştır. Boş (null) kalırsa site yalnızca bu cihazda saklar. */
@@ -806,7 +890,7 @@ async function firebaseBackend(cfg){
 }
 (async()=>{
   const c=window.claude,cfg=FIREBASE_CONFIG;
-  if(!(c&&c.use)&&!(cfg&&cfg.databaseURL)){$("lbst").innerHTML='Ortak sıralama Claude\'daki çevrimiçi sınavda tutuluyor. <a href="https://claude.ai/artifact/PLeW9zhPVngKCjt3cfPsWs" target="_blank" rel="noopener" style="color:var(--gd);font-weight:700">Sıralamaya git →</a> XP, seri ve rozetlerin bu cihazda saklanır.';document.querySelector("#qz .lbname").style.display="none";return}
+  if(!(c&&c.use)&&!(cfg&&cfg.databaseURL)){status("Ortak sıralama yalnızca sayfanın çevrimiçi sürümünde görünür.");return}
   const timer=setTimeout(()=>status("Sıralama şu an yüklenemedi. Sayfayı daha sonra yeniden aç."),10000);
   try{B=c&&c.use?await claudeBackend(c):await firebaseBackend(cfg)}
   catch(e){clearTimeout(timer);status(e==="login"?"Sıralamayı görmek için Claude hesabınla giriş yapman gerekiyor.":"Ortak sıralamaya bağlanılamadı. Sayfayı daha sonra yeniden aç.");return}
@@ -814,61 +898,6 @@ async function firebaseBackend(cfg){
   const p=pending||mine;pending=null;if(p)submit(p);
 })();
 }
-</script>
-</div>
-<script>
-/* Sayfa geçişi: #sinav = vaka sınavı, diğer her şey = atölye */
-{const at=document.getElementById("at"),qz=document.getElementById("qz");
-function page(){const q=location.hash==="#sinav";at.hidden=q;qz.hidden=!q;document.title=q?"E-İhracat Vaka Sınavı":"E-İhracat Destekleri Atölyesi";if(q)scrollTo(0,0)}
-addEventListener("hashchange",page);page();}
-</script><script>
-/* Açık/koyu mod: seçim cihazda "eihr-theme" anahtarında saklanır */
-{const S='<svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',M='<svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',R=document.documentElement;
-const eff=()=>R.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-function paint(){const d=eff()==="dark";document.querySelectorAll(".thm").forEach(b=>{b.innerHTML=(d?S:M)+"<span>"+(d?"Açık mod":"Koyu mod")+"</span>";b.setAttribute("aria-label",d?"Açık moda geç":"Koyu moda geç")})}
-document.addEventListener("click",e=>{if(!e.target.closest(".thm"))return;const n=eff()==="dark"?"light":"dark";R.dataset.theme=n;try{localStorage.setItem("eihr-theme",n)}catch(_){}paint()});
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paint);paint();}
-</script>
-<script>
-// Ana sayfa: öğrenme yolu (A tasarımı, 8 Aralık 2026). İlerleme localStorage "eihr-at-done".
-{
-const U=[
-["destekler","Hangi destekler sana açık?","Statünü seç, sana açık destekleri gör. Yolun ilk durağı burası.","Başla","#destekler"],
-["surec","Süreç: kayıttan yıllık beyana","7 adımı kayan kartlarla geç. En sık yapılan iki hata da içinde.","Süreci aç","#surec"],
-["hesapla","Bir harcamanın ne kadarı geri döner?","Kendi rakamını gir, sonucu anında gör.","Hesapla","#hesapla"],
-["sayilar","Akılda kalması gereken 10 sayı","Bunları bakmadan söyleyebiliyorsan sınava hazırsın.","Sayılara bak","#sayilar"],
-["degisti","16 Kasım'da ne değişti?","7 kural değişti: 5'i kolaylaştı, 2'si sıkılaştı.","Değişiklikleri gör","#degisti"]];
-const K="eihr-at-done";let D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
-const q=s=>document.querySelector(s);
-function paintPath(){
- const n=U.filter(u=>D[u[0]]).length,cur=U.find(u=>!D[u[0]]);
- document.querySelectorAll("#path li[data-u]").forEach(li=>{const k=li.dataset.u,dn=!!D[k],c=cur&&cur[0]===k;li.classList.toggle("dn",dn);li.classList.toggle("cur",!!c);
-  li.querySelector(".nd").textContent=dn?"✓":String(U.findIndex(u=>u[0]===k)+1);li.querySelector(".st").textContent=dn?"Bitti":c?"Sıradaki":"";});
- q("#gpi").style.width=(n/U.length*100)+"%";q("#gpb").setAttribute("aria-valuenow",n);q("#goc2").textContent=n+" / "+U.length+" durak";
- const b=q("#gob");
- if(cur){const i=U.indexOf(cur);q("#goe").textContent=n?"Kaldığın yer · "+(i+1)+". durak":"E-ihracat destekleri, sade anlatım";q("#got").textContent=cur[1];q("#god").textContent=cur[2];b.textContent=n?"Devam et":cur[3];b.setAttribute("href",cur[4]);b.removeAttribute("data-quiz");b.removeAttribute("target");}
- else{q("#goe").textContent="Yolun tamamı bitti";q("#got").textContent="Şimdi haftanın sınavıyla pekiştir";q("#god").textContent="45 yeni soru, kolaydan zora. Doğru cevaplar XP kazandırır.";b.textContent="Pata Küte Öğren →";const z=q("#path li.qz a");b.setAttribute("href",z.getAttribute("href"));if(z.target){b.target=z.target;b.rel="noopener"}}
-}
-function done(k){if(D[k])return;D[k]=1;try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}paintPath()}
-// Bir bölüm 3 sn ekranda kalırsa ya da içinde bir şey seçilirse durak biter.
-const tm={};
-if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const k=e.target.dataset.k;if(e.isIntersecting){tm[k]=setTimeout(()=>done(k),3000)}else clearTimeout(tm[k])}),{threshold:.35});
- [["destekler","#destekler"],["hesapla","#hesapla"],["sayilar","#sayilar"]].forEach(([k,s])=>{const el=q(s);if(el){el.dataset.k=k;io.observe(el)}});}
-["#chips","#map"].forEach(s=>{const el=q(s);if(el)el.addEventListener("click",()=>done("destekler"))});
-["#cs","#cd","#ca","#cv"].forEach(s=>{const el=q(s);if(el)el.addEventListener("input",()=>done("hesapla"))});
-const sc=q("#svc");if(sc)new MutationObserver(()=>{if(/^(\d+) \/ \1$/.test(sc.textContent.trim()))done("surec")}).observe(sc,{childList:true,characterData:true,subtree:true});
-const dg=q("#degisti"),dd=dg&&dg.querySelector("details");
-if(dd)dd.addEventListener("toggle",()=>{if(dd.open)done("degisti")});
-document.addEventListener("click",e=>{const a=e.target.closest('a[href="#degisti"]');if(a&&dd){dd.open=true}});
-if(location.hash==="#degisti"&&dd)dd.open=true;
-// Sınavdaki seri ve XP (aynı tarayıcıda sınav açıldıysa görünür).
-try{let xp=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^eihr-quiz-w\d+$/.test(k)){const s=JSON.parse(localStorage.getItem(k)||"{}");if(s&&s.best)for(const v of Object.values(s.best))xp+=+v||0}}
- const st=JSON.parse(localStorage.getItem("eihr-quiz-streak")||"null"),d=new Date(),f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"),t=f(d);d.setDate(d.getDate()-1);
- const sn=st&&(st.last===t||st.last===f(d))?st.n:0,h=q("#hst");
- if(h&&(xp||sn)){h.innerHTML=(sn?'<span class="f" title="Gün serisi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg>'+sn+' gün</span>':"")+(xp?'<span class="x" title="Sınav XP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'+xp+' XP</span>':"");h.hidden=false}
- if(xp)q("#lgx").textContent="Bu haftaki puanın: "+xp+" XP";
-}catch(e){}
-paintPath();
-}
+
 </script>
 </body></html>
